@@ -19,7 +19,7 @@ repositories {
 		url = uri("https://gitlab.bit41.net/api/v4/projects/8/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
 			name = if (System.getenv("CI_JOB_TOKEN") != null) "Job-Token" else "Deploy-Token"
-			value = System.getenv("CI_JOB_TOKEN") ?: env.DEPLOY_TOKEN.orNull()
+			value = System.getenv("CI_JOB_TOKEN") ?: env.fetchOrNull("DEPLOY_TOKEN")
 		}
 		authentication {
 			create("header", HttpHeaderAuthentication::class)
