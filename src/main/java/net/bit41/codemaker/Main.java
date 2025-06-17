@@ -4,7 +4,7 @@ public class Main {
 
     public static void main(String[] args) {
         CodeManager instance = new CodeManager();
-        instance.createCodeData("""
+		ModelCode modelCode  = instance.createCodeData("""
 		        {
 		            "version": 1,
 		            "inputs": [
@@ -57,8 +57,6 @@ public class Main {
 		                ]
 		            }
 		        }""", CodeLang.Keras);
-
-        ModelCode modelCode = instance.getModelCode();
         System.out.println(modelCode.getCode());
     }
 }

@@ -14,7 +14,7 @@ public class CodeManager {
 
     private CodeLang codeLang;
 
-    public ModelCode getModelCode(){
+    private ModelCode getModelCode(){
         return new ModelCode(
                 basicCode.getCode() + "\n" +
                 layersCode.getCode() + "\n" +
@@ -22,14 +22,16 @@ public class CodeManager {
                 codeLang);
     }
 
-    public void createCodeData(String jsonData , CodeLang codeLang) {
+    public ModelCode createCodeData(String jsonData , CodeLang codeLang) {
         this.codeLang = codeLang;
         ObjectMapper om = new ObjectMapper();
         try {
             this.codeData = om.readValue(jsonData, CodeData.class);
             createCode();
+            return getModelCode();
         } catch (Exception e) {
             System.out.println(e.getMessage());
+            return null;
         }
     }
     private void createCode(){
