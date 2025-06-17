@@ -1,3 +1,13 @@
 # Bit41 API Server
 
 비트 고급 41기 1조 프로젝트의 주요 API 서버입니다.
+
+## 빌드
+
+빌드하려면, 먼저 `.env` 파일을 만들어서 `DEPLOY_TOKEN` 환경 변수를 설정해야 합니다. 비공개 Maven 레지스트리에 접근하기 때문입니다.
+
+예시
+
+```
+DEPLOY_TOKEN=ExampleToken1234
+```
