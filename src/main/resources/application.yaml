@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: apiserver
+
+  datasource:
+    url: jdbc:h2:mem:test
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
