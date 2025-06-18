@@ -36,6 +36,7 @@ deploy:
   variables:
     IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
   script:
+    - unset DOCKER_HOST
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
     - docker build -t $IMAGE_TAG . --secret id=DEPLOY_TOKEN,env=DEPLOY_TOKEN
     - docker push $IMAGE_TAG
