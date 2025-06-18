@@ -33,7 +33,7 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-web")
 
-	implementation("net.bit41:codemaker:0.1.0-20250617.123922-5")
+	implementation("net.bit41:codemaker:0.1.0-20250618.012835-9")
 
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 
