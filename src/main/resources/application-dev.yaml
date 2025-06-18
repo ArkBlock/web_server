@@ -1,0 +1,6 @@
+app:
+  cors:
+    origins:
+      - "http://dev.bit41.net:3000"
+      - "https://api-dev.bit41.net"
+      - "https://swsmt1901-pages.bit41.net"

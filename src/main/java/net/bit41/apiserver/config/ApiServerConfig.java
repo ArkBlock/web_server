@@ -1,4 +1,4 @@
-package net.bit41.apiserver;
+package net.bit41.apiserver.config;
 
 import net.bit41.codemaker.CodeManager;
 import org.springframework.context.annotation.Bean;

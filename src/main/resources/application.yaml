@@ -2,12 +2,18 @@ spring:
   application:
     name: apiserver
 
+  profiles:
+    default: dev
+
   datasource:
     url: jdbc:h2:mem:test
-
 
 management:
   endpoints:
     web:
       exposure:
         include: '*'
+
+app:
+  cors:
+    origins: []
