@@ -38,8 +38,8 @@ deploy:
   script:
     - unset DOCKER_HOST
     - echo "$CI_REGISTRY_PASSWORD" | docker login $CI_REGISTRY -u $CI_REGISTRY_USER --password-stdin
-    - docker build -t $IMAGE_TAG . --secret id=DEPLOY_TOKEN,env=DEPLOY_TOKEN
-    - docker push $IMAGE_TAG
+    - docker build -t $IMAGE_TAG -t $CI_COMMIT_REF_SLUG -t latest ./ --secret id=DEPLOY_TOKEN,env=DEPLOY_TOKEN
+    - docker push $CI_REGISTRY_IMAGE --all-tags
 
 release:
   stage: deploy
