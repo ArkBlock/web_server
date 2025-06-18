@@ -6,12 +6,11 @@ public class BasicCode {
 
 	public static BasicCode createBasicCode(){
 		BasicCode basicCode = new BasicCode();
-		basicCode.importCode = "from tensorflow import keras\n" +
-				"from tensorflow.keras import layers\n"+
-				"model = keras.Sequential()\n";
+		basicCode.importCode = "from keras import Sequential\n" +
+				"from keras import layers\n" +
+				"model = Sequential()\n";
 		return basicCode;
 	}
-
 	public String getCode(){
 		return importCode;
 	}
