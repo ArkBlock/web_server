@@ -6,9 +6,11 @@ public class BasicCode {
 
 	public static BasicCode createBasicCode(){
 		BasicCode basicCode = new BasicCode();
-		basicCode.importCode = "from keras import Sequential\n" +
-				"from keras import layers\n" +
-				"model = Sequential()\n";
+		basicCode.importCode = """
+				from keras import Sequential
+				from keras import layers
+				model = Sequential()
+				""";
 		return basicCode;
 	}
 	public String getCode(){
