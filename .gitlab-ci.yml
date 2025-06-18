@@ -42,6 +42,9 @@ deploy:
     - docker push $IMAGE_TAG
     - docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
     - docker push $CI_REGISTRY_IMAGE:latest
+    # Coolify Deploy Trigger
+    - apk add --update curl
+    - curl "https://coolify.bit41.net/api/v1/deploy?uuid=ys44cwcsgwgk0go0ss4sg800&force=false" -H "Authorization:Bearer $COOLIFY_DEPLOY_TOKEN"
 
 release:
   stage: deploy
