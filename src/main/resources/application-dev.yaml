@@ -1,6 +1,6 @@
 logging:
   level:
-    org.zalando.logbook: TRACE
+    net.bit41: DEBUG
 
 app:
   debug: true
