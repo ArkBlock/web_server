@@ -1,5 +1,6 @@
 package net.bit41.apiserver.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.TestRunRequest;
 import net.bit41.apiserver.dto.TestRunResponse;
@@ -23,10 +24,11 @@ public class TestController {
     }
 
     @GetMapping("/hello")
-    public String hello() {
-        log.info("!!!!!!!!!!!!!!!!!!!!! Hello World !!!!!!!!!!!!!!!!!!");
+    public String hello(HttpServletRequest request) {
+        log.info("!!!!!!!!!! Hello World !!!!!!!!!!");
+        log.info("Remote IP: {}", request.getRemoteAddr());
 
-        return "Hello, World!";
+        return "Hello, World! " + request.getRemoteAddr();
     }
 
     @PostMapping("/code")
