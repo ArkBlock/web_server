@@ -33,7 +33,12 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-web")
 
+	compileOnly("org.projectlombok:lombok")
+	annotationProcessor("org.projectlombok:lombok")
+
 	implementation("net.bit41:codemaker:0.1.0-20250618.012835-9")
+
+	implementation("org.testcontainers:testcontainers:1.21.1")
 
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 

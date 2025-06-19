@@ -1,9 +1,9 @@
-logging:
-  level:
-    org:
-      springframework: debug
+#logging:
+#  level:
 
 app:
+  debug: true
+
   cors:
     origins:
       - "http://dev.bit41.net:3000"
