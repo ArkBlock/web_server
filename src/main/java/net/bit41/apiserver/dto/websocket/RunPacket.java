@@ -14,6 +14,6 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
         @JsonSubTypes.Type(value = RunEndAckPacket.class, name = "EndAck")
 })
-public interface BaseRunPacket {
+public interface RunPacket {
     RunPacketId getId();
 }

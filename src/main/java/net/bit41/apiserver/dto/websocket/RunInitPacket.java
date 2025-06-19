@@ -8,12 +8,12 @@ import net.bit41.codemaker.CodeLang;
 @Builder
 @Getter
 @ToString
-public class RunInitPacket implements BaseRunPacket {
-    private CodeLang codeLang;
-    private String code;
-
+public class RunInitPacket implements RunPacket {
     @Override
     public RunPacketId getId() {
         return RunPacketId.Init;
     }
+
+    private CodeLang codeLang;
+    private String code;
 }

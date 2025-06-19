@@ -1,16 +1,16 @@
 package net.bit41.apiserver.config;
 
+import lombok.RequiredArgsConstructor;
 import net.bit41.apiserver.config.props.AppProps;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
+@RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
 
-    @Autowired
-    private AppProps appProps;
+    private final AppProps appProps;
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {

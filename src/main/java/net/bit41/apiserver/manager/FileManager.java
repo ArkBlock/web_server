@@ -16,6 +16,7 @@ import java.util.UUID;
 public class FileManager {
     public static final Path APP_RUN_DIR = Path.of(System.getProperty("user.dir"), "run");
     public static final Path APP_RUN_TMP_DIR = APP_RUN_DIR.resolve("tmp");
+    public static final Path APP_TMP_DIR = Path.of("/tmp", "bit41-apiserver");
 
     private final AppProps appProps;
 
@@ -27,9 +28,15 @@ public class FileManager {
         return APP_RUN_TMP_DIR.resolve(runId + ".py");
     }
 
+    public Path getTmpCodeSockPath(UUID runId) {
+        // If it is too long, the error will be occurred so...
+        return APP_TMP_DIR.resolve(runId + ".sock");
+    }
+
     @PostConstruct
     public void init() {
         APP_RUN_TMP_DIR.toFile().mkdirs();
+        APP_TMP_DIR.toFile().mkdirs();
     }
 
     @PreDestroy

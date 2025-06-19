@@ -1,10 +1,11 @@
 package net.bit41.apiserver.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.TestRunRequest;
 import net.bit41.apiserver.dto.TestRunResponse;
-import net.bit41.apiserver.manager.CodeRunner;
+import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.codemaker.CodeManager;
 import net.bit41.codemaker.ModelCode;
@@ -13,15 +14,11 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/test")
 @Slf4j
+@RequiredArgsConstructor
 public class TestController {
 
     private final CodeManager codeManager;
     private final FileManager fileManager;
-
-    public TestController(CodeManager codeManager, FileManager fileManager) {
-        this.codeManager = codeManager;
-        this.fileManager = fileManager;
-    }
 
     @GetMapping("/hello")
     public String hello(HttpServletRequest request) {
