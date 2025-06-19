@@ -59,7 +59,7 @@ public class CodeRunner {
 
             return result;
         } catch (Exception ex) {
-            log.error("Failed to run the container.", ex);
+            log.error("Failed to run the container: {}", ex.getMessage());
             return null;
         }
     }

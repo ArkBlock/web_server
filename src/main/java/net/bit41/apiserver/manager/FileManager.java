@@ -4,14 +4,14 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.UUID;
 
-@Component
+@Service
 @Slf4j
 public class FileManager {
     public static final Path APP_RUN_DIR = Path.of(System.getProperty("user.dir"), "run");
