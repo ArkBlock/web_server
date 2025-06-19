@@ -3,10 +3,7 @@ package net.bit41.apiserver.controller.websocket;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import lombok.extern.slf4j.Slf4j;
-import net.bit41.apiserver.dto.websocket.BaseRunPacket;
-import net.bit41.apiserver.dto.websocket.RunEndAckPacket;
-import net.bit41.apiserver.dto.websocket.RunInitAckPacket;
-import net.bit41.apiserver.dto.websocket.RunInitPacket;
+import net.bit41.apiserver.dto.websocket.*;
 import net.bit41.apiserver.manager.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.codemaker.CodeManager;
@@ -68,6 +65,13 @@ public class WebSocketCodeRunHandler extends TextWebSocketHandler {
         try {
             var packet = mapper.readValue(message.getPayload(), BaseRunPacket.class);
             log.info("Packet: {}", packet);
+
+            // Check the session is initialized.
+            if (packet.getId() != RunPacketId.Init && !runners.containsKey(session.getId())) {
+                log.error("The first run packet must be Init not {}.", packet.getId());
+                session.close();
+                return;
+            }
 
             switch (packet.getId()) {
                 case Init -> handleInitPacket(session, (RunInitPacket) packet);
