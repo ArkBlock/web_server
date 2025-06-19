@@ -38,6 +38,7 @@ dependencies {
 
 	implementation("net.bit41:codemaker:0.1.0-20250618.012835-9")
 
+	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.testcontainers:testcontainers:1.21.1")
 
 	developmentOnly("org.springframework.boot:spring-boot-devtools")

@@ -1,5 +1,6 @@
-#logging:
-#  level:
+logging:
+  level:
+    org.zalando.logbook: TRACE
 
 app:
   debug: true
