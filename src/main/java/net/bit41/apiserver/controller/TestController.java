@@ -3,23 +3,16 @@ package net.bit41.apiserver.controller;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.TestRunRequest;
 import net.bit41.apiserver.dto.TestRunResponse;
+import net.bit41.apiserver.manager.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.codemaker.CodeManager;
 import net.bit41.codemaker.ModelCode;
 import org.springframework.web.bind.annotation.*;
-import org.testcontainers.containers.GenericContainer;
-import org.testcontainers.utility.DockerImageName;
-import org.testcontainers.utility.MountableFile;
-
-import java.io.FileWriter;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/test")
 @Slf4j
 public class TestController {
-
-    public static final DockerImageName DOCKER_IMAGE_TENSORFLOW = DockerImageName.parse("tensorflow/tensorflow:2.19.0");
 
     private final CodeManager codeManager;
     private final FileManager fileManager;
@@ -43,36 +36,13 @@ public class TestController {
 
     @PostMapping("/run")
     public TestRunResponse run(@RequestBody TestRunRequest body) {
-        var runId = UUID.randomUUID();
-        var codePath = fileManager.getTmpCodePath(runId);
-
         var code = codeManager.createCodeData(body.data(), body.lang());
 
-        try (var writer = new FileWriter(codePath.toFile())) {
-            writer.write(code.getCode());
-        } catch (Exception ex) {
-            log.error("Failed to create the python code file.", ex);
-        }
+        var runner = new CodeRunner(fileManager, code);
+        runner.init();
 
-        try (var container = new GenericContainer<>(DOCKER_IMAGE_TENSORFLOW)) {
-            container
-                    .withCommand("sleep 1800") // Max 30 mins
-                    .withCopyFileToContainer(
-                            MountableFile.forHostPath(codePath),
-                            "/app/run.py"
-                    )
-                    .start();
+        var result = runner.run();
 
-            var result = container.execInContainer("python", "/app/run.py");
-
-            log.info("EXIT: {}", result.getExitCode());
-            log.info("OUT: {}", result.getStdout());
-            log.info("ERR: {}", result.getStderr());
-
-            return new TestRunResponse(result.getExitCode(), result.getStdout(), result.getStderr());
-        } catch (Exception ex) {
-            log.error("Failed to run the container.", ex);
-            return null;
-        }
+        return new TestRunResponse(result.getExitCode(), result.getStdout(), result.getStderr());
     }
 }
