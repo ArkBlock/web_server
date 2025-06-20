@@ -38,4 +38,5 @@ out/
 # App
 .env
 .env.*
+docs/
 run/
