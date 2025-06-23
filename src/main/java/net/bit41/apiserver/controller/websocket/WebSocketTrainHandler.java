@@ -25,7 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Slf4j
 @RequiredArgsConstructor
-public class WebSocketCodeRunHandler extends TextWebSocketHandler {
+public class WebSocketTrainHandler extends TextWebSocketHandler {
 
     private final CodeManager codeManager;
     private final FileManager fileManager;

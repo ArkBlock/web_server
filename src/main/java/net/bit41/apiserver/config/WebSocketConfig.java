@@ -2,7 +2,7 @@ package net.bit41.apiserver.config;
 
 import lombok.RequiredArgsConstructor;
 import net.bit41.apiserver.config.props.AppProps;
-import net.bit41.apiserver.controller.websocket.WebSocketCodeRunHandler;
+import net.bit41.apiserver.controller.websocket.WebSocketTrainHandler;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.codemaker.CodeManager;
@@ -25,7 +25,10 @@ public class WebSocketConfig implements WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(new WebSocketCodeRunHandler(codeManager, fileManager, unixSocketManager, taskExecutor), "/ws/run")
+        registry.addHandler(
+                        new WebSocketTrainHandler(codeManager, fileManager, unixSocketManager, taskExecutor),
+                        "/ws/train"
+                )
                 .setAllowedOrigins(appProps.getCors().getOrigins());
     }
 }
