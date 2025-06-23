@@ -69,6 +69,8 @@ public class FileManager {
     }
 
     private void saveResource(String path, Path targetPath) {
+        targetPath.toFile().delete();
+
         try {
             var resource = resourceLoader.getResource("classpath:" + path);
             Files.copy(resource.getInputStream(), targetPath);

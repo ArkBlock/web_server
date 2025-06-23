@@ -40,7 +40,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(@NotNull WebSocketSession session) throws Exception {
-        log.info("The websocket({}) is established.", session.getRemoteAddress());
+        log.info("The train websocket({}) is established.", session.getRemoteAddress());
 
         sessions.add(session);
     }
@@ -58,18 +58,18 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             sessionDataMap.remove(session.getId());
         }
 
-        log.info("The websocket({}) is closed.", session.getRemoteAddress());
+        log.info("The train websocket({}) is closed.", session.getRemoteAddress());
     }
 
     @Override
     protected void handleTextMessage(@NotNull WebSocketSession session, @NotNull TextMessage message) throws Exception {
         try {
             var packet = mapper.readValue(message.getPayload(), TrainPacket.class);
-            log.debug("The websocket run packet is received: {}", packet);
+            log.debug("The websocket train packet is received: {}", packet);
 
             // Check the session is initialized.
             if (packet.getId() != TrainPacketId.Init && !sessionDataMap.containsKey(session.getId())) {
-                log.error("The first run packet ID must be Init not {}.", packet.getId());
+                log.error("The first train packet ID must be Init not {}.", packet.getId());
                 session.close();
                 return;
             }
@@ -78,7 +78,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                 case Init -> handleInitPacket(session, (TrainInitPacket) packet);
 
                 default -> {
-                    log.error("Invalid run packet(id = {}) is received.", packet.getId());
+                    log.error("Invalid train packet(id = {}) is received.", packet.getId());
                     session.close();
                 }
             }
@@ -90,7 +90,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
 
     private void handleInitPacket(WebSocketSession session, TrainInitPacket packet) throws IOException {
         if (sessionDataMap.containsKey(session.getId()))
-            throw new RuntimeException("Cannot send run Init packet more than once.");
+            throw new RuntimeException("Cannot send train Init packet more than once.");
 
         // Generate the code.
         var code = codeManager.createCodeData(packet.getCode(), packet.getCodeLang());
@@ -117,15 +117,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         // Run the code.
         var task = CompletableFuture.supplyAsync(runner::run, taskExecutor);
         sessionData.setRunTask(task);
-        task.thenAccept((result) -> {
-            log.info("The websocket run connection({}) is completed!", session.getRemoteAddress());
 
-            try {
-                session.close();
-            } catch (IOException e) {
-                log.error("Cannot close the websocket run connection: {}", e.getMessage());
-            }
-        });
         var sockTask = CompletableFuture.runAsync(new InTrainSocketRunnable(
                 unixSocketManager,
                 mapper,
@@ -135,6 +127,17 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         ));
         sessionData.setRunSockTask(sockTask);
 
-        log.info("The client({}) websocket run connection is initialized.", session.getRemoteAddress());
+        // The handler to close websocket.
+        CompletableFuture.allOf(task, sockTask).thenAccept((result) -> {
+            log.info("The websocket train connection({}) tasks are completed!", session.getRemoteAddress());
+
+            try {
+                session.close();
+            } catch (IOException e) {
+                log.error("Cannot close the websocket train connection: {}", e.getMessage());
+            }
+        });
+
+        log.info("The client({}) websocket train connection is initialized.", session.getRemoteAddress());
     }
 }
