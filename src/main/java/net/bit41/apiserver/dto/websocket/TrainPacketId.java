@@ -1,8 +1,10 @@
 package net.bit41.apiserver.dto.websocket;
 
-public enum RunPacketId {
+public enum TrainPacketId {
     Init,
     InitAck,
+
+    Progress,
 
     EndAck
 }

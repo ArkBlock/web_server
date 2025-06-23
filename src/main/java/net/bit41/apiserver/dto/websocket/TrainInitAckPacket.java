@@ -9,10 +9,10 @@ import java.util.UUID;
 @Builder
 @Getter
 @ToString
-public class RunInitAckPacket implements RunPacket {
+public class TrainInitAckPacket implements TrainPacket {
     @Override
-    public RunPacketId getId() {
-        return RunPacketId.InitAck;
+    public TrainPacketId getId() {
+        return TrainPacketId.InitAck;
     }
 
     private UUID runId;

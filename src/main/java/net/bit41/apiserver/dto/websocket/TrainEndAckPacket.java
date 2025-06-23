@@ -9,13 +9,13 @@ import java.util.List;
 @Builder
 @Getter
 @ToString
-public class RunEndAckPacket implements RunPacket {
+public class TrainEndAckPacket implements TrainPacket {
     @Override
-    public RunPacketId getId() {
-        return RunPacketId.EndAck;
+    public TrainPacketId getId() {
+        return TrainPacketId.EndAck;
     }
 
-    private long runTime;
+    private long duration;
 
     private List<Float> loss;
     private List<Float> acc;

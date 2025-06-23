@@ -8,7 +8,7 @@ import net.bit41.apiserver.dto.websocket.*;
 import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
-import net.bit41.apiserver.task.InRunSocketRunnable;
+import net.bit41.apiserver.task.InTrainSocketRunnable;
 import net.bit41.codemaker.CodeManager;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
@@ -64,18 +64,18 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
     @Override
     protected void handleTextMessage(@NotNull WebSocketSession session, @NotNull TextMessage message) throws Exception {
         try {
-            var packet = mapper.readValue(message.getPayload(), RunPacket.class);
+            var packet = mapper.readValue(message.getPayload(), TrainPacket.class);
             log.debug("The websocket run packet is received: {}", packet);
 
             // Check the session is initialized.
-            if (packet.getId() != RunPacketId.Init && !sessionDataMap.containsKey(session.getId())) {
+            if (packet.getId() != TrainPacketId.Init && !sessionDataMap.containsKey(session.getId())) {
                 log.error("The first run packet ID must be Init not {}.", packet.getId());
                 session.close();
                 return;
             }
 
             switch (packet.getId()) {
-                case Init -> handleInitPacket(session, (RunInitPacket) packet);
+                case Init -> handleInitPacket(session, (TrainInitPacket) packet);
 
                 default -> {
                     log.error("Invalid run packet(id = {}) is received.", packet.getId());
@@ -88,7 +88,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         }
     }
 
-    private void handleInitPacket(WebSocketSession session, RunInitPacket packet) throws IOException {
+    private void handleInitPacket(WebSocketSession session, TrainInitPacket packet) throws IOException {
         if (sessionDataMap.containsKey(session.getId()))
             throw new RuntimeException("Cannot send run Init packet more than once.");
 
@@ -105,7 +105,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         var serverChannel = unixSocketManager.init(runner.getRunId());
 
         // Init Ack Packet
-        var ackPacket = RunInitAckPacket.builder()
+        var ackPacket = TrainInitAckPacket.builder()
                 .runId(runner.getRunId())
                 .build();
         session.sendMessage(new TextMessage(mapper.writeValueAsString(ackPacket)));
@@ -126,7 +126,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                 log.error("Cannot close the websocket run connection: {}", e.getMessage());
             }
         });
-        var sockTask = CompletableFuture.runAsync(new InRunSocketRunnable(
+        var sockTask = CompletableFuture.runAsync(new InTrainSocketRunnable(
                 unixSocketManager,
                 mapper,
                 runner.getRunId(),

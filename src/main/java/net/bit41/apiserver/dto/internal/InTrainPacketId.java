@@ -1,5 +1,6 @@
 package net.bit41.apiserver.dto.internal;
 
-public enum InRunPacketId {
+public enum InTrainPacketId {
+    Progress,
     End
 }

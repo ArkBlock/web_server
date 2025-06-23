@@ -9,10 +9,10 @@ import java.util.List;
 @Builder
 @Getter
 @ToString
-public class InRunEndPacket implements InRunPacket {
+public class InTrainEndPacket implements InTrainPacket {
     @Override
-    public InRunPacketId getId() {
-        return InRunPacketId.End;
+    public InTrainPacketId getId() {
+        return InTrainPacketId.End;
     }
 
     private List<Float> loss;

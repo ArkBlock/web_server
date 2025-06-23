@@ -8,10 +8,10 @@ import net.bit41.codemaker.CodeLang;
 @Builder
 @Getter
 @ToString
-public class RunInitPacket implements RunPacket {
+public class TrainInitPacket implements TrainPacket {
     @Override
-    public RunPacketId getId() {
-        return RunPacketId.Init;
+    public TrainPacketId getId() {
+        return TrainPacketId.Init;
     }
 
     private CodeLang codeLang;
