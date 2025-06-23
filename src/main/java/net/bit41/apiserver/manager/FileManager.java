@@ -2,16 +2,21 @@ package net.bit41.apiserver.manager;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 import java.util.UUID;
 
 @Service
+@RequiredArgsConstructor
 @Slf4j
 public class FileManager {
     public static final Path APP_RUN_DIR = Path.of(System.getProperty("user.dir"), "run");
@@ -19,10 +24,7 @@ public class FileManager {
     public static final Path APP_TMP_DIR = Path.of("/tmp", "bit41-apiserver");
 
     private final AppProps appProps;
-
-    public FileManager(AppProps appProps) {
-        this.appProps = appProps;
-    }
+    private final ResourceLoader resourceLoader;
 
     public Path getTmpCodePath(UUID runId) {
         return APP_RUN_TMP_DIR.resolve(runId + ".py");
@@ -33,9 +35,15 @@ public class FileManager {
         return APP_TMP_DIR.resolve(runId + ".sock");
     }
 
+    public Path getTmpPythonModulePath() {
+        return APP_RUN_TMP_DIR.resolve("api_sender.py");
+    }
+
     @PostConstruct
     public void init() {
         APP_RUN_TMP_DIR.toFile().mkdirs();
+        saveResource("assets/api_sender.py", APP_RUN_TMP_DIR.resolve("api_sender.py"));
+
         APP_TMP_DIR.toFile().mkdirs();
     }
 
@@ -57,6 +65,15 @@ public class FileManager {
             log.info("The tmp files are removed.");
         } catch (Exception ex) {
             log.warn("The tmp files cannot be deleted.");
+        }
+    }
+
+    private void saveResource(String path, Path targetPath) {
+        try {
+            var resource = resourceLoader.getResource("classpath:" + path);
+            Files.copy(resource.getInputStream(), targetPath);
+        } catch (IOException ex) {
+            log.error("Cannot save the resource file({}) to {}.", path, targetPath);
         }
     }
 }

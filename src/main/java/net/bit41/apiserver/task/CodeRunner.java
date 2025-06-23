@@ -64,10 +64,10 @@ public class CodeRunner {
                     // Python codes
                     .withCopyFileToContainer(
                             MountableFile.forHostPath(codePath),
-                            "/app/run.py"
+                            "/app/train.py"
                     )
                     .withCopyFileToContainer(
-                            MountableFile.forClasspathResource("assets/api_sender.py"),
+                            MountableFile.forHostPath(fileManager.getTmpPythonModulePath()),
                             "/app/api_sender.py"
                     )
                     // UNIX socket for internal communication
@@ -78,7 +78,7 @@ public class CodeRunner {
                     )
                     .start();
 
-            var result = container.execInContainer("python", "/app/run.py");
+            var result = container.execInContainer("python", "/app/train.py");
 
             log.debug("The container({}) is ended.", runId);
             log.debug("- Exit Code: {}", result.getExitCode());
