@@ -21,7 +21,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class UnixSocketManager {
     private final FileManager fileManager;
 
-    private final Map<UUID, UnixSocket> sockets = new ConcurrentHashMap<>();
+    private final Map<UUID, UnixSocketChannel> sockets = new ConcurrentHashMap<>();
 
     public ServerSocketChannel init(UUID runId) throws IOException {
         var addr = UnixDomainSocketAddress.of(fileManager.getTmpCodeSockPath(runId));
@@ -31,7 +31,7 @@ public class UnixSocketManager {
             serverChannel.bind(addr);
             serverChannel.configureBlocking(true);
 
-            sockets.put(runId, new UnixSocket(addr, serverChannel));
+            sockets.put(runId, new UnixSocketChannel(addr, serverChannel));
 
             return serverChannel;
         } catch (IOException ex) {
@@ -70,8 +70,3 @@ public class UnixSocketManager {
         return StandardCharsets.UTF_8.decode(buf).toString();
     }
 }
-
-record UnixSocket(
-        UnixDomainSocketAddress addr,
-        ServerSocketChannel serverChannel
-) {}
