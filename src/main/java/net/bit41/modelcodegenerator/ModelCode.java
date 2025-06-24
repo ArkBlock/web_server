@@ -1,8 +1,8 @@
-package net.bit41.codemaker;
+package net.bit41.modelcodegenerator;
 
 public class ModelCode {
-	private String code;
-	private CodeLang codeLang;
+	private final String code;
+	private final CodeLang codeLang;
 
 	public ModelCode(String code, CodeLang codeLang) {
 		this.code = code;
