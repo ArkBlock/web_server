@@ -17,7 +17,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 				from keras.models import Model, Sequential
 				from keras.datasets import mnist
 				from keras import layers
-				from keras import api_sender
+				from api_sender import ApiSender
 				
 				(train_data, train_label), (test_data , test_label) = mnist.load_data()
 				
