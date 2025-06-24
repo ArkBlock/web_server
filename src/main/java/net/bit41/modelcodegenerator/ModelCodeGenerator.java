@@ -2,7 +2,6 @@ package net.bit41.modelcodegenerator;
 
 //======================================================
 import java.util.ArrayList;
-import java.util.List;
 
 import net.bit41.modelcodegenerator.codegenerator.*;
 import net.bit41.modelcodegenerator.modeldto.ModelConfig;
@@ -28,7 +27,7 @@ public class ModelCodeGenerator {
 		for (var codeGenerator : codes) {
 			modelCode.append(codeGenerator.getCode());
 		}
-		return new ModelCode(modelCode.toString(), CodeLang.Keras);
+		return new ModelCode(modelCode.toString(), codeLang);
 	}
 	private void createModelConfig(String jsonData) throws JsonProcessingException {
 		ObjectMapper om = new ObjectMapper();
