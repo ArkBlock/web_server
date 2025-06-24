@@ -1,5 +1,6 @@
 package net.bit41.apiserver.controller;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -7,8 +8,8 @@ import net.bit41.apiserver.dto.TestRunRequest;
 import net.bit41.apiserver.dto.TestRunResponse;
 import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
-import net.bit41.codemaker.CodeManager;
-import net.bit41.codemaker.ModelCode;
+import net.bit41.modelcodegenerator.ModelCode;
+import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class TestController {
 
-    private final CodeManager codeManager;
+    private final ModelCodeGenerator codeMaker;
     private final FileManager fileManager;
 
     @GetMapping("/hello")
@@ -29,13 +30,13 @@ public class TestController {
     }
 
     @PostMapping("/code")
-    public ModelCode code(@RequestBody TestRunRequest body) {
-        return codeManager.createCodeData(body.data(), body.lang());
+    public ModelCode code(@RequestBody TestRunRequest body) throws JsonProcessingException {
+        return codeMaker.modelCodeGenerator(body.data(), body.lang());
     }
 
     @PostMapping("/run")
-    public TestRunResponse run(@RequestBody TestRunRequest body) {
-        var code = codeManager.createCodeData(body.data(), body.lang());
+    public TestRunResponse run(@RequestBody TestRunRequest body) throws JsonProcessingException {
+        var code = codeMaker.modelCodeGenerator(body.data(), body.lang());
 
         var runner = new CodeRunner(fileManager, code);
         runner.init();

@@ -5,7 +5,7 @@ import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.controller.websocket.WebSocketTrainHandler;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
-import net.bit41.codemaker.CodeManager;
+import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
@@ -18,7 +18,7 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 public class WebSocketConfig implements WebSocketConfigurer {
 
     private final AppProps appProps;
-    private final CodeManager codeManager;
+    private final ModelCodeGenerator codeMaker;
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
@@ -26,7 +26,7 @@ public class WebSocketConfig implements WebSocketConfigurer {
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(
-                        new WebSocketTrainHandler(codeManager, fileManager, unixSocketManager, taskExecutor),
+                        new WebSocketTrainHandler(codeMaker, fileManager, unixSocketManager, taskExecutor),
                         "/ws/train"
                 )
                 .setAllowedOrigins(appProps.getCors().getOrigins());

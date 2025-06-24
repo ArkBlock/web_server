@@ -4,7 +4,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.manager.FileManager;
-import net.bit41.codemaker.ModelCode;
+import net.bit41.modelcodegenerator.ModelCode;
 import org.testcontainers.containers.BindMode;
 import org.testcontainers.containers.Container;
 import org.testcontainers.containers.GenericContainer;

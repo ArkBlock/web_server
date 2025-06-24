@@ -9,7 +9,7 @@ import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
-import net.bit41.codemaker.CodeManager;
+import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.CloseStatus;
@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class WebSocketTrainHandler extends TextWebSocketHandler {
 
-    private final CodeManager codeManager;
+    private final ModelCodeGenerator codeMaker;
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
@@ -93,7 +93,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
         // Generate the code.
-        var code = codeManager.createCodeData(packet.getCode(), packet.getCodeLang());
+        var code = codeMaker.modelCodeGenerator(packet.getCode(), packet.getCodeLang());
         if (code == null)
             throw new RuntimeException("The code cannot be generated from the data.");
 

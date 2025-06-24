@@ -1,7 +1,7 @@
 package net.bit41.apiserver.dto.websocket;
 
 import lombok.*;
-import net.bit41.codemaker.CodeLang;
+import net.bit41.modelcodegenerator.CodeLang;
 
 @AllArgsConstructor
 @NoArgsConstructor
