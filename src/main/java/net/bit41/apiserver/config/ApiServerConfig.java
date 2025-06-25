@@ -5,10 +5,13 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Scope;
 
 @Configuration
 public class ApiServerConfig {
+
     @Bean
+    @Scope("prototype")
     public ModelCodeGenerator codeMaker() {
         return new ModelCodeGenerator();
     }
