@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelCodeGenerator {
 
-	private ArrayList<CodeGenerator> codes = new ArrayList<CodeGenerator>();
+	private ArrayList<CodeGenerator> codes = new ArrayList<>();
 	private ModelConfig modelConfig;
 	private CodeLang codeLang;
 	//------------------------------------------------------

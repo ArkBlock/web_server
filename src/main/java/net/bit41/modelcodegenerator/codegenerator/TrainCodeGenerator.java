@@ -21,7 +21,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 	private void createTrainCode(){
 		super.code = String.format("""
 				model.fit(train_data ,train_label ,epochs=%d , batch_size=%d, validation_split=0.2)
-				loss, acc , val_loss , val_acc = model.evaluate(X_test,y_test)
+				loss, acc , val_loss , val_acc = model.evaluate(test_data, test_label)
 				""",epochs,batch_size);
 	}
 }
