@@ -37,7 +37,7 @@ dependencies {
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 
-	implementation("net.bit41:codemaker:0.1.0-20250624.093730-12")
+	implementation("net.bit41:codemaker:0.1.0-20250625.053806-16")
 
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.testcontainers:testcontainers:1.21.1")

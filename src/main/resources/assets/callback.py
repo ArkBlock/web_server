@@ -12,10 +12,10 @@ import numpy as np
 # 총 에포크
 
 class ProgressCallback(callbacks.Callback):
-    def __init__(self, X ,y):
+    def __init__(self, X, y, sender):
         self.X = X
         self.y = y
-        self.sender = ApiSender()
+        self.sender = sender
 
 ################################################################################
 
