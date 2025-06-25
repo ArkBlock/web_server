@@ -46,7 +46,7 @@ public class CodeRunner {
         }
     }
 
-    public Container.ExecResult run() {
+    public Container.ExecResult run() throws Exception {
         try (var container = new GenericContainer<>(DOCKER_IMAGE_TENSORFLOW)) {
             container
                     // To prevent the container stop.
@@ -75,10 +75,14 @@ public class CodeRunner {
             log.debug("- STDOUT: {}", result.getStdout());
             log.debug("- STDERR: {}", result.getStderr());
 
+            if (result.getExitCode() != 0) {
+                throw new RuntimeException(String.format("The train is not finished successfully.\nExit Code: %d\nError log: %s", result.getExitCode(), result.getStderr()));
+            }
+
             return result;
         } catch (Exception ex) {
             log.error("Failed to run the container: {}", ex.getMessage());
-            return null;
+            throw ex;
         }
     }
 }

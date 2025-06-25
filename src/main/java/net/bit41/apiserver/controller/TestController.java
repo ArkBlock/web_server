@@ -38,7 +38,7 @@ public class TestController {
     }
 
     @PostMapping("/run")
-    public TestRunResponse run(@RequestBody TestRunRequest body) throws JsonProcessingException {
+    public TestRunResponse run(@RequestBody TestRunRequest body) throws Exception {
         var projectString = jsonMapper.writeValueAsString(body.project());
         var code = codeMaker.modelCodeGenerator(projectString, body.codeLang());
 

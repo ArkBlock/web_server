@@ -81,6 +81,12 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             }
         } catch (Exception ex) {
             log.error("The error is occurred when handling the websocket packet: {}", ex.getMessage());
+
+            var errAck = TrainErrorAckPacket.builder()
+                    .message(ex.getLocalizedMessage())
+                    .build();
+            session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(errAck)));
+
             session.close();
         }
     }
@@ -115,7 +121,20 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         sessionDataMap.put(session.getId(), sessionData);
 
         // Run the code.
-        var task = CompletableFuture.supplyAsync(runner::run, taskExecutor);
+        var task = CompletableFuture.supplyAsync(() -> {
+            try {
+                return runner.run();
+            } catch (Exception ex) {
+                var errAck = TrainErrorAckPacket.builder()
+                        .message(ex.getLocalizedMessage())
+                        .build();
+                try {
+                    session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(errAck)));
+                } catch (IOException ignored) {}
+
+                return null;
+            }
+        }, taskExecutor);
         sessionData.setRunTask(task);
 
         var sockTask = CompletableFuture.runAsync(new InTrainSocketRunnable(
