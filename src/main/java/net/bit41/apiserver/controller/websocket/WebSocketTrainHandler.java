@@ -105,6 +105,8 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         // Init Ack Packet
         var ackPacket = TrainInitAckPacket.builder()
                 .runId(runner.getRunId())
+                .codeLang(runner.getCode().getCodeLang())
+                .code(runner.getCode().getCode())
                 .build();
         session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(ackPacket)));
 

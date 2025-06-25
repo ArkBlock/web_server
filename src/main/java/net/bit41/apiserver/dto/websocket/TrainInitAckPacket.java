@@ -1,6 +1,7 @@
 package net.bit41.apiserver.dto.websocket;
 
 import lombok.*;
+import net.bit41.modelcodegenerator.CodeLang;
 
 import java.util.UUID;
 
@@ -16,4 +17,6 @@ public class TrainInitAckPacket implements TrainPacket {
     }
 
     private UUID runId;
+    private CodeLang codeLang;
+    private String code;
 }
