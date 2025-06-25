@@ -19,6 +19,8 @@ public class BasicCodeGenerator extends CodeGenerator {
 				from keras import layers
 				from api_sender import ApiSender
 				
+				sender = ApiSender()
+				
 				(train_data, train_label), (test_data , test_label) = mnist.load_data()
 				
 				train_data = train_data.reshape((60000,28*28))

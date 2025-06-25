@@ -14,7 +14,6 @@ public class NetCodeGenerator extends CodeGenerator{
 	//----------------------------------------
 	private void createNetCode(){
 		super.code= """
-				sender = ApiSender()
 				sender.send_end(loss , acc , val_loss , val_acc)
 				sender.close()
 				""";
