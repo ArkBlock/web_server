@@ -1,6 +1,7 @@
 package net.bit41.apiserver.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,6 +21,7 @@ public class TestController {
 
     private final ModelCodeGenerator codeMaker;
     private final FileManager fileManager;
+    private final ObjectMapper jsonMapper;
 
     @GetMapping("/hello")
     public String hello(HttpServletRequest request) {
@@ -31,12 +33,14 @@ public class TestController {
 
     @PostMapping("/code")
     public ModelCode code(@RequestBody TestRunRequest body) throws JsonProcessingException {
-        return codeMaker.modelCodeGenerator(body.data(), body.lang());
+        var projectString = jsonMapper.writeValueAsString(body.project());
+        return codeMaker.modelCodeGenerator(projectString, body.codeLang());
     }
 
     @PostMapping("/run")
     public TestRunResponse run(@RequestBody TestRunRequest body) throws JsonProcessingException {
-        var code = codeMaker.modelCodeGenerator(body.data(), body.lang());
+        var projectString = jsonMapper.writeValueAsString(body.project());
+        var code = codeMaker.modelCodeGenerator(projectString, body.codeLang());
 
         var runner = new CodeRunner(fileManager, code);
         runner.init();

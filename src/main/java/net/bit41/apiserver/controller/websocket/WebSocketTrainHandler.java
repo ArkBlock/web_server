@@ -1,7 +1,6 @@
 package net.bit41.apiserver.controller.websocket;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.websocket.*;
@@ -31,9 +30,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
-
-    private final ObjectMapper mapper = new ObjectMapper()
-            .setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
+    private final ObjectMapper jsonMapper;
 
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
     private final Map<String, WebSocketSessionData> sessionDataMap = new ConcurrentHashMap<>();
@@ -64,7 +61,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
     @Override
     protected void handleTextMessage(@NotNull WebSocketSession session, @NotNull TextMessage message) throws Exception {
         try {
-            var packet = mapper.readValue(message.getPayload(), TrainPacket.class);
+            var packet = jsonMapper.readValue(message.getPayload(), TrainPacket.class);
             log.debug("The websocket train packet is received: {}", packet);
 
             // Check the session is initialized.
@@ -93,7 +90,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
         // Generate the code.
-        var projectString = mapper.writeValueAsString(packet.getCode());
+        var projectString = jsonMapper.writeValueAsString(packet.getCode());
         var code = codeMaker.modelCodeGenerator(projectString, packet.getCodeLang());
         if (code == null)
             throw new RuntimeException("The code cannot be generated from the data.");
@@ -109,7 +106,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         var ackPacket = TrainInitAckPacket.builder()
                 .runId(runner.getRunId())
                 .build();
-        session.sendMessage(new TextMessage(mapper.writeValueAsString(ackPacket)));
+        session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(ackPacket)));
 
         // Init session data
         var sessionData = new WebSocketSessionData(System.currentTimeMillis());
@@ -121,7 +118,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
 
         var sockTask = CompletableFuture.runAsync(new InTrainSocketRunnable(
                 unixSocketManager,
-                mapper,
+                jsonMapper,
                 runner.getRunId(),
                 session,
                 sessionData

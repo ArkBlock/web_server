@@ -1,5 +1,6 @@
 package net.bit41.apiserver.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.controller.websocket.WebSocketTrainHandler;
@@ -22,11 +23,18 @@ public class WebSocketConfig implements WebSocketConfigurer {
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
+    private final ObjectMapper jsonMapper;
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(
-                        new WebSocketTrainHandler(codeMaker, fileManager, unixSocketManager, taskExecutor),
+                        new WebSocketTrainHandler(
+                                codeMaker,
+                                fileManager,
+                                unixSocketManager,
+                                taskExecutor,
+                                jsonMapper
+                        ),
                         "/ws/train"
                 )
                 .setAllowedOrigins(appProps.getCors().getOrigins());

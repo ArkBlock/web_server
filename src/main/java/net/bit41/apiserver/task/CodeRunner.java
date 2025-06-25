@@ -41,16 +41,6 @@ public class CodeRunner {
     public void init() {
         try (var writer = new FileWriter(codePath.toFile())) {
             writer.write(code.getCode());
-
-            // Temp code for test!!
-            writer.write("""
-                    \nfrom api_sender import ApiSender
-                    import time
-                    sender = ApiSender()
-                    sender.send_progress(3, 5, [235, 235, 142, None, None], 235, [5032, 5001, 3204, None, None], [5, 4, 4, None, None], [0.129, 0.0333, 0.0201, None, None], [0.9607, 0.98, 0.993, None, None], [1.5187, 0.1008, 0.0385, None, None], [0.5319, 0.969, 0.9885, None, None])
-                    time.sleep(1.23)
-                    sender.send_end([1.0, 0.4], [0.4, 0.55], [0.5, 0.6], [0.3, 0.44])
-                    """);
         } catch (Exception ex) {
             log.error("Failed to create the python code file.", ex);
         }
