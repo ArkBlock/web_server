@@ -15,5 +15,5 @@ public class TrainInitPacket implements TrainPacket {
     }
 
     private CodeLang codeLang;
-    private String code;
+    private Object code;
 }
