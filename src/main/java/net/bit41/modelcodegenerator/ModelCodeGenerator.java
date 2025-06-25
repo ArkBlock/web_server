@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelCodeGenerator {
 
-	private ArrayList<CodeGenerator> codes = new ArrayList<>();
+	private ArrayList<CodeGenerator> codes;
 	private ModelConfig modelConfig;
 	private CodeLang codeLang;
 	//------------------------------------------------------
@@ -34,6 +34,7 @@ public class ModelCodeGenerator {
 		this.modelConfig = om.readValue(jsonData, ModelConfig.class);
 	}
 	private void createCodes(){
+		codes = new ArrayList<>();
 		codes.add(new BasicCodeGenerator());
 		for(int i = 0; i < modelConfig.layers.size(); i++){
 			codes.add(new LayerCodeGenerator(
