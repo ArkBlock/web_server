@@ -90,7 +90,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
         // Generate the code.
-        var projectString = jsonMapper.writeValueAsString(packet.getCode());
+        var projectString = jsonMapper.writeValueAsString(packet.getProject());
         var code = codeMaker.modelCodeGenerator(projectString, packet.getCodeLang());
         if (code == null)
             throw new RuntimeException("The code cannot be generated from the data.");
