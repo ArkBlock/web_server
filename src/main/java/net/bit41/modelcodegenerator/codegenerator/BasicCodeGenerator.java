@@ -17,8 +17,9 @@ public class BasicCodeGenerator extends CodeGenerator {
 				from keras.models import Model, Sequential
 				from keras.datasets import mnist
 				from keras import layers
-				from api_sender import ApiSender
-				import callback
+				from sklearn.model_selection import train_test_split
+				from modules.api_sender import ApiSender
+				import modules.callback
 				
 				sender = ApiSender()
 				
