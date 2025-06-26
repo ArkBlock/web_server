@@ -18,6 +18,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 				from keras.datasets import mnist
 				from keras import layers
 				from api_sender import ApiSender
+				import callback
 				
 				sender = ApiSender()
 				

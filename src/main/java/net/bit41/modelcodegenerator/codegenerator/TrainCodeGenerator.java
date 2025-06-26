@@ -20,9 +20,16 @@ public class TrainCodeGenerator extends CodeGenerator {
 	//----------------------------------------
 	private void createTrainCode(){
 		super.code = String.format("""
-				history = model.fit(train_data ,train_label ,epochs=%d , batch_size=%d, validation_split=0.2)
-				history_dict = history.history
+				train_data , train_data_val = train_test_split(train_data , test_size=0.2 , random_state=42)
+				train_label , train_label_val = train_test_split(train_label , test_size=0.2 , random_state=42)
+				prograss = callback.ProgressCallback(train_data_val,train_label_val)
 				
+				history = model.fit(
+						train_data ,train_label ,epochs=%d , batch_size=%d,
+						validation_data=(train_data_val,train_label_val), callbacks=[prograss]
+				)
+				
+				history_dict = history.history
 				loss = history_dict["loss"]
 				val_loss = history_dict["val_loss"]
 				acc = history_dict["accuracy"]
