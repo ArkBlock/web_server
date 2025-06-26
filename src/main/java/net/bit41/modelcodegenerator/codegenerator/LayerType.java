@@ -3,6 +3,7 @@ package net.bit41.modelcodegenerator.codegenerator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public enum LayerType {
+	@JsonProperty("input") Input,
 	@JsonProperty("dense") Dense,
 	@JsonProperty("flatten") Flatten,
 	@JsonProperty("conv_1d") Conv1D,
