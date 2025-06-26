@@ -36,11 +36,17 @@ public class ModelCodeGenerator {
 	}
 	private void createCodes(){
 		codes.add(new BasicCodeGenerator());
-		for(int i = 0; i < modelConfig.layers.size(); i++){
+		codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
+				modelConfig.layers.getFirst().options , 0 , "input_layer"));
+		codes.add(new LayerCodeGenerator(modelConfig.layers.get(1).type,
+				modelConfig.layers.get(1).options, 1, " "));
+		for(int i = 0; i < modelConfig.layers.size()-1; i++){
 			codes.add(new LayerCodeGenerator(
 					modelConfig.layers.get(i).type,
-					modelConfig.layers.get(i).options, i));
+					modelConfig.layers.get(i).options, i, "data"));
 		}
+		codes.add(new LayerCodeGenerator(modelConfig.layers.getLast().type,
+				modelConfig.layers.getLast().options, 0, "output_layer"));
 		codes.add(new CompileCodeGenerator(
 				modelConfig.compile.optimizer,
 				modelConfig.compile.loss,

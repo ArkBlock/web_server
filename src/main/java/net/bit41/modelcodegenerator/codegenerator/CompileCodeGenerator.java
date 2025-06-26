@@ -1,6 +1,6 @@
 package net.bit41.modelcodegenerator.codegenerator;
 
-import net.bit41.modelcodegenerator.modeldto.ModelConfig;
+//import net.bit41.modelcodegenerator.modeldto.ModelConfig;
 
 import java.util.List;
 
@@ -28,10 +28,17 @@ public class CompileCodeGenerator extends CodeGenerator {
 			metrics.append(met);
 		}
 		super.code =  String.format("""
+				
+				
+				model = Model(inputs = input_layer, outputs = output_layer)
+				
 				model.compile(
 				    optimizer="%s",
 				    loss="%s",
 				    metrics=["%s"]
-				)\n""",optimizer, loss, metrics);
+				)
+				
+				
+				""",optimizer, loss, metrics);
 	}
 }

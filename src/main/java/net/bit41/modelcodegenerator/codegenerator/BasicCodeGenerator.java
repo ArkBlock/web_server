@@ -14,7 +14,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 	//----------------------------------------
 	private void createBasicCode(){
 		 super.code = """
-				from keras.models import Model, Sequential
+				from keras.models import Model
 				from keras.datasets import mnist
 				from keras import layers
 				from sklearn.model_selection import train_test_split
@@ -30,7 +30,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 				test_data = test_data.reshape((10000,28*28))
 				test_data = test_data.astype("float32")/255
 				
-				model = Sequential()
+				
 				""";
 	}
 }

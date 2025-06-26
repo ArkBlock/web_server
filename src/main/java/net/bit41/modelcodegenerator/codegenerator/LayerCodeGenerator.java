@@ -8,12 +8,14 @@ public class LayerCodeGenerator extends CodeGenerator {
 	private final LayerType type;
 	private final Map<String, Object> options;
 	private final int idx;
+
 	//----------------------------------------
-	public LayerCodeGenerator(LayerType type,Map<String, Object> options, int idx){
+
+	public LayerCodeGenerator(LayerType type,Map<String, Object> options, Integer idx, String dataname){
 		this.type = type;
 		this.options = options;
 		this.idx = idx;
-		createLayerCode();
+		createLayerCode(dataname);
 	}
 	//----------------------------------------
 	@Override
@@ -21,10 +23,21 @@ public class LayerCodeGenerator extends CodeGenerator {
 		return super.code;
 	}
 	//----------------------------------------
-	private void createLayerCode(){
+
+	private void createLayerCode(String dataname) {
 		String optCode = createOptionCode();
-		super.code = String.format("model.add(layers.%s(%s))\n", type.toString(), optCode);
+
+		switch (dataname){
+			case "input_layer" : super.code = "input_layer = layers.Input(shape=(28*28,))\n"; break;
+			case "output_layer" : super.code = String.format("output_layer = layers.%s(%s)(data)\n",
+					type.toString(), optCode); break;
+			case "data" : super.code = String.format("data = layers.%s(%s)(data)\n",
+					type.toString(), optCode); break;
+			default :
+				super.code = String.format("data = layers.%s(%s)(input_layer)\n", type.toString(), optCode);
+		}
 	}
+
 	private String createOptionCode() {
 		StringBuilder optionCode = new StringBuilder();
 		for(var opt : options.entrySet()){
