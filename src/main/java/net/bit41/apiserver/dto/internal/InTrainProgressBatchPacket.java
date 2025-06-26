@@ -9,17 +9,15 @@ import java.util.List;
 @Builder
 @Getter
 @ToString
-public class InTrainProgressPacket implements InTrainPacket {
+public class InTrainProgressBatchPacket implements InTrainPacket {
     @Override
     public InTrainPacketId getId() {
-        return InTrainPacketId.Progress;
+        return InTrainPacketId.ProgressBatch;
     }
 
-    private int epochs;
-    private int totalEpochs;
-    private List<Integer> batches;
+    private int batch;
     private int totalBatches;
-    private List<Integer> epochTotalDurations;
+    private int epochTotalDuration;
     private List<Integer> batchPerDurations;
     private List<Float> loss;
     private List<Float> acc;

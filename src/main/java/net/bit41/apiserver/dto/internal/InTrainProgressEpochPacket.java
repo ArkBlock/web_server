@@ -1,0 +1,18 @@
+package net.bit41.apiserver.dto.internal;
+
+import lombok.*;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+@Getter
+@ToString
+public class InTrainProgressEpochPacket implements InTrainPacket {
+    @Override
+    public InTrainPacketId getId() {
+        return InTrainPacketId.ProgressEpoch;
+    }
+
+    private int epoch;
+    private int totalEpochs;
+}

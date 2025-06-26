@@ -15,7 +15,7 @@ public class TrainProgressAckPacket implements TrainPacket {
         return TrainPacketId.ProgressAck;
     }
 
-    private int epochs;
+    private int epoch;
     private int totalEpochs;
     private List<Integer> batches;
     private int totalBatches;
