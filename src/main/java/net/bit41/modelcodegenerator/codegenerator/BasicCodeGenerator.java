@@ -19,7 +19,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 				from keras import layers
 				from sklearn.model_selection import train_test_split
 				from modules.api_sender import ApiSender
-				import modules.callback
+				from modules.callback import ProgressCallback
 				
 				sender = ApiSender()
 				
