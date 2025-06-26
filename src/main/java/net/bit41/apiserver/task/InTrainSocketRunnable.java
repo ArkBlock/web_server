@@ -32,6 +32,8 @@ public class InTrainSocketRunnable implements Runnable {
     private Integer[] batches;
     private int totalBatches;
     private Integer[] epochTotalDurations;
+    private Float[] loss;
+    private Float[] acc;
 
     @Override
     public void run() {
@@ -72,11 +74,15 @@ public class InTrainSocketRunnable implements Runnable {
         epochTotalDurations = new Integer[totalEpochs];
         batches = new Integer[totalEpochs];
         totalBatches = packet.getTotalBatches();
+        loss = new Float[totalEpochs];
+        acc = new Float[totalEpochs];
     }
 
     private void handleInProgressBatchPacket(WebSocketSession session, InTrainProgressBatchPacket packet) throws IOException {
         batches[epoch - 1] = packet.getBatch();
         epochTotalDurations[epoch - 1] = packet.getEpochTotalDuration();
+        loss[epoch - 1] = packet.getLoss();
+        acc[epoch - 1] = packet.getAcc();
 
         var wsPacket = TrainProgressAckPacket.builder()
                 .epoch(epoch)
@@ -86,8 +92,8 @@ public class InTrainSocketRunnable implements Runnable {
                 .epochTotalDurations(Arrays.asList(epochTotalDurations))
 
                 .batchPerDurations(packet.getBatchPerDurations())
-                .loss(packet.getLoss())
-                .acc(packet.getAcc())
+                .loss(Arrays.asList(loss))
+                .acc(Arrays.asList(acc))
                 .valLoss(packet.getValLoss())
                 .valAcc(packet.getValAcc())
                 .build();

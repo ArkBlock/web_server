@@ -56,8 +56,8 @@ class ProgressCallback(callbacks.Callback):
             self.total_batches,
             self.epoch_duration,
             self.batch_mean_time.tolist(),
-            self.loss,
-            self.acc,
+            logs.get('loss'),
+            logs.get('accuracy'),
             self.val_loss.tolist(),
             self.val_acc.tolist()
         )
