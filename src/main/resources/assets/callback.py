@@ -20,8 +20,6 @@ class ProgressCallback(callbacks.Callback):
     def on_train_begin(self, logs=None):
         self.batch_times = np.empty((self.params['steps']))
         self.batch_mean_time = np.empty((self.params['epochs']), dtype=np.int32)
-        self.val_loss = np.empty((self.params['epochs']))
-        self.val_acc = np.empty((self.params['epochs']))
         self.total_epochs = self.params['epochs']                           #====================== 총 에포크
         self.total_batches = self.params['steps']    #====================== 총 배치
 
@@ -46,10 +44,7 @@ class ProgressCallback(callbacks.Callback):
         self.batch_times[batch] = self.batch_duration
         self.batch_times_mean = np.mean(self.batch_times[:batch])
         self.batch_times_mean = np.int32(self.batch_times_mean)
-        #loss, acc = self.model.evaluate(self.X,self.y,verbose=0)            #===================== 에폭 당 손실 정확
-        loss, acc = -1, -1
-        self.loss = [loss]
-        self.acc = [acc]
+        #val_loss, val_acc = self.model.evaluate(self.X, self.y, verbose=0)            #===================== 에폭 당 손실 정확
 
         self.sender.send_progress_batch(
             batch + 1,
@@ -57,9 +52,7 @@ class ProgressCallback(callbacks.Callback):
             self.epoch_duration,
             self.batch_mean_time.tolist(),
             logs.get('loss'),
-            logs.get('accuracy'),
-            self.val_loss.tolist(),
-            self.val_acc.tolist()
+            logs.get('accuracy')
         )
 
 ################################################################################
@@ -69,7 +62,9 @@ class ProgressCallback(callbacks.Callback):
 
         self.sender.send_progress_epoch(
             epoch + 1,
-            self.total_epochs
+            self.total_epochs,
+            None,
+            None
         )
 
 ################################################################################
@@ -81,12 +76,12 @@ class ProgressCallback(callbacks.Callback):
         print(f"============= {epoch} ============= {self.epoch_duration}ms {self.batch_times_mean}ms") #========= 에폭크 당 배치 시간 평균 리스트
         val_loss = logs.get('val_loss')
         val_acc = logs.get('val_accuracy')
-        self.val_loss[epoch] = val_loss       #================================= 에폭 당 손실 리스트
-        self.val_acc[epoch] = val_acc         #================================= 에폭 당 정확 리스트
         if (val_acc is not None) and (val_loss is not None):
             print(f"val_loss: {val_loss}\nval_acc: {val_acc}")
 
         self.sender.send_progress_epoch(
             epoch + 1,
-            self.total_epochs
+            self.total_epochs,
+            val_loss,
+            val_acc
         )

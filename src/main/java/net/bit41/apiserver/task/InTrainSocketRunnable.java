@@ -34,6 +34,8 @@ public class InTrainSocketRunnable implements Runnable {
     private Integer[] epochTotalDurations;
     private Float[] loss;
     private Float[] acc;
+    private Float[] valLoss;
+    private Float[] valAcc;
 
     @Override
     public void run() {
@@ -76,6 +78,8 @@ public class InTrainSocketRunnable implements Runnable {
         totalBatches = packet.getTotalBatches();
         loss = new Float[totalEpochs];
         acc = new Float[totalEpochs];
+        valLoss = new Float[totalEpochs];
+        valAcc = new Float[totalEpochs];
     }
 
     private void handleInProgressBatchPacket(WebSocketSession session, InTrainProgressBatchPacket packet) throws IOException {
@@ -90,12 +94,11 @@ public class InTrainSocketRunnable implements Runnable {
                 .batches(Arrays.asList(batches))
                 .totalBatches(totalBatches)
                 .epochTotalDurations(Arrays.asList(epochTotalDurations))
-
                 .batchPerDurations(packet.getBatchPerDurations())
                 .loss(Arrays.asList(loss))
                 .acc(Arrays.asList(acc))
-                .valLoss(packet.getValLoss())
-                .valAcc(packet.getValAcc())
+                .valLoss(Arrays.asList(valLoss))
+                .valAcc(Arrays.asList(valAcc))
                 .build();
 
         session.sendMessage(new TextMessage(mapper.writeValueAsString(wsPacket)));
@@ -103,6 +106,8 @@ public class InTrainSocketRunnable implements Runnable {
 
     private void handleInProgressEpochPacket(WebSocketSession session, InTrainProgressEpochPacket packet) throws IOException {
         epoch = packet.getEpoch();
+        valLoss[epoch - 1] = packet.getValLoss();
+        valAcc[epoch - 1] = packet.getValAcc();
 
         var wsPacket = TrainProgressAckPacket.builder()
                 .epoch(epoch)
@@ -110,12 +115,11 @@ public class InTrainSocketRunnable implements Runnable {
                 .batches(Arrays.asList(batches))
                 .totalBatches(totalBatches)
                 .epochTotalDurations(Arrays.asList(epochTotalDurations))
-
                 .batchPerDurations(new ArrayList<>())
-                .loss(new ArrayList<>())
-                .acc(new ArrayList<>())
-                .valLoss(new ArrayList<>())
-                .valAcc(new ArrayList<>())
+                .loss(Arrays.asList(loss))
+                .acc(Arrays.asList(acc))
+                .valLoss(Arrays.asList(valLoss))
+                .valAcc(Arrays.asList(valAcc))
                 .build();
 
         session.sendMessage(new TextMessage(mapper.writeValueAsString(wsPacket)));

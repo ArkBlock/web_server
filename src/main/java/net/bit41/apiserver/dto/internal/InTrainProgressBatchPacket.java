@@ -21,6 +21,4 @@ public class InTrainProgressBatchPacket implements InTrainPacket {
     private List<Integer> batchPerDurations;
     private float loss;
     private float acc;
-    private List<Float> valLoss;
-    private List<Float> valAcc;
 }

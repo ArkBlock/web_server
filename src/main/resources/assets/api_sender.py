@@ -47,9 +47,7 @@ class ApiSender():
         epoch_total_duration: int,
         batch_per_durations: list[int],
         loss: float,
-        acc: float,
-        val_loss: list[float],
-        val_acc: list[float]
+        acc: float
     ):
         self.send_packet(json.dumps({
             "id": "ProgressBatch",
@@ -59,21 +57,23 @@ class ApiSender():
             "epoch_total_duration": epoch_total_duration,
             "batch_per_durations": batch_per_durations,
             "loss": loss,
-            "acc": acc,
-            "val_loss": val_loss,
-            "val_acc": val_acc
+            "acc": acc
         }))
 
     def send_progress_epoch(
         self,
         epoch: int,
-        total_epochs: int
+        total_epochs: int,
+        val_loss: float | None,
+        val_acc: float | None
     ):
         self.send_packet(json.dumps({
             "id": "ProgressEpoch",
 
             "epoch": epoch,
-            "total_epochs": total_epochs
+            "total_epochs": total_epochs,
+            "val_loss": val_loss,
+            "val_acc": val_acc
         }))
 
     def send_end(self, loss: list[float], acc: list[float], val_loss: list[float], val_acc: list[float]):

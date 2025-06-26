@@ -15,4 +15,6 @@ public class InTrainProgressEpochPacket implements InTrainPacket {
 
     private int epoch;
     private int totalEpochs;
+    private Float valLoss;
+    private Float valAcc;
 }
