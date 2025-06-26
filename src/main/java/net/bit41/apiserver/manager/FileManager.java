@@ -36,13 +36,15 @@ public class FileManager {
     }
 
     public Path getTmpPythonModulePath() {
-        return APP_RUN_TMP_DIR.resolve("api_sender.py");
+        return APP_RUN_TMP_DIR.resolve("python_modules");
     }
 
     @PostConstruct
     public void init() {
         APP_RUN_TMP_DIR.toFile().mkdirs();
-        saveResource("assets/api_sender.py", APP_RUN_TMP_DIR.resolve("api_sender.py"));
+        getTmpPythonModulePath().toFile().mkdirs();
+        saveResource("assets/api_sender.py", getTmpPythonModulePath().resolve("api_sender.py"));
+        saveResource("assets/callback.py", getTmpPythonModulePath().resolve("callback.py"));
 
         APP_TMP_DIR.toFile().mkdirs();
     }

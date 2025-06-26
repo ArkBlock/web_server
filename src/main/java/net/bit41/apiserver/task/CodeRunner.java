@@ -18,7 +18,8 @@ import java.util.UUID;
 @Getter
 @Slf4j
 public class CodeRunner {
-    public static final DockerImageName DOCKER_IMAGE_TENSORFLOW = DockerImageName.parse("tensorflow/tensorflow:2.19.0");
+    public static final DockerImageName DOCKER_IMAGE_AI_TRAIN =
+            DockerImageName.parse("gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.1.0");
 
     private final UUID runId;
     private final ModelCode code;
@@ -47,7 +48,7 @@ public class CodeRunner {
     }
 
     public Container.ExecResult run() throws Exception {
-        try (var container = new GenericContainer<>(DOCKER_IMAGE_TENSORFLOW)) {
+        try (var container = new GenericContainer<>(DOCKER_IMAGE_AI_TRAIN)) {
             container
                     // To prevent the container stop.
                     .withCommand("sleep 1800") // Max 30 mins
@@ -58,7 +59,7 @@ public class CodeRunner {
                     )
                     .withCopyFileToContainer(
                             MountableFile.forHostPath(fileManager.getTmpPythonModulePath()),
-                            "/app/api_sender.py"
+                            "/app/modules/"
                     )
                     // UNIX socket for internal communication
                     .withFileSystemBind(
@@ -76,7 +77,7 @@ public class CodeRunner {
             log.debug("- STDERR: {}", result.getStderr());
 
             if (result.getExitCode() != 0) {
-                throw new RuntimeException(String.format("The train is not finished successfully.\nExit Code: %d\nError log: %s", result.getExitCode(), result.getStderr()));
+                throw new RuntimeException(String.format("The train is not finished successfully!\n\nExit Code: %d\nError log: %s", result.getExitCode(), result.getStderr()));
             }
 
             return result;

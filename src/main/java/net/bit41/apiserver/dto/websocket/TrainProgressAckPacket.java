@@ -12,7 +12,7 @@ import java.util.List;
 public class TrainProgressAckPacket implements TrainPacket {
     @Override
     public TrainPacketId getId() {
-        return TrainPacketId.Progress;
+        return TrainPacketId.ProgressAck;
     }
 
     private int epochs;

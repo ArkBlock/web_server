@@ -35,8 +35,11 @@ out/
 ### VS Code ###
 .vscode/
 
+# Docker
+/docker/
+
 # App
 .env
 .env.*
-docs/
-run/
+/docs/
+/run/

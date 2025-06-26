@@ -4,7 +4,7 @@ public enum TrainPacketId {
     Init,
     InitAck,
 
-    Progress,
+    ProgressAck,
 
     EndAck,
 

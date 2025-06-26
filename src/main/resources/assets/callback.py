@@ -1,6 +1,4 @@
 from keras import callbacks
-from api_sender import ApiSender
-
 import time
 import numpy as np
 
@@ -21,12 +19,13 @@ class ProgressCallback(callbacks.Callback):
 
     def on_train_begin(self, logs=None):
         self.batch_times = np.empty((self.params['steps']))
-        self.batch_mean_time = np.empty((self.params['epochs']))
-        self.epoch_times = np.empty((self.params['epochs']))
+        self.batch_mean_time = np.empty((self.params['epochs']), dtype=np.int32)
+        self.epoch_times = np.empty((self.params['epochs']), dtype=np.int32)
         self.val_loss = np.empty((self.params['epochs']))
         self.val_acc = np.empty((self.params['epochs']))
         self.total_epochs = self.params['epochs']                           #====================== 총 에포크
-        self.total_batchs = self.params['epochs'] * self.params['steps']    #====================== 총 배치
+        self.total_batches = self.params['steps']    #====================== 총 배치
+        self.batches = [None] * self.total_epochs
 
 ################################################################################
 
@@ -38,13 +37,27 @@ class ProgressCallback(callbacks.Callback):
 ################################################################################
 
     def on_batch_end(self, batch, logs=None):
+        self.batches[self.current_epoch] = batch
         self.batch_duration = int((self.end_time-self.start_time)*1000)
         self.batch_times[batch-1] = self.batch_duration
         self.batch_times_mean = np.mean(self.batch_times[:batch])
         self.batch_times_mean = np.int32(self.batch_times_mean)
-        loss, acc = self.model.evaluate(self.X,self.y,verbose=0)            #===================== 에폭 당 손실 정확
-        print(f"loss: {loss}\nacc: {acc}")
-        print(f"{batch} / {self.params['steps']} : {self.batch_times_mean} ms")
+        #loss, acc = self.model.evaluate(self.X,self.y,verbose=0)            #===================== 에폭 당 손실 정확
+        loss, acc = -1, -1
+        self.loss = [loss]
+        self.acc = [acc]
+        self.sender.send_progress(
+            self.current_epoch,
+            self.total_epochs,
+            self.batches,
+            self.total_batches,
+            self.batch_mean_time.tolist(),
+            self.epoch_times.tolist(),
+            self.loss,
+            self.acc,
+            self.val_loss.tolist(),
+            self.val_acc.tolist()
+        )
 
 ################################################################################
 
