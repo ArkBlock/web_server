@@ -22,7 +22,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 		super.code = String.format("""
 				train_data , train_data_val = train_test_split(train_data , test_size=0.2 , random_state=42)
 				train_label , train_label_val = train_test_split(train_label , test_size=0.2 , random_state=42)
-				prograss = ProgressCallback(train_data_val, train_label_val)
+				prograss = ProgressCallback(train_data_val, train_label_val, sender)
 				
 				history = model.fit(
 						train_data ,train_label ,epochs=%d , batch_size=%d,
