@@ -16,3 +16,7 @@
 ```
 DEPLOY_TOKEN=ExampleToken1234
 ```
+
+## 구조도
+
+![Diagram](./docs/Diagram.png)
