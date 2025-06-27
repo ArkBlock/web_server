@@ -46,7 +46,6 @@ public class InTrainSocketRunnable implements Runnable {
                 var rawPacket = unixSocketManager.readInternalRunPacket(sock);
                 if (rawPacket == null)
                     break;
-                System.out.println(rawPacket);
 
                 var inPacket = mapper.readValue(rawPacket, InTrainPacket.class);
                 log.debug("The internal run packet is received: {}", inPacket);
