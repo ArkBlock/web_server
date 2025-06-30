@@ -6,10 +6,15 @@ def eprint(*args, **kwargs):
     print(*args, file=sys.stderr, **kwargs)
 
 class ApiSender():
-    def __init__(self, local_test=False):
+    def __init__(self, local_print=False, local_socket=False):
+        self.local_print = local_print
+        if local_print:
+            print("The ApiSender is initialized without UNIX Socket! (Local Print Mode)")
+            return
+
         self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
         try:
-            self.sock.connect("bit41.sock" if local_test else "/var/run/bit41.sock")
+            self.sock.connect("bit41.sock" if local_socket else "/var/run/bit41.sock")
         except Exception as err:
             eprint("Cannot connect to the bit41 UNIX socket:", err)
 
@@ -20,6 +25,9 @@ class ApiSender():
             pass
 
     def send_packet(self, packet: str):
+        if self.local_print:
+            print("Send packet ({}): {}".format(len(packet), packet))
+
         try:
             # size
             self.sock.sendall(len(packet).to_bytes(4))
@@ -45,7 +53,7 @@ class ApiSender():
         batch: int,
         total_batches: int,
         epoch_total_duration: int,
-        batch_per_durations: list[int],
+        batch_per_duration: int,
         loss: float,
         acc: float
     ):
@@ -55,7 +63,7 @@ class ApiSender():
             "batch": batch,
             "total_batches": total_batches,
             "epoch_total_duration": epoch_total_duration,
-            "batch_per_durations": batch_per_durations,
+            "batch_per_duration": batch_per_duration,
             "loss": loss,
             "acc": acc
         }))

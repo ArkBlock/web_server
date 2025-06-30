@@ -2,8 +2,6 @@ package net.bit41.apiserver.dto.internal;
 
 import lombok.*;
 
-import java.util.List;
-
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -18,7 +16,7 @@ public class InTrainProgressBatchPacket implements InTrainPacket {
     private int batch;
     private int totalBatches;
     private int epochTotalDuration;
-    private List<Integer> batchPerDurations;
+    private int batchPerDuration;
     private float loss;
     private float acc;
 }

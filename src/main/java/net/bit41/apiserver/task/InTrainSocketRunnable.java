@@ -12,7 +12,6 @@ import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -32,6 +31,7 @@ public class InTrainSocketRunnable implements Runnable {
     private Integer[] batches;
     private int totalBatches;
     private Integer[] epochTotalDurations;
+    private Integer[] batchPerDuration;
     private Float[] loss;
     private Float[] acc;
     private Float[] valLoss;
@@ -73,6 +73,7 @@ public class InTrainSocketRunnable implements Runnable {
     private void handleInProgressInitPacket(WebSocketSession session, InTrainProgressInitPacket packet) throws IOException {
         totalEpochs = packet.getTotalEpochs();
         epochTotalDurations = new Integer[totalEpochs];
+        batchPerDuration = new Integer[totalEpochs];
         batches = new Integer[totalEpochs];
         totalBatches = packet.getTotalBatches();
         loss = new Float[totalEpochs];
@@ -84,6 +85,7 @@ public class InTrainSocketRunnable implements Runnable {
     private void handleInProgressBatchPacket(WebSocketSession session, InTrainProgressBatchPacket packet) throws IOException {
         batches[epoch - 1] = packet.getBatch();
         epochTotalDurations[epoch - 1] = packet.getEpochTotalDuration();
+        batchPerDuration[epoch - 1] = packet.getBatchPerDuration();
         loss[epoch - 1] = packet.getLoss();
         acc[epoch - 1] = packet.getAcc();
 
@@ -93,7 +95,7 @@ public class InTrainSocketRunnable implements Runnable {
                 .batches(Arrays.asList(batches))
                 .totalBatches(totalBatches)
                 .epochTotalDurations(Arrays.asList(epochTotalDurations))
-                .batchPerDurations(packet.getBatchPerDurations())
+                .batchPerDurations(Arrays.asList(batchPerDuration))
                 .loss(Arrays.asList(loss))
                 .acc(Arrays.asList(acc))
                 .valLoss(Arrays.asList(valLoss))
@@ -114,7 +116,7 @@ public class InTrainSocketRunnable implements Runnable {
                 .batches(Arrays.asList(batches))
                 .totalBatches(totalBatches)
                 .epochTotalDurations(Arrays.asList(epochTotalDurations))
-                .batchPerDurations(new ArrayList<>())
+                .batchPerDurations(Arrays.asList(batchPerDuration))
                 .loss(Arrays.asList(loss))
                 .acc(Arrays.asList(acc))
                 .valLoss(Arrays.asList(valLoss))
