@@ -82,7 +82,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         } catch (Exception ex) {
             log.error("The error is occurred when handling the websocket packet: {}", ex.getMessage());
 
-            var errAck = TrainErrorAckPacket.builder()
+            var errAck = TrainRuntimeErrorAckPacket.builder()
                     .message(ex.getLocalizedMessage())
                     .build();
             session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(errAck)));
@@ -125,7 +125,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             try {
                 return runner.run();
             } catch (Exception ex) {
-                var errAck = TrainErrorAckPacket.builder()
+                var errAck = TrainRuntimeErrorAckPacket.builder()
                         .message(ex.getLocalizedMessage())
                         .build();
                 try {

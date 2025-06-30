@@ -8,5 +8,6 @@ public enum TrainPacketId {
 
     EndAck,
 
-    ErrorAck
+    RuntimeErrorAck,
+    BlockErrorAck
 }

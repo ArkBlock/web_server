@@ -7,10 +7,10 @@ import lombok.*;
 @Builder
 @Getter
 @ToString
-public class TrainErrorAckPacket implements TrainPacket {
+public class TrainRuntimeErrorAckPacket implements TrainPacket {
     @Override
     public TrainPacketId getId() {
-        return TrainPacketId.ErrorAck;
+        return TrainPacketId.RuntimeErrorAck;
     }
 
     private String message;
