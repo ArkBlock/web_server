@@ -28,13 +28,14 @@ public class LayerCodeGenerator extends CodeGenerator {
 		String optCode = createOptionCode();
 
 		switch (dataname){
-			case "input_layer" : super.code = "input_layer = layers.Input(shape=(28*28,))\n"; break;
+			//case "input_layer" : super.code = "input_layer = layers.Input(shape=(28*28,))\n"; break;
 			case "output_layer" : super.code = String.format("output_layer = layers.%s(%s)(data)\n",
 					type.toString(), optCode); break;
 			case "data" : super.code = String.format("data = layers.%s(%s)(data)\n",
 					type.toString(), optCode); break;
 			default :
 				super.code = String.format("data = layers.%s(%s)(input_layer)\n", type.toString(), optCode);
+				//"data = layers.%s(%s)(input_layer)\n"
 		}
 	}
 

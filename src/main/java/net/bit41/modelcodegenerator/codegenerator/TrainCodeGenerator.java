@@ -2,8 +2,8 @@ package net.bit41.modelcodegenerator.codegenerator;
 
 public class TrainCodeGenerator extends CodeGenerator {
 
-	public int epochs;
-	public int batch_size;
+	private final int epochs;
+	private final int batch_size;
 	//----------------------------------------
 	public TrainCodeGenerator(int epochs,int batch_size){
 		this.epochs = epochs;
@@ -21,7 +21,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 				
 				train_data , train_data_val = train_test_split(train_data , test_size=0.2 , random_state=42)
 				train_label , train_label_val = train_test_split(train_label , test_size=0.2 , random_state=42)
-				prograss = ProgressCallback(train_data_val, train_label_val, sender)
+				progress = ProgressCallback(train_data_val, train_label_val, sender)
 				
 				history = model.fit(
 						train_data ,train_label ,epochs=%d , batch_size=%d,

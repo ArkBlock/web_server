@@ -25,11 +25,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 				
 				(train_data, train_label), (test_data , test_label) = mnist.load_data()
 				
-				train_data = train_data.reshape((60000,28*28))
-				train_data = train_data.astype("float32")/255
-				test_data = test_data.reshape((10000,28*28))
-				test_data = test_data.astype("float32")/255
-				
+				input_layer = layers.Input(shape=(28,28,1))
 				
 				""";
 	}

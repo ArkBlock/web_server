@@ -30,16 +30,17 @@ public class ModelCodeGenerator {
 		codes.clear();
 		return new ModelCode(modelCode.toString(), codeLang);
 	}
+
 	private void createModelConfig(String jsonData) throws JsonProcessingException {
 		ObjectMapper om = new ObjectMapper();
 		this.modelConfig = om.readValue(jsonData, ModelConfig.class);
 	}
 	private void createCodes(){
 		codes.add(new BasicCodeGenerator());
-		codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
-				modelConfig.layers.getFirst().options , 0 , "input_layer"));
-		codes.add(new LayerCodeGenerator(modelConfig.layers.get(1).type,
-				modelConfig.layers.get(1).options, 1, " "));
+		//codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
+				//modelConfig.layers.getFirst().options , 0 , "input_layer"));
+		codes.add(new LayerCodeGenerator(modelConfig.layers.get(0).type,
+				modelConfig.layers.get(0).options, 0, " "));
 		for(int i = 0; i < modelConfig.layers.size()-1; i++){
 			codes.add(new LayerCodeGenerator(
 					modelConfig.layers.get(i).type,
