@@ -1,8 +1,9 @@
-package net.bit41.blockintellisense.errorchecker;
+package net.bit41.blockintellisense.modelerrorv2;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public enum LayerType {
+// 0은 어떤 형식이라도 받을 수 있음
+public enum LayerDimensionType {
 	@JsonProperty("input") Input,
 	@JsonProperty("dense") Dense(2,2),
 	@JsonProperty("flatten") Flatten(0,2),
@@ -19,11 +20,11 @@ public enum LayerType {
 	private final int input_dim;
 	private final int output_dim;
 
-	LayerType() {
+	LayerDimensionType() {
 		this.input_dim = 0;
 		this.output_dim = 0;
 	}
-	LayerType(int input_dim , int output_dim) {
+	LayerDimensionType(int input_dim , int output_dim) {
 		this.input_dim = input_dim;
 		this.output_dim = output_dim;
 	}

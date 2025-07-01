@@ -1,4 +1,4 @@
-package net.bit41.blockintellisense.errorchecker.modeldto;
+package net.bit41.blockintellisense.modelerrorv2.modeldto;
 
 
 import java.util.List;

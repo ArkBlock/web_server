@@ -1,0 +1,39 @@
+package net.bit41.blockintellisense.modelerrorv2.modelerrorchecker;
+
+import net.bit41.blockintellisense.modelerrorv2.modeldto.LayerConfig;
+import net.bit41.blockintellisense.modelerrorv2.modelerror.DimesionError;
+import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class DimensionErrorChecker extends ModelErrorChecker {
+
+	List<LayerConfig> layers;
+	public DimensionErrorChecker(List<LayerConfig> layers){
+		this.layers = layers;
+	}
+
+	@Override
+	public List<ModelError> check() {
+		List<ModelError> mes = new ArrayList<>();
+		for (int i = 0; i < layers.size() - 1; i++) {
+			if(layers.get(i).type.output_Dim() != 0) {
+				if(layers.get(i).type.output_Dim() != layers.get(i+1).type.input_Dim()){
+					String msg;
+					mes.add(new DimesionError(
+							layers.get(i).id,
+							layers.get(i).type.output_Dim(),
+							layers.get(i+1).type.input_Dim(),
+							String.format("""
+									Dimension Error: %d layer output %d Dim, next layer input %d Dim
+									""",
+									layers.get(i).id, layers.get(i).type.output_Dim(),layers.get(i+1).type.input_Dim())
+							)
+					);
+				}
+			}
+		}
+		return mes;
+	}
+}
