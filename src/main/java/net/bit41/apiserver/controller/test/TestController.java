@@ -1,4 +1,4 @@
-package net.bit41.apiserver.controller;
+package net.bit41.apiserver.controller.test;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
