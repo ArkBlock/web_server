@@ -1,1 +1,1 @@
-rootProject.name = "codemaker"
+rootProject.name = "codegenerator"
