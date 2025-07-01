@@ -37,7 +37,7 @@ dependencies {
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 
-	implementation("net.bit41:codegenerator:0.1.0-20250701.063729-2")
+	implementation("net.bit41:codegenerator:0.1.0-20250701.083219-3")
 
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
