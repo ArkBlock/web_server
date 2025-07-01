@@ -33,7 +33,7 @@ public class LayerCodeGenerator extends CodeGenerator {
 					type.toString(), optCode); break;
 			case "data" : super.code = String.format("data = layers.%s(%s)(data)\n",
 					type.toString(), optCode); break;
-			default :
+			default:
 				super.code = String.format("data = layers.%s(%s)(input_layer)\n", type.toString(), optCode);
 				//"data = layers.%s(%s)(input_layer)\n"
 		}
@@ -46,6 +46,7 @@ public class LayerCodeGenerator extends CodeGenerator {
 				case Integer i -> optionCode.append(String.format("%s=%d,", opt.getKey(), (int) opt.getValue()));
 				case String s -> optionCode.append(String.format("%s=\"%s\",", opt.getKey(), s));
 				case Float v -> optionCode.append(String.format("%s=%f,", opt.getKey(), v));
+				case Boolean b -> optionCode.append(String.format("%s=%b,",opt.getKey(),b));
 				case List<?> objects ->
 						optionCode.append(String.format("%s=%s,", opt.getKey(), createOptionCode(objects)));
 				case null, default -> optionCode.append(",");
@@ -57,9 +58,12 @@ public class LayerCodeGenerator extends CodeGenerator {
 	}
 	private String createOptionCode(List<?> list) {
 		StringBuilder optionCode = new StringBuilder("(");
-		for(var obj : list){
-			if(obj instanceof Integer)      { optionCode.append(String.format("%d,", (int) obj)); }
-			else if(obj instanceof List<?>) { optionCode.append(String.format("%s,", createOptionCode((List<?>) obj)));	}
+		for(var obj : list) {
+			if (obj instanceof Integer) {
+				optionCode.append(String.format("%d,", (int) obj));
+			} else if (obj instanceof List<?>) {
+				optionCode.append(String.format("%s,", createOptionCode((List<?>) obj)));
+			}
 		}
 		optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 1));
 		return optionCode + ")";

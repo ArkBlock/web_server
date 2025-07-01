@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelCodeGenerator {
 
-	private ArrayList<CodeGenerator> codes = new ArrayList<>();
+	private final ArrayList<CodeGenerator> codes = new ArrayList<>();
 	private ModelConfig modelConfig;
 	private CodeLang codeLang;
 	//------------------------------------------------------
@@ -39,8 +39,8 @@ public class ModelCodeGenerator {
 		codes.add(new BasicCodeGenerator());
 		//codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
 				//modelConfig.layers.getFirst().options , 0 , "input_layer"));
-		codes.add(new LayerCodeGenerator(modelConfig.layers.get(0).type,
-				modelConfig.layers.get(0).options, 0, " "));
+		codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
+				modelConfig.layers.getFirst().options, 0, " "));
 		for(int i = 0; i < modelConfig.layers.size()-1; i++){
 			codes.add(new LayerCodeGenerator(
 					modelConfig.layers.get(i).type,

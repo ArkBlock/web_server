@@ -9,7 +9,7 @@ public class Main {
         try {
 	        ModelCodeGenerator instance = new ModelCodeGenerator();
 	        ModelCode modelCode = instance.modelCodeGenerator("""
-  {
+{
   "version": 1,
   "inputs": [
     {
@@ -26,30 +26,37 @@ public class Main {
           3,
           3
         ],
-        "activation": "relu"
-      }
-    },
-    {
-      "id": 2,
-      "type": "max_pooling_2d",
-      "options": {
-        "pool_size": [
-          2,
-          2
+        "strides": [
+          1,
+          1
+        ],
+        "padding": "valid",
+        "activation": "relu",
+        "use_bias": true,
+        "input_shape": [
+          28,
+          28,
+          1
         ]
       }
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "flatten",
       "options": {}
     },
     {
-      "id": 4,
+      "id": -1,
+      "type": "flatten",
+      "options": {}
+    },
+    {
+      "id": 3,
       "type": "dense",
       "options": {
         "units": 10,
-        "activation": "softmax"
+        "activation": "softmax",
+        "use_bias": true
       }
     }
   ],
