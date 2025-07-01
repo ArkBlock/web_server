@@ -102,32 +102,200 @@
 
 #### dense
 
-|    설정 키    |          설정 값           |
-|:----------:|:-----------------------:|
-|   units    | 양의 정수입니다. 출력 공간을 지정합니다. |
-| activation |      활성 함수 종류입니다.       |
+|    설정 키    |                     설정 값                     |
+|:----------:|:--------------------------------------------:|
+|   units    |           양의 정수입니다. 출력 공간을 지정합니다.            |
+| activation | 활성 함수 종류입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다. |
+
+#### einsum_dense
+
+|     설정 키     |                       설정 값                       |
+|:------------:|:------------------------------------------------:|
+|   equation   |               Einsum을 설명하는 방정식입니다.               |
+| output_shape | 출력 공간을 지정합니다. 문자열 `none`을 사용하여 입력 크기에 맞출 수 있습니다. |
+|  activation  |   활성 함수 종류입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.   |
+
+#### activation
+
+|    설정 키    |     설정 값     |
+|:----------:|:------------:|
+| activation | 활성 함수 종류입니다. |
+
+#### embedding
+
+|    설정 키    |             설정 값              |
+|:----------:|:-----------------------------:|
+| input_dim  |   vocabulary 크기입니다. 정수입니다.    |
+| output_dim | Dense Embedding 차원입니다. 정수입니다. |
+
+#### masking
+
+|    설정 키    |       설정 값       |
+|:----------:|:----------------:|
+| mask_value | 마스크 값입니다. 실수입니다. |
+
+#### identity
+
+설정값이 따로 없습니다. 식별용이라서 기능도 없는 레이어입니다.
+
+#### conv_1d
+
+|     설정 키      |                     설정 값                     |
+|:-------------:|:--------------------------------------------:|
+|    filters    |             출력 공간을 지정합니다. 정수입니다.             |
+|  kernel_size  | 합성곱층의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 1개의 정수입니다. |
+|    strides    |           정수 또는 배열 형식의 1개의 정수입니다.            |
+|    padding    |    `valid` 또는 `same` 또는 `causal` 문자열입니다.     |
+|  data_format  | `channels_last` 또는 `channels_first` 문자열입니다.  |
+| dilation_rate |           정수 또는 배열 형식의 1개의 정수입니다.            |
+|    groups     |                  양의 정수입니다.                   |
+|  activation   |  활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.   |
+|   use_bias    |           불형입니다. Bias를 추가할지 나타냅니다.           |
+
+#### conv_2d
+
+|     설정 키      |                     설정 값                     |
+|:-------------:|:--------------------------------------------:|
+|    filters    |             출력 공간을 지정합니다. 정수입니다.             |
+|  kernel_size  | 합성곱층의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 2개의 정수입니다. |
+|    strides    |           정수 또는 배열 형식의 2개의 정수입니다.            |
+|    padding    |          `valid` 또는 `same` 문자열입니다.           |
+|  data_format  | `channels_last` 또는 `channels_first` 문자열입니다.  |
+| dilation_rate |           정수 또는 배열 형식의 2개의 정수입니다.            |
+|    groups     |                  양의 정수입니다.                   |
+|  activation   |  활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.   |
+|   use_bias    |           불형입니다. Bias를 추가할지 나타냅니다.           |
+
+#### conv_3d
+
+|     설정 키      |                     설정 값                     |
+|:-------------:|:--------------------------------------------:|
+|    filters    |             출력 공간을 지정합니다. 정수입니다.             |
+|  kernel_size  | 합성곱층의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 3개의 정수입니다. |
+|    strides    |           정수 또는 배열 형식의 3개의 정수입니다.            |
+|    padding    |          `valid` 또는 `same` 문자열입니다.           |
+|  data_format  | `channels_last` 또는 `channels_first` 문자열입니다.  |
+| dilation_rate |           정수 또는 배열 형식의 3개의 정수입니다.            |
+|    groups     |                  양의 정수입니다.                   |
+|  activation   |  활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.   |
+|   use_bias    |           불형입니다. Bias를 추가할지 나타냅니다.           |
+
+#### separable_conv_1d
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|     filters      |                 출력 공간을 지정합니다. 정수입니다.                  |
+|   kernel_size    | depthwise 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 1개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 1개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 1개의 정수입니다.                |
+| depth_multiplier |              입력당 출력 채널 개수입니다. 양의 정수입니다.               |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
+#### separable_conv_2d
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|     filters      |                 출력 공간을 지정합니다. 정수입니다.                  |
+|   kernel_size    | depthwise 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 2개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 2개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 2개의 정수입니다.                |
+| depth_multiplier |              입력당 출력 채널 개수입니다. 양의 정수입니다.               |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
+#### depthwise_conv_1d
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|   kernel_size    | depthwise 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 1개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 1개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+| depth_multiplier |              입력당 출력 채널 개수입니다. 양의 정수입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 1개의 정수입니다.                |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
+#### depthwise_conv_2d
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|   kernel_size    | depthwise 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 2개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 2개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+| depth_multiplier |              입력당 출력 채널 개수입니다. 양의 정수입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 2개의 정수입니다.                |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
+#### max_pooling_1d
+
+|    설정 키     |                                              설정 값                                              |
+|:-----------:|:----------------------------------------------------------------------------------------------:|
+|  pool_size  |                               정수입니다. Max Pooling 윈도우 크기를 지정합니다.                                |
+|   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
+|   padding   |                                   `valid` 또는 `same` 문자열입니다.                                    |
+| data_format |                          `channels_last` 또는 `channels_first` 문자열입니다.                           |
+
+#### max_pooling_2d
+
+|    설정 키     |                                                       설정 값                                                       |
+|:-----------:|:----------------------------------------------------------------------------------------------------------------:|
+|  pool_size  |                                             정수 또는 2개의 정수가 포함된 배열입니다.                                             |
+|   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 2개의 정수가 포함된 배열 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
+|   padding   |                                            `valid` 또는 `same` 문자열입니다.                                             |
+| data_format |                                   `channels_last` 또는 `channels_first` 문자열입니다.                                    |
+
+#### max_pooling_3d
+
+|    설정 키     |                                                       설정 값                                                       |
+|:-----------:|:----------------------------------------------------------------------------------------------------------------:|
+|  pool_size  |                                             정수 또는 3개의 정수가 포함된 배열입니다.                                             |
+|   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 3개의 정수가 포함된 배열 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
+|   padding   |                                            `valid` 또는 `same` 문자열입니다.                                             |
+| data_format |                                   `channels_last` 또는 `channels_first` 문자열입니다.                                    |
 
 #### flatten
 
 설정값이 따로 없습니다.
 
-#### conv_2d
+#### 활성 함수 종류
 
-|    설정 키     |                     설정 값                      |
-|:-----------:|:---------------------------------------------:|
-|   filters   |             정수입니다. 출력 공간을 지정합니다.              |
-| kernel_size | 정수 또는 리스트 형식의 2개의 정수입니다. 합성곱층의 윈도우 크기를 지정합니다. |
-|   strides   |           정수 또는 리스트 형식의 2개의 정수입니다.            |
-|   padding   |           `valid` 또는 `same` 문자열입니다.           |
-| activation  |   활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.   |
-
-#### max_pooling_2d
-
-|   설정 키    |           설정 값            |
-|:---------:|:-------------------------:|
-| pool_size |   정수입니다. 출력 공간을 지정합니다.    |
-|  strides  | 정수 또는 리스트 형식의 2개의 정수입니다.  |
-|  padding  | `valid` 또는 `same` 문자열입니다. |
+- `celu`
+- `elu`
+- `exponential`
+- `gelu`
+- `glu`
+- `hard_shrink`
+- `hard_sigmoid`
+- `hard_silu`
+- `hard_tanh`
+- `leaky_relu`
+- `linear`
+- `log_sigmoid`
+- `log_softmax`
+- `mish`
+- `relu`
+- `relu6`
+- `selu`
+- `sigmoid`
+- `silu`
+- `softmax`
+- `soft_shrink`
+- `softplus`
+- `softsign`
+- `sparse_plus`
+- `sparsemax`
+- `squareplus`
+- `tanh`
+- `tanh_shrink`
+- `threshold`
 
 ### Compile
 
