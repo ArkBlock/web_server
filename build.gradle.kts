@@ -15,11 +15,22 @@ repositories {
 	mavenCentral()
 
 	maven {
-		name = "GitLab Registry"
+		name = "GitLab Registry CodeGenerator"
 		url = uri("https://gitlab.bit41.net/api/v4/projects/8/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
 			name = "Deploy-Token"
-			value = env.fetchOrNull("DEPLOY_TOKEN")
+			value = env.fetchOrNull("CODEGENRATOR_DEPLOY_TOKEN")
+		}
+		authentication {
+			create("header", HttpHeaderAuthentication::class)
+		}
+	}
+	maven {
+		name = "GitLab Registry BlockIntelliSense"
+		url = uri("https://gitlab.bit41.net/api/v4/projects/15/packages/maven")
+		credentials(HttpHeaderCredentials::class) {
+			name = "Deploy-Token"
+			value = env.fetchOrNull("BLOCKINTELLISENSE_DEPLOY_TOKEN")
 		}
 		authentication {
 			create("header", HttpHeaderAuthentication::class)

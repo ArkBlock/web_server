@@ -14,8 +14,9 @@
 
 예시
 
-```
-DEPLOY_TOKEN=ExampleToken1234
+```env
+CODEGENRATOR_DEPLOY_TOKEN=ExampleToken1234
+BLOCKINTELLISENSE_DEPLOY_TOKEN=ExampleToken5678
 ```
 
 ## 구조도
