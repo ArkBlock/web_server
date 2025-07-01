@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ErrorManager {
 
-	private List<ModelError> errors;
+	private final List<ModelError> errors;
 
 	public ErrorManager(){
 		errors = new ArrayList<>();

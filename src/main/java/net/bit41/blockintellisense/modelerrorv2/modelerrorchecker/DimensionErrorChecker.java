@@ -9,7 +9,7 @@ import java.util.List;
 
 public class DimensionErrorChecker extends ModelErrorChecker {
 
-	List<LayerConfig> layers;
+	private final List<LayerConfig> layers;
 	public DimensionErrorChecker(List<LayerConfig> layers){
 		this.layers = layers;
 	}
@@ -20,7 +20,6 @@ public class DimensionErrorChecker extends ModelErrorChecker {
 		for (int i = 0; i < layers.size() - 1; i++) {
 			if(layers.get(i).type.output_Dim() != 0) {
 				if(layers.get(i).type.output_Dim() != layers.get(i+1).type.input_Dim()){
-					String msg;
 					mes.add(new DimesionError(
 							layers.get(i).id,
 							layers.get(i).type.output_Dim(),
@@ -28,7 +27,8 @@ public class DimensionErrorChecker extends ModelErrorChecker {
 							String.format("""
 									Dimension Error: %d layer output %d Dim, next layer input %d Dim
 									""",
-									layers.get(i).id, layers.get(i).type.output_Dim(),layers.get(i+1).type.input_Dim())
+									layers.get(i).id, layers.get(i).type.output_Dim(),
+									layers.get(i+1).type.input_Dim())
 							)
 					);
 				}
