@@ -25,7 +25,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 				
 				history = model.fit(
 						train_data ,train_label ,epochs=%d , batch_size=%d,
-						validation_data=(train_data_val,train_label_val), callbacks=[prograss]
+						validation_data=(train_data_val,train_label_val), callbacks=[progress]
 				)
 				
 				history_dict = history.history
