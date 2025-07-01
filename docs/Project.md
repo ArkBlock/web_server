@@ -234,11 +234,50 @@
 |    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
 |     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
 
+#### conv_1d_transpose
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|     filters      |                 출력 공간의 차원입니다. 정수입니다.                  |
+|   kernel_size    | transpose 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 1개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 1개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 1개의 정수입니다.                |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
+#### conv_2d_transpose
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|     filters      |                 출력 공간의 차원입니다. 정수입니다.                  |
+|   kernel_size    | transpose 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 2개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 2개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 2개의 정수입니다.                |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
+#### conv_3d_transpose
+
+|       설정 키       |                         설정 값                          |
+|:----------------:|:-----------------------------------------------------:|
+|     filters      |                 출력 공간의 차원입니다. 정수입니다.                  |
+|   kernel_size    | transpose 합성곱의 윈도우 크기를 지정합니다. 정수 또는 배열 형식의 3개의 정수입니다. |
+|     strides      |                정수 또는 배열 형식의 3개의 정수입니다.                |
+|     padding      |               `valid` 또는 `same` 문자열입니다.               |
+|   data_format    |      `channels_last` 또는 `channels_first` 문자열입니다.      |
+|  dilation_rate   |                정수 또는 배열 형식의 3개의 정수입니다.                |
+|    activation    |       활성 함수입니다. 문자열 `none`이면, 활성 함수를 적용하지 않습니다.       |
+|     use_bias     |               불형입니다. Bias를 추가할지 나타냅니다.                |
+
 #### max_pooling_1d
 
 |    설정 키     |                                              설정 값                                              |
 |:-----------:|:----------------------------------------------------------------------------------------------:|
-|  pool_size  |                               정수입니다. Max Pooling 윈도우 크기를 지정합니다.                                |
+|  pool_size  |                               Max Pooling 윈도우 크기를 지정합니다. 정수입니다.                                |
 |   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
 |   padding   |                                   `valid` 또는 `same` 문자열입니다.                                    |
 | data_format |                          `channels_last` 또는 `channels_first` 문자열입니다.                           |
@@ -260,6 +299,75 @@
 |   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 3개의 정수가 포함된 배열 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
 |   padding   |                                            `valid` 또는 `same` 문자열입니다.                                             |
 | data_format |                                   `channels_last` 또는 `channels_first` 문자열입니다.                                    |
+
+#### average_pooling_1d
+
+|    설정 키     |                                              설정 값                                              |
+|:-----------:|:----------------------------------------------------------------------------------------------:|
+|  pool_size  |                             Average Pooling 윈도우 크기를 지정합니다. 정수입니다.                              |
+|   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
+|   padding   |                                   `valid` 또는 `same` 문자열입니다.                                    |
+| data_format |                          `channels_last` 또는 `channels_first` 문자열입니다.                           |
+
+#### average_pooling_2d
+
+|    설정 키     |                                              설정 값                                              |
+|:-----------:|:----------------------------------------------------------------------------------------------:|
+|  pool_size  |                                    정수 또는 2개의 정수가 포함된 배열입니다.                                    |
+|   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
+|   padding   |                                   `valid` 또는 `same` 문자열입니다.                                    |
+| data_format |                          `channels_last` 또는 `channels_first` 문자열입니다.                           |
+
+#### average_pooling_3d
+
+|    설정 키     |                                              설정 값                                              |
+|:-----------:|:----------------------------------------------------------------------------------------------:|
+|  pool_size  |                                    정수 또는 3개의 정수가 포함된 배열입니다.                                    |
+|   strides   | 각각의 Pooling 마다 얼마나 움직일 건지 지정합니다. 정수 또는 `none` 문자열입니다. `none` 문자열이면, `pool_size`와 같은 크기로 지정됩니다. |
+|   padding   |                                   `valid` 또는 `same` 문자열입니다.                                    |
+| data_format |                          `channels_last` 또는 `channels_first` 문자열입니다.                           |
+
+#### global_max_pooling_1d
+
+|    설정 키     |                    설정 값                     |
+|:-----------:|:-------------------------------------------:|
+| data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
+|  keepdims   |                   불형입니다.                    |
+
+#### global_max_pooling_2d
+
+|    설정 키     |                    설정 값                     |
+|:-----------:|:-------------------------------------------:|
+| data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
+|  keepdims   |                   불형입니다.                    |
+
+#### global_max_pooling_3d
+
+|    설정 키     |                    설정 값                     |
+|:-----------:|:-------------------------------------------:|
+| data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
+|  keepdims   |                   불형입니다.                    |
+
+#### global_average_pooling_1d
+
+|    설정 키     |                    설정 값                     |
+|:-----------:|:-------------------------------------------:|
+| data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
+|  keepdims   |                   불형입니다.                    |
+
+#### global_average_pooling_2d
+
+|    설정 키     |                    설정 값                     |
+|:-----------:|:-------------------------------------------:|
+| data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
+|  keepdims   |                   불형입니다.                    |
+
+#### global_average_pooling_3d
+
+|    설정 키     |                    설정 값                     |
+|:-----------:|:-------------------------------------------:|
+| data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
+|  keepdims   |                   불형입니다.                    |
 
 #### flatten
 
