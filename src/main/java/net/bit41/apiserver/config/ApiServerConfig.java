@@ -25,6 +25,16 @@ public class ApiServerConfig {
     }
 
     @Bean
+    public GroupedOpenApi openApiGroupV1Train() {
+        return GroupedOpenApi.builder()
+                .group("train")
+                .addOpenApiCustomizer(openApi -> openApi.info(new Info().title("학습 관련 API")))
+                .packagesToScan("net.bit41.apiserver.controller.v1.train")
+                .pathsToMatch("/v1/train/**")
+                .build();
+    }
+
+    @Bean
     public GroupedOpenApi openApiGroupTest() {
         return GroupedOpenApi.builder()
                 .group("test")

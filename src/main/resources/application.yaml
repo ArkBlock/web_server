@@ -29,6 +29,8 @@ management:
 
 springdoc:
   group-configs:
+    - group: train
+      paths-to-match: /v1/train/**
     - group: actuator
       paths-to-match: /actuator/**
     - group: test

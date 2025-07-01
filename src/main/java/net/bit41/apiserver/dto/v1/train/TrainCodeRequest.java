@@ -1,8 +1,8 @@
-package net.bit41.apiserver.dto;
+package net.bit41.apiserver.dto.v1.train;
 
 import net.bit41.modelcodegenerator.CodeLang;
 
-public record TestRunRequest(
+public record TrainCodeRequest(
         CodeLang codeLang,
         Object project
 ) {}
