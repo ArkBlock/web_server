@@ -6,7 +6,7 @@
 
 일반적인 REST API 통신입니다.
 
-(작성 중...)
+자세한 내용은 별도의 [API 문서](https://api-dev.bit41.net/docs)를 참고해 주세요.
 
 ## 웹소켓
 

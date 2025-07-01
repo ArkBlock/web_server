@@ -9,6 +9,13 @@ logging:
   level:
     org.zalando.logbook: TRACE
 
+logbook:
+  predicate:
+    exclude:
+      - path: /swagger-ui/**
+        methods:
+          - GET
+
 server:
   tomcat:
     remoteip:
@@ -19,6 +26,20 @@ management:
     web:
       exposure:
         include: '*'
+
+springdoc:
+  group-configs:
+    - group: actuator
+      paths-to-match: /actuator/**
+    - group: test
+      paths-to-match: /test/**
+
+  show-actuator: true
+
+  swagger-ui:
+    path: /docs
+
+    display-request-duration: true
 
 app:
   debug: false
