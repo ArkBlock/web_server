@@ -80,7 +80,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                 }
             }
         } catch (Exception ex) {
-            log.error("The error is occurred when handling the websocket packet: {}", ex.getMessage());
+            log.error("The error is occurred when handling the websocket packet:", ex);
 
             var errAck = TrainRuntimeErrorAckPacket.builder()
                     .message(ex.getLocalizedMessage())
@@ -137,6 +137,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         }, taskExecutor);
         sessionData.setRunTask(task);
 
+        // The handler for internal socket.
         var sockTask = CompletableFuture.runAsync(new InTrainSocketRunnable(
                 unixSocketManager,
                 jsonMapper,
