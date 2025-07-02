@@ -27,10 +27,10 @@ public class DimensionErrorChecker extends ModelErrorChecker {
 							layers.get(i).type.output_Dim(),
 							layers.get(i+1).type.input_Dim(),
 							String.format("""
-									Dimension Error: %d layer output %d Dim, next layer input %d Dim
+									Dimension Error: %d layer output [%d]dim => next %d layer input[%d]dim
 									""",
 									layers.get(i).id, layers.get(i).type.output_Dim(),
-									layers.get(i+1).type.input_Dim())
+									layers.get(i+1).id,layers.get(i+1).type.input_Dim())
 							)
 					);
 				}
