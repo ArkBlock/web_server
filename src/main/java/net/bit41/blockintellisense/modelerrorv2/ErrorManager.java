@@ -17,7 +17,7 @@ public class ErrorManager {
 		errors = new ArrayList<>();
 	}
 
-	public ModelErrors ErrorCheck(String jsonData) throws JsonProcessingException {
+	public ModelErrors errorCheck(String jsonData) throws JsonProcessingException {
 		ObjectMapper mapper = new ObjectMapper();
 		ModelConfig modelConfig = mapper.readValue(jsonData, ModelConfig.class);
 		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig.layers);

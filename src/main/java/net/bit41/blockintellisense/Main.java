@@ -10,7 +10,7 @@ public class Main {
     public static void main(String[] args) {
 	   try {
            ErrorManager em = new ErrorManager();
-           ModelErrors msg = em.ErrorCheck("""
+           ModelErrors msg = em.errorCheck("""
                    {
                    "version": 1,
                    "inputs": [

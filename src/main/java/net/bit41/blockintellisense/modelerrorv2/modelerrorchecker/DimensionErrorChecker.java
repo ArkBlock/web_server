@@ -1,7 +1,7 @@
 package net.bit41.blockintellisense.modelerrorv2.modelerrorchecker;
 
 import net.bit41.blockintellisense.modelerrorv2.modeldto.LayerConfig;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.DimesionError;
+import net.bit41.blockintellisense.modelerrorv2.modelerror.DimensionError;
 import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
 
 import java.util.ArrayList;
@@ -20,8 +20,10 @@ public class DimensionErrorChecker extends ModelErrorChecker {
 		for (int i = 0; i < layers.size() - 1; i++) {
 			if(layers.get(i).type.output_Dim() != 0) {
 				if(layers.get(i).type.output_Dim() != layers.get(i+1).type.input_Dim()){
-					mes.add(new DimesionError(
-							layers.get(i).id,
+					mes.add(new DimensionError(
+							layers.get(i).id,/* 속았지
+							layers.get(123),  *
+							layers.get(4856)  */
 							layers.get(i).type.output_Dim(),
 							layers.get(i+1).type.input_Dim(),
 							String.format("""
