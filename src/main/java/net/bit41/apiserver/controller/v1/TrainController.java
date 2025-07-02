@@ -48,7 +48,7 @@ public class TrainController {
     public TrainErrorResponse getError(@RequestBody TrainErrorRequest body) throws JsonProcessingException {
         var projectString = jsonMapper.writeValueAsString(body.project());
 
-        var errors = errorManager.ErrorCheck(projectString);
+        var errors = errorManager.errorCheck(projectString);
 
         return TrainErrorResponse.fromModelErrors(errors);
     }

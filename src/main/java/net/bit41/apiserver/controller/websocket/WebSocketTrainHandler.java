@@ -100,7 +100,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         var projectString = jsonMapper.writeValueAsString(packet.getProject());
 
         // Check error with BlockIntelliSense.
-        var errors = errorManager.ErrorCheck(projectString);
+        var errors = errorManager.errorCheck(projectString);
         if (!errors.modelErrorList.isEmpty()) {
             var blockErrAck = TrainBlockErrorAckPacket.fromModelErrors(errors);
             session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(blockErrAck)));

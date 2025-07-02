@@ -1,7 +1,7 @@
 package net.bit41.apiserver.dto.global;
 
 import net.bit41.blockintellisense.modelerrorv2.ModelErrorType;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.DimesionError;
+import net.bit41.blockintellisense.modelerrorv2.modelerror.DimensionError;
 import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
 
 import java.util.HashMap;
@@ -17,7 +17,7 @@ public record TrainBlockError(
         var data = new HashMap<String, Object>();
 
         switch (error) {
-            case DimesionError e:
+            case DimensionError e:
                 data.put("output_tensor", e.outputTensor);
                 data.put("input_tensor", e.inputTensor);
                 break;
