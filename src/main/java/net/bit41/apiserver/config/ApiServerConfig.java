@@ -3,6 +3,7 @@ package net.bit41.apiserver.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import io.swagger.v3.oas.models.info.Info;
+import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
 import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
@@ -16,6 +17,12 @@ public class ApiServerConfig {
     @Scope("prototype")
     public ModelCodeGenerator codeMaker() {
         return new ModelCodeGenerator();
+    }
+
+    @Bean
+    @Scope("prototype")
+    public ErrorManager errorManager() {
+        return new ErrorManager();
     }
 
     @Bean

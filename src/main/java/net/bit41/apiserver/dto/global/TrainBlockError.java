@@ -1,0 +1,30 @@
+package net.bit41.apiserver.dto.global;
+
+import net.bit41.blockintellisense.modelerrorv2.ModelErrorType;
+import net.bit41.blockintellisense.modelerrorv2.modelerror.DimesionError;
+import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public record TrainBlockError(
+        ModelErrorType type,
+        int blockId,
+        String message,
+        Map<String, Object> data
+) {
+    public static TrainBlockError fromModelError(ModelError error) {
+        var data = new HashMap<String, Object>();
+
+        switch (error) {
+            case DimesionError e:
+                data.put("output_tensor", e.outputTensor);
+                data.put("input_tensor", e.inputTensor);
+                break;
+            default:
+                throw new IllegalStateException("Unexpected ModelError type: " + error);
+        }
+
+        return new TrainBlockError(error.type, error.blockId, error.message, data);
+    }
+}

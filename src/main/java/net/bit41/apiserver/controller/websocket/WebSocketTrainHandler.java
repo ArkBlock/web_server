@@ -8,6 +8,7 @@ import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
+import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
 import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
@@ -27,6 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WebSocketTrainHandler extends TextWebSocketHandler {
 
     private final ModelCodeGenerator codeMaker;
+    private final ErrorManager errorManager;
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
@@ -95,8 +97,19 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         if (sessionDataMap.containsKey(session.getId()))
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
-        // Generate the code.
         var projectString = jsonMapper.writeValueAsString(packet.getProject());
+
+        // Check error with BlockIntelliSense.
+        var errors = errorManager.ErrorCheck(projectString);
+        if (!errors.modelErrorList.isEmpty()) {
+            var blockErrAck = TrainBlockErrorAckPacket.fromModelErrors(errors);
+            session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(blockErrAck)));
+
+            session.close();
+            return;
+        }
+
+        // Generate the code.
         var code = codeMaker.modelCodeGenerator(projectString, packet.getCodeLang());
         if (code == null)
             throw new RuntimeException("The code cannot be generated from the data.");

@@ -16,7 +16,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
         @JsonSubTypes.Type(value = TrainEndAckPacket.class, name = "EndAck"),
 
-        @JsonSubTypes.Type(value = TrainRuntimeErrorAckPacket.class, name = "RuntimeErrorAck")
+        @JsonSubTypes.Type(value = TrainRuntimeErrorAckPacket.class, name = "RuntimeErrorAck"),
+        @JsonSubTypes.Type(value = TrainBlockErrorAckPacket.class, name = "BlockErrorAck")
 })
 public interface TrainPacket {
     TrainPacketId getId();
