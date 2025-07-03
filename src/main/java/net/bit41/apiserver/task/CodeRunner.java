@@ -25,6 +25,7 @@ public class CodeRunner {
     private final ModelCode code;
     private final Path codePath;
     private final Path sockPath;
+    private GenericContainer<?> container;
 
     @Getter(AccessLevel.NONE)
     private final FileManager fileManager;
@@ -47,8 +48,15 @@ public class CodeRunner {
         }
     }
 
+    public void exit() {
+        if (container != null) {
+            container.close();
+        }
+    }
+
     public Container.ExecResult run() throws Exception {
-        try (var container = new GenericContainer<>(DOCKER_IMAGE_AI_TRAIN)) {
+        try {
+            container = new GenericContainer<>(DOCKER_IMAGE_AI_TRAIN);
             container
                     // To prevent the container stop.
                     .withCommand("sleep 1800") // Max 30 mins
@@ -76,7 +84,7 @@ public class CodeRunner {
             log.debug("- STDOUT: {}", result.getStdout());
             log.debug("- STDERR: {}", result.getStderr());
 
-            if (result.getExitCode() != 0) {
+            if (result.getExitCode() != 0 && result.getExitCode() != 137) {
                 throw new RuntimeException(String.format("The train is not finished successfully!\n\nExit Code: %d\nError log: %s", result.getExitCode(), result.getStderr()));
             }
 
@@ -84,6 +92,10 @@ public class CodeRunner {
         } catch (Exception ex) {
             log.error("Failed to run the container: {}", ex.getMessage());
             throw ex;
+        } finally {
+            if (container != null) {
+                container.close();
+            }
         }
     }
 }

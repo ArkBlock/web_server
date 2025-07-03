@@ -51,6 +51,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         if (sessionDataMap.containsKey(session.getId())) {
             var sessionData = sessionDataMap.get(session.getId());
 
+            sessionData.getRunner().exit();
             sessionData.getRunTask().cancel(true);
             sessionData.getRunSockTask().cancel(true);
 
@@ -130,7 +131,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(ackPacket)));
 
         // Init session data
-        var sessionData = new WebSocketSessionData(System.currentTimeMillis());
+        var sessionData = new WebSocketSessionData(System.currentTimeMillis(), runner);
         sessionDataMap.put(session.getId(), sessionData);
 
         // Run the code.
