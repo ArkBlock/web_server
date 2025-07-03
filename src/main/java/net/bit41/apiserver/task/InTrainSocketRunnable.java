@@ -14,6 +14,7 @@ import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
+import java.nio.channels.SocketChannel;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -41,10 +42,9 @@ public class InTrainSocketRunnable implements Runnable {
 
     @Override
     public void run() {
-        try {
-            var sock = unixSocketManager.accept(runId);
-
-            sockLoop : while (session.isOpen()) {
+        try (SocketChannel sock = unixSocketManager.accept(runId)) {
+            sockLoop:
+            while (session.isOpen()) {
                 var rawPacket = unixSocketManager.readInternalRunPacket(sock);
                 if (rawPacket == null)
                     break;
@@ -63,8 +63,6 @@ public class InTrainSocketRunnable implements Runnable {
                     }
                 }
             }
-
-            sock.close();
         } catch (Exception ex) {
             log.error("The error is occurred in the internal socket!", ex);
         } finally {
