@@ -21,7 +21,6 @@ public class ApiAuthenticationProvider implements AuthenticationProvider {
     public Authentication authenticate(Authentication authentication) throws AuthenticationException {
         var email = (String) authentication.getPrincipal();
         var password = (String) authentication.getCredentials();
-        System.out.println("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
 
         var user = userDetailsService.loadUserByUsername(email);
 
