@@ -38,7 +38,7 @@ public class WebSocketConfig implements WebSocketConfigurer {
                                 taskExecutor,
                                 jsonMapper
                         ),
-                        "/ws/train"
+                        "/v1/ws/train"
                 )
                 .setAllowedOrigins(appProps.getCors().getOrigins());
     }
