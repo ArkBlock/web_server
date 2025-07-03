@@ -43,6 +43,9 @@ public class InTrainSocketRunnable implements Runnable {
             var sock = unixSocketManager.accept(runId);
 
             sockLoop : while (session.isOpen()) {
+                if (!session.isOpen())
+                    break;
+
                 var rawPacket = unixSocketManager.readInternalRunPacket(sock);
                 if (rawPacket == null)
                     break;
