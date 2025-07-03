@@ -47,7 +47,8 @@ public class LayerCodeGenerator extends CodeGenerator {
 				case String s -> optionCode.append(String.format("%s=\"%s\",", opt.getKey(), s));
 				case Float v -> optionCode.append(String.format("%s=%f,", opt.getKey(), v));
 				case Boolean b ->optionCode.append(String.format("%s=%s,",opt.getKey(),
-						(b.toString().split("r")[0].toUpperCase()) + b.toString().split("t")[1]));
+						(b.toString().substring(0,1).toUpperCase()
+								+ b.toString().substring(1).toLowerCase())));
 				case List<?> objects ->
 						optionCode.append(String.format("%s=%s,", opt.getKey(), createOptionCode(objects)));
 				case null, default -> optionCode.append(",");
@@ -57,6 +58,9 @@ public class LayerCodeGenerator extends CodeGenerator {
 			optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 1));
 		return optionCode.toString();
 	}
+
+
+
 	private String createOptionCode(List<?> list) {
 		StringBuilder optionCode = new StringBuilder("(");
 		for(var obj : list) {
