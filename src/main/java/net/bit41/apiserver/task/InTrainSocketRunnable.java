@@ -1,11 +1,13 @@
 package net.bit41.apiserver.task;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.controller.websocket.WebSocketSessionData;
 import net.bit41.apiserver.dto.internal.*;
 import net.bit41.apiserver.dto.websocket.TrainEndAckPacket;
+import net.bit41.apiserver.dto.websocket.TrainPacket;
 import net.bit41.apiserver.dto.websocket.TrainProgressAckPacket;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import org.springframework.web.socket.TextMessage;
@@ -43,9 +45,6 @@ public class InTrainSocketRunnable implements Runnable {
             var sock = unixSocketManager.accept(runId);
 
             sockLoop : while (session.isOpen()) {
-                if (!session.isOpen())
-                    break;
-
                 var rawPacket = unixSocketManager.readInternalRunPacket(sock);
                 if (rawPacket == null)
                     break;
@@ -105,7 +104,7 @@ public class InTrainSocketRunnable implements Runnable {
                 .valAcc(Arrays.asList(valAcc))
                 .build();
 
-        session.sendMessage(new TextMessage(mapper.writeValueAsString(wsPacket)));
+        sendWebSocketPacket(session, wsPacket);
     }
 
     private void handleInProgressEpochPacket(WebSocketSession session, InTrainProgressEpochPacket packet) throws IOException {
@@ -126,7 +125,7 @@ public class InTrainSocketRunnable implements Runnable {
                 .valAcc(Arrays.asList(valAcc))
                 .build();
 
-        session.sendMessage(new TextMessage(mapper.writeValueAsString(wsPacket)));
+        sendWebSocketPacket(session, wsPacket);
     }
 
     private void handleInEndPacket(WebSocketSession session, InTrainEndPacket packet) throws IOException {
@@ -140,6 +139,13 @@ public class InTrainSocketRunnable implements Runnable {
 
                 .build();
 
-        session.sendMessage(new TextMessage(mapper.writeValueAsString(wsPacket)));
+        sendWebSocketPacket(session, wsPacket);
+    }
+
+    private void sendWebSocketPacket(WebSocketSession session, TrainPacket packet) throws IOException {
+        if (!session.isOpen())
+            return;
+
+        session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
     }
 }
