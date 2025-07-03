@@ -15,7 +15,7 @@ public class BasicCodeGenerator extends CodeGenerator {
 	private void createBasicCode(){
 		 super.code = """
 				from keras.models import Model
-				from keras.datasets import mnist
+				from keras.datasets import cifar10
 				from keras import layers
 				from sklearn.model_selection import train_test_split
 				from modules.api_sender import ApiSender
@@ -23,9 +23,9 @@ public class BasicCodeGenerator extends CodeGenerator {
 				
 				sender = ApiSender()
 				
-				(train_data, train_label), (test_data , test_label) = mnist.load_data()
+				(train_data, train_label), (test_data , test_label) = cifar10.load_data()
 				
-				input_layer = layers.Input(shape=(28,28,1))
+				input_layer = layers.Input(shape=(32,32,3))
 				
 				""";
 	}
