@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
 import net.bit41.blockintellisense.modelerrorv2.ModelErrors;
 
-
 public class Main {
 
     public static void main(String[] args) {
