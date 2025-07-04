@@ -1,12 +1,12 @@
-image: gradle:8.14.2-jdk21-alpine
-
-before_script:
-  - GRADLE_USER_HOME="$(pwd)/.gradle"
-  - export GRADLE_USER_HOME
+default:
+  image: azul/zulu-openjdk-alpine:21-latest
+  before_script:
+    - GRADLE_USER_HOME="$(pwd)/.gradle"
+    - export GRADLE_USER_HOME
 
 build:
   stage: build
-  script: gradle --build-cache assemble
+  script: ./gradle --build-cache assemble
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: push
@@ -20,7 +20,7 @@ build:
 
 test:
   stage: test
-  script: gradle check
+  script: ./gradle check
   cache:
     key: "$CI_COMMIT_REF_NAME"
     policy: pull
