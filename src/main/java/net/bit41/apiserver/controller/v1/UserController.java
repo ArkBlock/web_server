@@ -6,7 +6,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.bit41.apiserver.auth.user.ApiUserDetails;
+import net.bit41.apiserver.security.user.ApiUserDetails;
 import net.bit41.apiserver.dto.v1.user.CreateUserRequest;
 import net.bit41.apiserver.dto.v1.user.PublicUserResponse;
 import net.bit41.apiserver.dto.v1.user.UserResponse;

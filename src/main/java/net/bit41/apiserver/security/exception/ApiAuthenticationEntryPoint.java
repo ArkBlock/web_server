@@ -1,4 +1,4 @@
-package net.bit41.apiserver.auth.exception;
+package net.bit41.apiserver.security.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

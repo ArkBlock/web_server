@@ -1,4 +1,4 @@
-package net.bit41.apiserver.auth.provider;
+package net.bit41.apiserver.security.provider;
 
 import lombok.RequiredArgsConstructor;
 import net.bit41.apiserver.exception.ApiUserPasswordIncorrectException;

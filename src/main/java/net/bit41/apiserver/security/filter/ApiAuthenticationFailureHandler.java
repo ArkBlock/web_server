@@ -1,4 +1,4 @@
-package net.bit41.apiserver.auth.filter;
+package net.bit41.apiserver.security.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;

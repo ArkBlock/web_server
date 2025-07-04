@@ -1,4 +1,4 @@
-package net.bit41.apiserver.auth.user;
+package net.bit41.apiserver.security.user;
 
 import lombok.RequiredArgsConstructor;
 import net.bit41.apiserver.exception.ApiUserEmailNotFoundException;
