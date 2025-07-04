@@ -50,7 +50,7 @@ dependencies {
 	annotationProcessor("org.projectlombok:lombok")
 
 	implementation("net.bit41:codegenerator:0.1.0-20250704.041533-8")
-	implementation("net.bit41:blockintellisense:0.1.0-20250703.060943-7")
+	implementation("net.bit41:blockintellisense:0.1.0-20250704.061743-8")
 
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
