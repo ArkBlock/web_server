@@ -1,4 +1,4 @@
-package net.bit41.apiserver.auth;
+package net.bit41.apiserver.auth.filter;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

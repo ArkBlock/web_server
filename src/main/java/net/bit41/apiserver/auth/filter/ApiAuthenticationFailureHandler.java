@@ -1,10 +1,12 @@
-package net.bit41.apiserver.auth;
+package net.bit41.apiserver.auth.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import net.bit41.apiserver.dto.global.ErrorResponse;
+import net.bit41.apiserver.exception.ApiException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
@@ -22,9 +24,14 @@ public class ApiAuthenticationFailureHandler implements AuthenticationFailureHan
     @Override
     public void onAuthenticationFailure(HttpServletRequest request, HttpServletResponse response, AuthenticationException exception)
             throws IOException, ServletException {
-        response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
 
-        objectMapper.writeValue(response.getWriter(), exception.getMessage());
+        if (exception.getCause() instanceof ApiException apiException) {
+            response.setStatus(apiException.getStatus().value());
+            objectMapper.writeValue(response.getWriter(), ErrorResponse.fromApiException(apiException));
+        } else {
+            response.setStatus(HttpStatus.UNAUTHORIZED.value());
+            objectMapper.writeValue(response.getWriter(), exception.getMessage());
+        }
     }
 }

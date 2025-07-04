@@ -1,6 +1,7 @@
-package net.bit41.apiserver.auth;
+package net.bit41.apiserver.auth.provider;
 
 import lombok.RequiredArgsConstructor;
+import net.bit41.apiserver.exception.ApiUserPasswordIncorrectException;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -25,7 +26,7 @@ public class ApiAuthenticationProvider implements AuthenticationProvider {
         var user = userDetailsService.loadUserByUsername(email);
 
         if (!passwordEncoder.matches(password, user.getPassword())) {
-            throw new BadCredentialsException("The user password is not correct.");
+            throw new BadCredentialsException("The user password is not correct.", new ApiUserPasswordIncorrectException());
         }
 
         return new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());

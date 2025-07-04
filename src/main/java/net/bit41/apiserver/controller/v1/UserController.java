@@ -6,13 +6,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.bit41.apiserver.auth.ApiUserDetails;
+import net.bit41.apiserver.auth.user.ApiUserDetails;
 import net.bit41.apiserver.dto.v1.user.CreateUserRequest;
 import net.bit41.apiserver.dto.v1.user.PublicUserResponse;
 import net.bit41.apiserver.dto.v1.user.UserResponse;
 import net.bit41.apiserver.entity.UserEntity;
+import net.bit41.apiserver.exception.ApiUserEmailUsed;
+import net.bit41.apiserver.exception.ApiUserNotFoundException;
+import net.bit41.apiserver.exception.ApiUserUsernameUsed;
 import net.bit41.apiserver.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -39,12 +41,10 @@ public class UserController {
             tags = {"users"}
     )
     public ResponseEntity<PublicUserResponse> getUser(@PathVariable UUID id) {
-        var user = userRepository.findById(id);
-        if (user.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-        }
+        var user = userRepository.findById(id)
+                .orElseThrow(() -> new ApiUserNotFoundException(id));
 
-        return ResponseEntity.ok(PublicUserResponse.fromEntity(user.get()));
+        return ResponseEntity.ok(PublicUserResponse.fromEntity(user));
     }
 
     @PostMapping("")
@@ -56,14 +56,12 @@ public class UserController {
     public ResponseEntity<String> createUser(@RequestBody CreateUserRequest body, HttpServletRequest request) throws URISyntaxException {
         var userEmail = userRepository.findByEmail(body.email());
         if (userEmail.isPresent()) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body(String.format("The user with email \"%s\" is already created.", body.email()));
+            throw new ApiUserEmailUsed(body.email());
         }
 
         var userUsername = userRepository.findByUsername(body.username());
         if (userUsername.isPresent()) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                    .body(String.format("The user with username \"%s\" is already created.", body.username()));
+            throw new ApiUserUsernameUsed(body.username());
         }
 
         var user = UserEntity.builder()

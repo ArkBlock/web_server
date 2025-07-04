@@ -3,9 +3,11 @@ package net.bit41.apiserver.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
-import net.bit41.apiserver.auth.ApiAuthenticationFailureHandler;
-import net.bit41.apiserver.auth.ApiAuthenticationProcessingFilter;
-import net.bit41.apiserver.auth.ApiAuthenticationSuccessHandler;
+import net.bit41.apiserver.auth.exception.ApiAccessDeniedHandler;
+import net.bit41.apiserver.auth.exception.ApiAuthenticationEntryPoint;
+import net.bit41.apiserver.auth.filter.ApiAuthenticationFailureHandler;
+import net.bit41.apiserver.auth.filter.ApiAuthenticationProcessingFilter;
+import net.bit41.apiserver.auth.filter.ApiAuthenticationSuccessHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -30,6 +32,9 @@ public class SecurityConfig {
     private final AuthenticationConfiguration authenticationConfiguration;
     private final ApiAuthenticationSuccessHandler apiAuthenticationSuccessHandler;
     private final ApiAuthenticationFailureHandler apiAuthenticationFailureHandler;
+
+    private final ApiAuthenticationEntryPoint apiAuthenticationEntryPoint;
+    private final ApiAccessDeniedHandler apiAccessDeniedHandler;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -59,6 +64,10 @@ public class SecurityConfig {
         );
 
         http.csrf(AbstractHttpConfigurer::disable);
+
+        http.exceptionHandling(ex -> ex
+                .authenticationEntryPoint(apiAuthenticationEntryPoint)
+                .accessDeniedHandler(apiAccessDeniedHandler));
 
         http.logout((logout) -> logout
                 .logoutUrl("/v1/sessions/logout")

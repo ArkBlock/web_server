@@ -1,4 +1,4 @@
-package net.bit41.apiserver.auth;
+package net.bit41.apiserver.auth.user;
 
 import lombok.Getter;
 import lombok.ToString;

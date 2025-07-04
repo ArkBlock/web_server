@@ -1,6 +1,7 @@
-package net.bit41.apiserver.auth;
+package net.bit41.apiserver.auth.user;
 
 import lombok.RequiredArgsConstructor;
+import net.bit41.apiserver.exception.ApiUserEmailNotFoundException;
 import net.bit41.apiserver.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -16,7 +17,8 @@ public class ApiUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         var user = userRepository.findByEmail(username)
-                .orElseThrow(() -> new UsernameNotFoundException("The user is not found."));
+                .orElseThrow(() -> new UsernameNotFoundException("The user with the email is not found.",
+                        new ApiUserEmailNotFoundException(username)));
 
         return new ApiUserDetails(user);
     }
