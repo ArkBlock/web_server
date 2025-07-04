@@ -13,9 +13,11 @@ import io.swagger.v3.oas.models.info.Info;
 import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
 import net.bit41.modelcodegenerator.ModelCodeGenerator;
 import org.springdoc.core.models.GroupedOpenApi;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Scope;
+import org.springframework.context.annotation.ScopedProxyMode;
 
 @Configuration
 @SecurityScheme(
@@ -27,13 +29,13 @@ import org.springframework.context.annotation.Scope;
 public class ApiServerConfig {
 
     @Bean
-    @Scope("prototype")
+    @Scope(value = BeanDefinition.SCOPE_PROTOTYPE, proxyMode = ScopedProxyMode.TARGET_CLASS)
     public ModelCodeGenerator codeMaker() {
         return new ModelCodeGenerator();
     }
 
     @Bean
-    @Scope("prototype")
+    @Scope(value = BeanDefinition.SCOPE_PROTOTYPE, proxyMode = ScopedProxyMode.TARGET_CLASS)
     public ErrorManager errorManager() {
         return new ErrorManager();
     }
