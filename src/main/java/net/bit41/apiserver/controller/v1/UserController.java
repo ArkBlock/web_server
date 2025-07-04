@@ -26,7 +26,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/v1/users")
-@Tag(name = "users", description = "사용자 및 인증 관련 API입니다.")
+@Tag(name = "users", description = "사용자 관련 API입니다.")
 @Slf4j
 @RequiredArgsConstructor
 public class UserController {
