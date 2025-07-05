@@ -21,7 +21,7 @@ public class DimensionErrorChecker extends ModelErrorChecker {
 			if(layers.get(i+1).type.input_Dim() != 0) {
 				if(layers.get(i).type.output_Dim() != layers.get(i+1).type.input_Dim()){
 					mes.add(new DimensionError(
-							layers.get(i).id,/* 속았지
+							layers.get(i).id,/* 속았지!
 							layers.get(123),  *
 							layers.get(4856)  */
 							layers.get(i).type.output_Dim(),
