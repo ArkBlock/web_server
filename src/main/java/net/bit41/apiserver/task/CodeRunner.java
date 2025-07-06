@@ -1,5 +1,6 @@
 package net.bit41.apiserver.task;
 
+import com.github.dockerjava.api.model.DeviceRequest;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
@@ -13,13 +14,14 @@ import org.testcontainers.utility.MountableFile;
 
 import java.io.FileWriter;
 import java.nio.file.Path;
+import java.util.Collections;
 import java.util.UUID;
 
 @Getter
 @Slf4j
 public class CodeRunner {
     public static final DockerImageName DOCKER_IMAGE_AI_TRAIN =
-            DockerImageName.parse("gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.1.0");
+            DockerImageName.parse("gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.3.0");
 
     private final UUID runId;
     private final ModelCode code;
@@ -57,6 +59,25 @@ public class CodeRunner {
     public Container.ExecResult run() throws Exception {
         try {
             container = new GenericContainer<>(DOCKER_IMAGE_AI_TRAIN);
+
+            // GPU runtime if available.
+            try (var info = container.getDockerClient().infoCmd()) {
+                var runtimes = info.exec().getRuntimes();
+                if (runtimes != null && runtimes.containsKey("nvidia")) {
+                    log.debug("Docker nvidia runtime is detected. Using the nvidia runtime.");
+
+                    container.withCreateContainerCmdModifier(cmd -> cmd
+                            .getHostConfig()
+                            .withDeviceRequests(
+                                    Collections.singletonList(
+                                            new DeviceRequest()
+                                                    .withCapabilities(Collections.singletonList(Collections.singletonList("gpu")))
+                                                    .withCount(-1)
+                                    )
+                            ));
+                }
+            }
+
             container
                     // To prevent the container stop.
                     .withCommand("sleep 1800") // Max 30 mins
