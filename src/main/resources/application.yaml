@@ -51,3 +51,5 @@ app:
 
   cors:
     origins: []
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD"]
+    max-age: 300

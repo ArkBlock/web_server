@@ -3,6 +3,7 @@ package net.bit41.apiserver.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
+import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.security.exception.ApiAccessDeniedHandler;
 import net.bit41.apiserver.security.exception.ApiAuthenticationEntryPoint;
 import net.bit41.apiserver.security.filter.ApiAuthenticationFailureHandler;
@@ -21,12 +22,18 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.DelegatingSecurityContextRepository;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.RequestAttributeSecurityContextRepository;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.Arrays;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
 
+    private final AppProps appProps;
     private final ObjectMapper objectMapper;
 
     private final AuthenticationConfiguration authenticationConfiguration;
@@ -101,5 +108,20 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager() throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
+    }
+
+    @Bean
+    public UrlBasedCorsConfigurationSource corsConfigurationSource() {
+        var config = new CorsConfiguration();
+        config.setAllowedOrigins(Arrays.asList(appProps.getCors().getOrigins()));
+        config.setAllowCredentials(true);
+        config.setAllowedMethods(Arrays.asList(appProps.getCors().getMethods()));
+        config.setExposedHeaders(List.of("Set-Cookie"));
+        config.setMaxAge(appProps.getCors().getMaxAge());
+
+        var source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+
+        return source;
     }
 }

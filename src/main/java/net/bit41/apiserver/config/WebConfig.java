@@ -17,8 +17,8 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/**")
                 .allowedOrigins(appProps.getCors().getOrigins())
                 .allowCredentials(true)
-                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD")
+                .allowedMethods(appProps.getCors().getMethods())
                 .exposedHeaders("Set-Cookie")
-                .maxAge(300);
+                .maxAge(appProps.getCors().getMaxAge());
     }
 }

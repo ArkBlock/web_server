@@ -7,4 +7,6 @@ import lombok.Setter;
 @Setter
 public class AppCorsProps {
     private String[] origins;
+    private String[] methods;
+    private long maxAge;
 }
