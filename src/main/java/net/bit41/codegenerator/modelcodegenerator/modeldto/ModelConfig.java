@@ -1,4 +1,4 @@
-package net.bit41.modelcodegenerator.modeldto;
+package net.bit41.codegenerator.modelcodegenerator.modeldto;
 
 
 import java.util.List;

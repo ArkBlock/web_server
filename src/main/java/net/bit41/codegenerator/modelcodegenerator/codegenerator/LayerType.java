@@ -1,4 +1,4 @@
-package net.bit41.modelcodegenerator.codegenerator;
+package net.bit41.codegenerator.modelcodegenerator.codegenerator;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

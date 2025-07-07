@@ -1,6 +1,9 @@
-package net.bit41.modelcodegenerator;
+package net.bit41.codegenerator;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import net.bit41.codegenerator.modelcodegenerator.CodeLang;
+import net.bit41.codegenerator.modelcodegenerator.ModelCode;
+import net.bit41.codegenerator.modelcodegenerator.ModelCodeGenerator;
 
 public class TestMain {
 
@@ -71,7 +74,7 @@ public class TestMain {
     "batch_size": 128
   }
 }
-""",CodeLang.Keras);
+""", CodeLang.Keras);
 	        System.out.println(modelCode.getCode());
         } catch (RuntimeException | JsonProcessingException e) {
 	        throw new RuntimeException(e);

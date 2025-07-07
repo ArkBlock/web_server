@@ -1,4 +1,4 @@
-package net.bit41.modelcodegenerator.codegenerator;
+package net.bit41.codegenerator.modelcodegenerator.codegenerator;
 
 import java.util.List;
 import java.util.Map;

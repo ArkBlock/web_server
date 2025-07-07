@@ -1,10 +1,10 @@
-package net.bit41.modelcodegenerator;
+package net.bit41.codegenerator.modelcodegenerator;
 
 //======================================================
 import java.util.ArrayList;
 
-import net.bit41.modelcodegenerator.codegenerator.*;
-import net.bit41.modelcodegenerator.modeldto.ModelConfig;
+import net.bit41.codegenerator.modelcodegenerator.codegenerator.*;
+import net.bit41.codegenerator.modelcodegenerator.modeldto.ModelConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 //======================================================
