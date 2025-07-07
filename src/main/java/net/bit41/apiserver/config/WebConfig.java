@@ -18,6 +18,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .allowedOrigins(appProps.getCors().getOrigins())
                 .allowCredentials(true)
                 .allowedMethods(appProps.getCors().getMethods())
+                .allowedHeaders("Content-Type")
                 .exposedHeaders("Set-Cookie")
                 .maxAge(appProps.getCors().getMaxAge());
     }

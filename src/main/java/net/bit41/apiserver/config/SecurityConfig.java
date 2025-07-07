@@ -116,6 +116,7 @@ public class SecurityConfig {
         config.setAllowedOrigins(Arrays.asList(appProps.getCors().getOrigins()));
         config.setAllowCredentials(true);
         config.setAllowedMethods(Arrays.asList(appProps.getCors().getMethods()));
+        config.setAllowedHeaders(List.of("Content-Type"));
         config.setExposedHeaders(List.of("Set-Cookie"));
         config.setMaxAge(appProps.getCors().getMaxAge());
 
