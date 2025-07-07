@@ -1,10 +1,14 @@
 package net.bit41.apiserver.controller.global;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.global.ErrorResponse;
+import net.bit41.apiserver.exception.ApiBadRequestException;
 import net.bit41.apiserver.exception.ApiException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -12,6 +16,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.nio.file.AccessDeniedException;
 import java.util.HashMap;
 
+@Slf4j
 @RestControllerAdvice
 public class ApiExceptionAdvice {
 
@@ -20,6 +25,14 @@ public class ApiExceptionAdvice {
         var err = ErrorResponse.fromApiException(ex);
 
         return ResponseEntity.status(ex.getStatus()).body(err);
+    }
+
+    @ExceptionHandler({JsonProcessingException.class})
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final JsonProcessingException ex) {
+        var apiEx = new ApiBadRequestException(ex.getMessage(), ex.getLocation());
+        var err = ErrorResponse.fromApiException(apiEx);
+
+        return ResponseEntity.status(apiEx.getStatus()).body(err);
     }
 
     @ExceptionHandler({AuthenticationException.class})
@@ -39,6 +52,8 @@ public class ApiExceptionAdvice {
     @ExceptionHandler({Exception.class})
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final Exception ex) {
         var err = new ErrorResponse("INTERNAL_SERVER", "The internal server error is occurred!", new HashMap<>());
+
+        log.error("The internal server error is occurred!", ex);
 
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(err);
     }

@@ -1,5 +1,6 @@
 package net.bit41.apiserver.dto.global;
 
+import net.bit41.apiserver.exception.ApiBadRequestException;
 import net.bit41.apiserver.exception.ApiException;
 import net.bit41.apiserver.exception.ApiUserEmailNotFoundException;
 import net.bit41.apiserver.exception.ApiUserNotFoundException;
@@ -18,6 +19,9 @@ public record ErrorResponse(
         var data = new HashMap<String, Object>();
 
         switch (exception) {
+            case ApiBadRequestException ex:
+                data.put("location", ex.getLocation());
+                break;
             case ApiUserNotFoundException ex:
                 data.put("id", ex.getId());
                 break;
