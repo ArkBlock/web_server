@@ -1,5 +1,7 @@
 package net.bit41.codegenerator.modelcodegenerator.codegenerator;
 
+import net.bit41.codegenerator.modelcodegenerator.LayerType;
+
 import java.util.List;
 import java.util.Map;
 
