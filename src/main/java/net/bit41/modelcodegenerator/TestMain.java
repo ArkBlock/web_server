@@ -1,9 +1,8 @@
-package net.bit41;
+package net.bit41.modelcodegenerator;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import net.bit41.modelcodegenerator.*;
 
-public class Main {
+public class TestMain {
 
     public static void main(String[] args) {
         try {
