@@ -9,6 +9,7 @@ import net.bit41.modelcodegenerator.ModelCode;
 import org.testcontainers.containers.BindMode;
 import org.testcontainers.containers.Container;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.output.Slf4jLogConsumer;
 import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
 
@@ -97,6 +98,11 @@ public class CodeRunner {
                             BindMode.READ_WRITE
                     )
                     .start();
+
+            // Logger streaming
+            var logConsumer = new Slf4jLogConsumer(log)
+                    .withSeparateOutputStreams();
+            container.followOutput(logConsumer);
 
             var result = container.execInContainer("python", "/app/train.py");
 
