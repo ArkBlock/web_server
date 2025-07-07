@@ -21,7 +21,7 @@ import java.util.UUID;
 @Slf4j
 public class CodeRunner {
     public static final DockerImageName DOCKER_IMAGE_AI_TRAIN =
-            DockerImageName.parse("gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.3.0");
+            DockerImageName.parse("gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.4.0");
 
     private final UUID runId;
     private final ModelCode code;
