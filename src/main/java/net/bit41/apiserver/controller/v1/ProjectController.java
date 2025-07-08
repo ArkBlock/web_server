@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.v1.project.CreateProjectRequest;
@@ -107,7 +108,7 @@ public class ProjectController {
     })
     public ResponseEntity<Void> createProject(
             @AuthenticationPrincipal ApiUserDetails user,
-            @RequestBody CreateProjectRequest body,
+            @RequestBody @Valid CreateProjectRequest body,
             HttpServletRequest request
     ) throws JsonProcessingException, URISyntaxException {
         var projectString = jsonMapper.writeValueAsString(body.data());
@@ -140,7 +141,7 @@ public class ProjectController {
     public void updateProject(
             @AuthenticationPrincipal ApiUserDetails user,
             @PathVariable UUID id,
-            @RequestBody UpdateProjectRequest body
+            @RequestBody @Valid UpdateProjectRequest body
     ) throws JsonProcessingException {
         var project = projectRepository.findByIdAndUser(id, user.getUser())
                 .orElseThrow(() -> new ApiProjectNotFoundException(id));

@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.security.user.ApiUserDetails;
@@ -76,7 +77,10 @@ public class UserController {
             ),
             @ApiResponse(responseCode = "400", description = "이미 사용된 이메일입니다. 또는 이미 사용된 사용자 이름입니다.", content = @Content)
     })
-    public ResponseEntity<Void> createUser(@RequestBody CreateUserRequest body, HttpServletRequest request) throws URISyntaxException {
+    public ResponseEntity<Void> createUser(
+            @RequestBody @Valid CreateUserRequest body,
+            HttpServletRequest request
+    ) throws URISyntaxException {
         var userEmail = userRepository.findByEmail(body.email());
         if (userEmail.isPresent()) {
             throw new ApiUserEmailUsed(body.email());

@@ -16,7 +16,7 @@ public record ErrorResponse(
         var data = new HashMap<String, Object>();
 
         switch (exception) {
-            case ApiBadRequestException ex:
+            case ApiJsonParsingException ex:
                 data.put("location", ex.getLocation());
                 break;
             case ApiUserNotFoundException ex:

@@ -5,11 +5,14 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.global.ErrorResponse;
 import net.bit41.apiserver.exception.ApiBadRequestException;
+import net.bit41.apiserver.exception.ApiJsonParsingException;
 import net.bit41.apiserver.exception.ApiException;
+import net.bit41.apiserver.exception.ApiValidationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -29,7 +32,7 @@ public class ApiExceptionAdvice {
 
     @ExceptionHandler({HttpMessageNotReadableException.class})
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final HttpMessageNotReadableException ex) {
-        var apiEx = new ApiBadRequestException(ex.getMessage(), null);
+        var apiEx = new ApiBadRequestException(ex.getMessage());
         var err = ErrorResponse.fromApiException(apiEx);
 
         return ResponseEntity.status(apiEx.getStatus()).body(err);
@@ -37,7 +40,15 @@ public class ApiExceptionAdvice {
 
     @ExceptionHandler({JsonProcessingException.class})
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final JsonProcessingException ex) {
-        var apiEx = new ApiBadRequestException(ex.getMessage(), ex.getLocation());
+        var apiEx = new ApiJsonParsingException(ex.getMessage(), ex.getLocation());
+        var err = ErrorResponse.fromApiException(apiEx);
+
+        return ResponseEntity.status(apiEx.getStatus()).body(err);
+    }
+
+    @ExceptionHandler({MethodArgumentNotValidException.class})
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final MethodArgumentNotValidException ex) {
+        var apiEx = new ApiValidationException(ex.getMessage());
         var err = ErrorResponse.fromApiException(apiEx);
 
         return ResponseEntity.status(apiEx.getStatus()).body(err);

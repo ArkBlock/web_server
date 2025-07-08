@@ -7,13 +7,13 @@ import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
 import java.util.HashMap;
 import java.util.Map;
 
-public record TrainBlockError(
+public record TrainBlockErrorResponse(
         ModelErrorType type,
         int blockId,
         String message,
         Map<String, Object> data
 ) {
-    public static TrainBlockError fromModelError(ModelError error) {
+    public static TrainBlockErrorResponse fromModelError(ModelError error) {
         var data = new HashMap<String, Object>();
 
         switch (error) {
@@ -25,6 +25,6 @@ public record TrainBlockError(
                 throw new IllegalStateException("Unexpected ModelError type: " + error);
         }
 
-        return new TrainBlockError(error.type, error.blockId, error.message, data);
+        return new TrainBlockErrorResponse(error.type, error.blockId, error.message, data);
     }
 }

@@ -46,7 +46,9 @@
 ##### 종류 및 추가적인 정보
 
 - `BAD_REQUEST`: 요청 본문 형식이 잘못되었을 때 발생하는 오류입니다.
+- `BAD_JSON`: 요청 본문 JSON 구문 분석 오류가 발생했을 때 발생하는 오류입니다.
   - `location`: JSON 오류가 발생한 위치입니다.
+- `VALIDATION`: 요청 본문 검증을 실패했을 때 발생합니다.
 - `UNAUTHORIZED`: 로그인이 필요한 리소스에 로그인 없이 접근했을 때 발생합니다.
 - `FORBIDDEN`: 로그인했지만, 해당 리소스 접근 권한이 없을 때 발생합니다.
 - `USER_PASSWORD_INCORRECT`: 사용자 비밀번호가 틀렸을 때 발생합니다.
@@ -58,6 +60,8 @@
   - `email`: 사용자 이메일 주소입니다.
 - `USER_USERNAME_USED`: 이미 사용자 이름이 사용되었을 때 발생합니다.
   - `username`: 사용자 이름입니다.
+- `PROJECT_NOT_FOUND`: 프로젝트 고유 아이디로 찾을 수 없을 때 발생합니다.
+  - `id`: 프로젝트 아이디입니다.
 - `INTERNAL_SERVER`: 예상치 못한 내부적인 서버 오류입니다.
 
 #### /v1/sessions (POST)

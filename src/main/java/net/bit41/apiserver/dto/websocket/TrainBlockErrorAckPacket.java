@@ -1,7 +1,7 @@
 package net.bit41.apiserver.dto.websocket;
 
 import lombok.*;
-import net.bit41.apiserver.dto.global.TrainBlockError;
+import net.bit41.apiserver.dto.global.TrainBlockErrorResponse;
 import net.bit41.blockintellisense.modelerrorv2.ModelErrors;
 
 import java.util.List;
@@ -17,12 +17,12 @@ public class TrainBlockErrorAckPacket implements TrainPacket {
         return TrainPacketId.BlockErrorAck;
     }
 
-    private List<TrainBlockError> errors;
+    private List<TrainBlockErrorResponse> errors;
 
     public static TrainBlockErrorAckPacket fromModelErrors(ModelErrors errors) {
         var errs = errors.modelErrorList
                 .stream()
-                .map(TrainBlockError::fromModelError)
+                .map(TrainBlockErrorResponse::fromModelError)
                 .toList();
 
         return TrainBlockErrorAckPacket.builder()
