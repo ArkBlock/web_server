@@ -57,10 +57,10 @@ public class ApiServerConfig {
     @Bean
     public GroupedOpenApi openApiGroupV1Project() {
         return GroupedOpenApi.builder()
-                .group("project")
+                .group("projects")
                 .addOpenApiCustomizer(openApi -> openApi.info(new Info().title("프로젝트 관련 API")))
                 .packagesToScan("net.bit41.apiserver.controller.v1")
-                .pathsToMatch("/v1/project/**")
+                .pathsToMatch("/v1/projects/**")
                 .build();
     }
 

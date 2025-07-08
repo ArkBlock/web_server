@@ -3,6 +3,12 @@ package net.bit41.apiserver.controller.v1;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,8 +33,8 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/v1/project")
-@Tag(name = "project", description = "프로젝트 관련 API입니다.")
+@RequestMapping("/v1/projects")
+@Tag(name = "projects", description = "프로젝트 관련 API입니다.")
 @Slf4j
 @RequiredArgsConstructor
 public class ProjectController {
@@ -37,13 +43,68 @@ public class ProjectController {
 
     private final ProjectRepository projectRepository;
 
-    @PostMapping("")
+    @GetMapping(
+            path = "",
+            produces = "application/json"
+    )
+    @Operation(
+            summary = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다.",
+            description = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다. 프로젝트 JSON 데이터는 제외합니다.",
+            tags = { "projects" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(array = @ArraySchema(schema = @Schema(implementation = ProjectSimpleResponse.class))))
+    })
+    public List<ProjectSimpleResponse> getProjects(@AuthenticationPrincipal ApiUserDetails user) {
+        var projects = projectRepository.findAllByUser(user.getUser());
+
+        return projects.stream()
+                .map(ProjectSimpleResponse::fromEntity)
+                .toList();
+    }
+
+    @GetMapping(
+            path = "/{id}",
+            produces = "application/json"
+    )
+    @Operation(
+            summary = "프로젝트 정보를 불러옵니다.",
+            description = "프로젝트 정보를 불러옵니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
+            tags = { "projects" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = ProjectResponse.class)))
+    })
+    public ProjectResponse getProject(
+            @AuthenticationPrincipal ApiUserDetails user,
+            @PathVariable UUID id)
+            throws JsonProcessingException {
+        var project = projectRepository.findByIdAndUser(id, user.getUser())
+                .orElseThrow(() -> new ApiProjectNotFoundException(id));
+
+        var data = jsonMapper.readValue(project.getData(), Object.class);
+        return ProjectResponse.fromEntity(project, data);
+    }
+
+    @PostMapping(
+            path = "",
+            produces = "application/json"
+    )
     @Operation(
             summary = "프로젝트를 생성하고 저장합니다.",
             description = "프로젝트를 생성하고 저장합니다.",
-            tags = { "project" },
+            tags = { "projects" },
             security = { @SecurityRequirement(name = "securityCookie") }
     )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "성공적인 응답입니다.",
+                    headers = @Header(name = "Location", description = "새 프로젝트 정보를 구할 수 있는 주소입니다.", schema = @Schema(implementation = URI.class))
+            )
+    })
     public ResponseEntity<Void> createProject(
             @AuthenticationPrincipal ApiUserDetails user,
             @RequestBody CreateProjectRequest body,
@@ -63,46 +124,19 @@ public class ProjectController {
         return ResponseEntity.created(userUri).build();
     }
 
-    @GetMapping("")
-    @Operation(
-            summary = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다.",
-            description = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다.",
-            tags = { "project" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+    @PatchMapping(
+            path = "/{id}",
+            produces = "application/json"
     )
-    public List<ProjectSimpleResponse> getProjects(@AuthenticationPrincipal ApiUserDetails user) {
-        var projects = projectRepository.findAllByUser(user.getUser());
-
-        return projects.stream()
-                .map(ProjectSimpleResponse::fromEntity)
-                .toList();
-    }
-
-    @GetMapping("/{id}")
-    @Operation(
-            summary = "프로젝트 정보를 불러옵니다.",
-            description = "프로젝트 정보를 불러옵니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
-            tags = { "project" },
-            security = { @SecurityRequirement(name = "securityCookie") }
-    )
-    public ProjectResponse getProject(
-            @AuthenticationPrincipal ApiUserDetails user,
-            @PathVariable UUID id)
-            throws JsonProcessingException {
-        var project = projectRepository.findByIdAndUser(id, user.getUser())
-                .orElseThrow(() -> new ApiProjectNotFoundException(id));
-
-        var data = jsonMapper.readValue(project.getData(), Object.class);
-        return ProjectResponse.fromEntity(project, data);
-    }
-
-    @PatchMapping("/{id}")
     @Operation(
             summary = "저장된 프로젝트를 수정합니다.",
             description = "저장된 프로젝트를 수정합니다. 제공된 필드만 수정합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
-            tags = { "project" },
+            tags = { "projects" },
             security = { @SecurityRequirement(name = "securityCookie") }
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
+    })
     public void updateProject(
             @AuthenticationPrincipal ApiUserDetails user,
             @PathVariable UUID id,
@@ -126,13 +160,19 @@ public class ProjectController {
         projectRepository.save(project);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping(
+            path = "/{id}",
+            produces = "application/json"
+    )
     @Operation(
             summary = "저장된 프로젝트를 삭제합니다.",
             description = "저장된 프로젝트를 삭제합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
-            tags = { "project" },
+            tags = { "projects" },
             security = { @SecurityRequirement(name = "securityCookie") }
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
+    })
     public void deleteProject(@AuthenticationPrincipal ApiUserDetails user, @PathVariable UUID id) {
         var project = projectRepository.findByIdAndUser(id, user.getUser())
                 .orElseThrow(() -> new ApiProjectNotFoundException(id));

@@ -1,6 +1,11 @@
 package net.bit41.apiserver.controller.v1;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.headers.Header;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,12 +39,19 @@ public class UserController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    @GetMapping("/{id}")
+    @GetMapping(
+            path = "/{id}",
+            produces = "application/json"
+    )
     @Operation(
             summary = "사용자를 아이디로 조회합니다.",
             description = "사용자를 아이디로 조회합니다.",
             tags = {"users"}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = PublicUserResponse.class))),
+            @ApiResponse(responseCode = "404", description = "사용자를 찾을 수 없습니다.", content = @Content)
+    })
     public ResponseEntity<PublicUserResponse> getUser(@PathVariable UUID id) {
         var user = userRepository.findById(id)
                 .orElseThrow(() -> new ApiUserNotFoundException(id));
@@ -47,12 +59,23 @@ public class UserController {
         return ResponseEntity.ok(PublicUserResponse.fromEntity(user));
     }
 
-    @PostMapping("")
+    @PostMapping(
+            path = "",
+            produces = "application/json"
+    )
     @Operation(
             summary = "사용자를 생성합니다.",
             description = "사용자를 생성합니다. 가입할 때 사용합니다.",
             tags = {"users"}
     )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "성공적인 응답입니다.",
+                    headers = @Header(name = "Location", description = "새 사용자 정보를 구할 수 있는 주소입니다.", schema = @Schema(implementation = URI.class))
+            ),
+            @ApiResponse(responseCode = "400", description = "이미 사용된 이메일입니다. 또는 이미 사용된 사용자 이름입니다.", content = @Content)
+    })
     public ResponseEntity<Void> createUser(@RequestBody CreateUserRequest body, HttpServletRequest request) throws URISyntaxException {
         var userEmail = userRepository.findByEmail(body.email());
         if (userEmail.isPresent()) {
@@ -75,13 +98,20 @@ public class UserController {
         return ResponseEntity.created(userUri).build();
     }
 
-    @GetMapping("/me")
+    @GetMapping(
+            path = "/me",
+            produces = "application/json"
+    )
     @Operation(
             summary = "현재 로그인된 사용자를 조회합니다.",
             description = "현재 로그인된 사용자를 조회합니다.",
             tags = {"users"},
             security = { @SecurityRequirement(name = "securityCookie") }
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = UserResponse.class))),
+            @ApiResponse(responseCode = "401", description = "로그인이 필요합니다.", content = @Content)
+    })
     public UserResponse getUserMe(@AuthenticationPrincipal ApiUserDetails user) {
         return UserResponse.fromEntity(user.getUser());
     }
