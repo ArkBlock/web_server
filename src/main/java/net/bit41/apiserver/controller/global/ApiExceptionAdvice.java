@@ -27,6 +27,14 @@ public class ApiExceptionAdvice {
         return ResponseEntity.status(ex.getStatus()).body(err);
     }
 
+    @ExceptionHandler({HttpMessageNotReadableException.class})
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final HttpMessageNotReadableException ex) {
+        var apiEx = new ApiBadRequestException(ex.getMessage(), null);
+        var err = ErrorResponse.fromApiException(apiEx);
+
+        return ResponseEntity.status(apiEx.getStatus()).body(err);
+    }
+
     @ExceptionHandler({JsonProcessingException.class})
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final JsonProcessingException ex) {
         var apiEx = new ApiBadRequestException(ex.getMessage(), ex.getLocation());
