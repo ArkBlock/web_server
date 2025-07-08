@@ -1,0 +1,142 @@
+package net.bit41.apiserver.controller.v1;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.dto.v1.project.CreateProjectRequest;
+import net.bit41.apiserver.dto.v1.project.ProjectResponse;
+import net.bit41.apiserver.dto.v1.project.ProjectSimpleResponse;
+import net.bit41.apiserver.dto.v1.project.UpdateProjectRequest;
+import net.bit41.apiserver.entity.ProjectEntity;
+import net.bit41.apiserver.exception.ApiProjectNotFoundException;
+import net.bit41.apiserver.repository.ProjectRepository;
+import net.bit41.apiserver.security.user.ApiUserDetails;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/v1/project")
+@Tag(name = "project", description = "프로젝트 관련 API입니다.")
+@Slf4j
+@RequiredArgsConstructor
+public class ProjectController {
+
+    private final ObjectMapper jsonMapper;
+
+    private final ProjectRepository projectRepository;
+
+    @PostMapping("")
+    @Operation(
+            summary = "프로젝트를 생성하고 저장합니다.",
+            description = "프로젝트를 생성하고 저장합니다.",
+            tags = { "project" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    public ResponseEntity<Void> createProject(
+            @AuthenticationPrincipal ApiUserDetails user,
+            @RequestBody CreateProjectRequest body,
+            HttpServletRequest request
+    ) throws JsonProcessingException, URISyntaxException {
+        var projectString = jsonMapper.writeValueAsString(body.data());
+
+        var project = ProjectEntity.builder()
+                .user(user.getUser())
+                .name(body.name())
+                .description(body.description())
+                .data(projectString)
+                .build();
+        var savedProject = projectRepository.save(project);
+
+        var userUri = new URI(String.format("%s/%s", request.getRequestURI(), savedProject.getId()));
+        return ResponseEntity.created(userUri).build();
+    }
+
+    @GetMapping("")
+    @Operation(
+            summary = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다.",
+            description = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다.",
+            tags = { "project" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    public List<ProjectSimpleResponse> getProjects(@AuthenticationPrincipal ApiUserDetails user) {
+        var projects = projectRepository.findAllByUser(user.getUser());
+
+        return projects.stream()
+                .map(ProjectSimpleResponse::fromEntity)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    @Operation(
+            summary = "프로젝트 정보를 불러옵니다.",
+            description = "프로젝트 정보를 불러옵니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
+            tags = { "project" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    public ProjectResponse getProject(
+            @AuthenticationPrincipal ApiUserDetails user,
+            @PathVariable UUID id)
+            throws JsonProcessingException {
+        var project = projectRepository.findByIdAndUser(id, user.getUser())
+                .orElseThrow(() -> new ApiProjectNotFoundException(id));
+
+        var data = jsonMapper.readValue(project.getData(), Object.class);
+        return ProjectResponse.fromEntity(project, data);
+    }
+
+    @PatchMapping("/{id}")
+    @Operation(
+            summary = "저장된 프로젝트를 수정합니다.",
+            description = "저장된 프로젝트를 수정합니다. 제공된 필드만 수정합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
+            tags = { "project" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    public void updateProject(
+            @AuthenticationPrincipal ApiUserDetails user,
+            @PathVariable UUID id,
+            @RequestBody UpdateProjectRequest body
+    ) throws JsonProcessingException {
+        var project = projectRepository.findByIdAndUser(id, user.getUser())
+                .orElseThrow(() -> new ApiProjectNotFoundException(id));
+
+        if (body.name() != null) {
+            project.setName(body.name());
+        }
+        if (body.description() != null) {
+            project.setDescription(body.description());
+        }
+        if (body.data() != null) {
+            var projectString = jsonMapper.writeValueAsString(body.data());
+            project.setData(projectString);
+        }
+        project.setUpdatedAt(OffsetDateTime.now());
+
+        projectRepository.save(project);
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(
+            summary = "저장된 프로젝트를 삭제합니다.",
+            description = "저장된 프로젝트를 삭제합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
+            tags = { "project" },
+            security = { @SecurityRequirement(name = "securityCookie") }
+    )
+    public void deleteProject(@AuthenticationPrincipal ApiUserDetails user, @PathVariable UUID id) {
+        var project = projectRepository.findByIdAndUser(id, user.getUser())
+                .orElseThrow(() -> new ApiProjectNotFoundException(id));
+
+        projectRepository.delete(project);
+    }
+}

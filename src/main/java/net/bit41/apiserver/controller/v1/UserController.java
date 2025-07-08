@@ -53,7 +53,7 @@ public class UserController {
             description = "사용자를 생성합니다. 가입할 때 사용합니다.",
             tags = {"users"}
     )
-    public ResponseEntity<String> createUser(@RequestBody CreateUserRequest body, HttpServletRequest request) throws URISyntaxException {
+    public ResponseEntity<Void> createUser(@RequestBody CreateUserRequest body, HttpServletRequest request) throws URISyntaxException {
         var userEmail = userRepository.findByEmail(body.email());
         if (userEmail.isPresent()) {
             throw new ApiUserEmailUsed(body.email());

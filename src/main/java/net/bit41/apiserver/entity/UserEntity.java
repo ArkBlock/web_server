@@ -1,6 +1,7 @@
 package net.bit41.apiserver.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -19,9 +20,11 @@ public class UserEntity {
     private UUID id;
 
     @Column(nullable = false, unique = true)
+    @Size(max = 100)
     private String email;
 
     @Column(nullable = false, unique = true)
+    @Size(max = 30)
     private String username;
 
     @Column(nullable = false)

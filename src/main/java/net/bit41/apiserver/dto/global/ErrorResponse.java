@@ -1,9 +1,6 @@
 package net.bit41.apiserver.dto.global;
 
-import net.bit41.apiserver.exception.ApiBadRequestException;
-import net.bit41.apiserver.exception.ApiException;
-import net.bit41.apiserver.exception.ApiUserEmailNotFoundException;
-import net.bit41.apiserver.exception.ApiUserNotFoundException;
+import net.bit41.apiserver.exception.*;
 import net.bit41.apiserver.util.StringUtil;
 
 import java.util.HashMap;
@@ -27,6 +24,9 @@ public record ErrorResponse(
                 break;
             case ApiUserEmailNotFoundException ex:
                 data.put("email", ex.getEmail());
+                break;
+            case ApiProjectNotFoundException ex:
+                data.put("id", ex.getId());
                 break;
             default:
                 break;
