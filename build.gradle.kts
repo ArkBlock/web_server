@@ -18,8 +18,8 @@ repositories {
 		name = "GitLab Registry CodeGenerator"
 		url = uri("https://gitlab.bit41.net/api/v4/projects/8/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
-			name = "Deploy-Token"
-			value = env.fetchOrNull("CODEGENRATOR_DEPLOY_TOKEN")
+			name = "Private-Token"
+			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
 		}
 		authentication {
 			create("header", HttpHeaderAuthentication::class)
@@ -29,8 +29,19 @@ repositories {
 		name = "GitLab Registry BlockIntelliSense"
 		url = uri("https://gitlab.bit41.net/api/v4/projects/15/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
-			name = "Deploy-Token"
-			value = env.fetchOrNull("BLOCKINTELLISENSE_DEPLOY_TOKEN")
+			name = "Private-Token"
+			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
+		}
+		authentication {
+			create("header", HttpHeaderAuthentication::class)
+		}
+	}
+	maven {
+		name = "GitLab Registry Preprocessor"
+		url = uri("https://gitlab.bit41.net/api/v4/projects/16/packages/maven")
+		credentials(HttpHeaderCredentials::class) {
+			name = "Private-Token"
+			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
 		}
 		authentication {
 			create("header", HttpHeaderAuthentication::class)
@@ -51,6 +62,7 @@ dependencies {
 
 	implementation("net.bit41:codegenerator:0.1.0-20250707.060313-9")
 	implementation("net.bit41:blockintellisense:0.1.0-20250707.060434-10")
+	implementation("net.bit41:blockpreprocessor:0.1.0-20250709.071706-3")
 
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
