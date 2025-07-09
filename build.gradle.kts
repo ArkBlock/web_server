@@ -18,7 +18,7 @@ repositories {
 		name = "GitLab Registry CodeGenerator"
 		url = uri("https://gitlab.bit41.net/api/v4/projects/8/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
-			name = "Private-Token"
+			name = "Deploy-Token"
 			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
 		}
 		authentication {
@@ -29,7 +29,7 @@ repositories {
 		name = "GitLab Registry BlockIntelliSense"
 		url = uri("https://gitlab.bit41.net/api/v4/projects/15/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
-			name = "Private-Token"
+			name = "Deploy-Token"
 			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
 		}
 		authentication {
@@ -40,7 +40,7 @@ repositories {
 		name = "GitLab Registry Preprocessor"
 		url = uri("https://gitlab.bit41.net/api/v4/projects/16/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
-			name = "Private-Token"
+			name = "Deploy-Token"
 			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
 		}
 		authentication {
