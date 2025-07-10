@@ -8,14 +8,12 @@ WORKDIR /app
 
 COPY build.gradle.kts settings.gradle.kts ./
 
-RUN --mount=type=secret,id=CODEGENRATOR_DEPLOY_TOKEN,env=CODEGENRATOR_DEPLOY_TOKEN \
-    --mount=type=secret,id=BLOCKINTELLISENSE_DEPLOY_TOKEN,env=BLOCKINTELLISENSE_DEPLOY_TOKEN \
+RUN --mount=type=secret,id=PACKAGE_READ_TOKEN,env=PACKAGE_READ_TOKEN \
     gradle dependencies --no-daemon
 
 COPY ./ ./
 
-RUN --mount=type=secret,id=CODEGENRATOR_DEPLOY_TOKEN,env=CODEGENRATOR_DEPLOY_TOKEN \
-    --mount=type=secret,id=BLOCKINTELLISENSE_DEPLOY_TOKEN,env=BLOCKINTELLISENSE_DEPLOY_TOKEN \
+RUN --mount=type=secret,id=PACKAGE_READ_TOKEN,env=PACKAGE_READ_TOKEN \
     gradle build --no-daemon
 
 
