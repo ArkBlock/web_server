@@ -1,10 +1,6 @@
 package net.bit41.blockintellisense;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
-import net.bit41.blockintellisense.modelerrorv2.LayerType;
-import net.bit41.blockintellisense.modelerrorv2.ModelErrors;
-import net.bit41.blockintellisense.modelerrorv2.modeldto.LayerConfig;
 
 public class zTestMain {
 
