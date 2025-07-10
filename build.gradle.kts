@@ -9,8 +9,8 @@ repositories {
     mavenCentral()
 
     maven {
-        name = "GitLab Registry BlockIntelliSense"
-        url = uri("https://gitlab.bit41.net/api/v4/projects/15/packages/maven")
+        name = "GitLab Registry BlockData"
+        url = uri("https://gitlab.bit41.net/api/v4/projects/19/packages/maven")
         credentials(HttpHeaderCredentials::class) {
             name = "Deploy-Token"
             value = env.fetchOrNull("PACKAGE_READ_TOKEN")
@@ -22,6 +22,17 @@ repositories {
     maven {
         name = "GitLab Registry BlockGenerator"
         url = uri("https://gitlab.bit41.net/api/v4/projects/17/packages/maven")
+        credentials(HttpHeaderCredentials::class) {
+            name = "Deploy-Token"
+            value = env.fetchOrNull("PACKAGE_READ_TOKEN")
+        }
+        authentication {
+            create("header", HttpHeaderAuthentication::class)
+        }
+    }
+    maven {
+        name = "GitLab Registry BlockIntelliSense"
+        url = uri("https://gitlab.bit41.net/api/v4/projects/15/packages/maven")
         credentials(HttpHeaderCredentials::class) {
             name = "Deploy-Token"
             value = env.fetchOrNull("PACKAGE_READ_TOKEN")
@@ -55,10 +66,9 @@ repositories {
 }
 
 dependencies {
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.19.1")
-
-    implementation("net.bit41:blockintellisense:0.1.0-20250707.060434-10")
+    implementation("net.bit41:blockdata:0.1.0-20250710.043050-1")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
+    implementation("net.bit41:blockintellisense:0.1.0-20250707.060434-10")
     implementation("net.bit41:blockpreprocessor:0.1.0-20250710.023759-4")
     implementation("net.bit41:codegenerator:0.1.0-20250707.074832-11")
 
