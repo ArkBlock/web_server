@@ -3,7 +3,7 @@ package net.bit41.blockintellisense.modelerrorv2;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 // 0은 어떤 형식이라도 받을 수 있음
-public enum LayerDimensionType {
+public enum LayerDimensionType{
 	// Dense 계열: 2차원 입력, 2차원 출력
 	@JsonProperty("dense") Dense(2, 2),
 	@JsonProperty("einsum_dense") EinsumDense(2, 2),
@@ -73,6 +73,9 @@ public enum LayerDimensionType {
 	LayerDimensionType(int input_dim , int output_dim) {
 		this.input_dim = input_dim;
 		this.output_dim = output_dim;
+	}
+	public static LayerDimensionType typeToDimensionType(LayerType layerType){
+		return LayerDimensionType.valueOf(layerType.name());
 	}
 	public int input_Dim() {
 		return input_dim;
