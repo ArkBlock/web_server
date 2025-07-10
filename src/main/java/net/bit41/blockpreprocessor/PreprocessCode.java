@@ -1,4 +1,4 @@
-package net.bit41.blockpreprocessor.datablockpreprocesser;
+package net.bit41.blockpreprocessor;
 
 public class PreprocessCode {
 	public String importCode;

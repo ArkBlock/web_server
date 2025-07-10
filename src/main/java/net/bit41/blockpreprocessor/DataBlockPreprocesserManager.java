@@ -1,8 +1,10 @@
-package net.bit41.blockpreprocessor.datablockpreprocesser;
+package net.bit41.blockpreprocessor;
 
-import net.bit41.blockpreprocessor.datablockpreprocesser.basicpreprocesser.Cifar10Preprocesser;
-import net.bit41.blockpreprocessor.datablockpreprocesser.basicpreprocesser.FashionMnistPreprocesser;
-import net.bit41.blockpreprocessor.datablockpreprocesser.basicpreprocesser.MnistPreprocesser;
+import net.bit41.blockpreprocessor.basicpreprocesser.Cifar10Preprocesser;
+import net.bit41.blockpreprocessor.basicpreprocesser.FashionMnistPreprocesser;
+import net.bit41.blockpreprocessor.basicpreprocesser.MnistPreprocesser;
+
+import net.bit41.blockdata.InputType;
 
 public class DataBlockPreprocesserManager {
 	PreprocessCode preprocessCode;

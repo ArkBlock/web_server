@@ -1,6 +1,6 @@
-package net.bit41.blockpreprocessor.datablockpreprocesser.basicpreprocesser;
+package net.bit41.blockpreprocessor.basicpreprocesser;
 
-import net.bit41.blockpreprocessor.datablockpreprocesser.PreprocessCode;
+import net.bit41.blockpreprocessor.PreprocessCode;
 
 public abstract class Preprocesser {
 	protected String importCode;
