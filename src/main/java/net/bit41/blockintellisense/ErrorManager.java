@@ -1,11 +1,10 @@
-package net.bit41.blockintellisense.modelerrorv2;
+package net.bit41.blockintellisense;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import net.bit41.blockintellisense.modelerrorv2.modeldto.ModelConfig;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
-import net.bit41.blockintellisense.modelerrorv2.modelerrorchecker.DimensionErrorChecker;
-import net.bit41.blockintellisense.modelerrorv2.modelerrorchecker.ValueErrorChecker;
+import net.bit41.blockintellisense.modelerror.ModelError;
+import net.bit41.blockintellisense.modelerrorchecker.*;
+import net.bit41.blockdata.modeldto.*;
 
 import java.util.ArrayList;
 import java.util.List;

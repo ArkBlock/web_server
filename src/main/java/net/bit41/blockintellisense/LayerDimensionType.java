@@ -1,6 +1,7 @@
-package net.bit41.blockintellisense.modelerrorv2;
+package net.bit41.blockintellisense;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import net.bit41.blockdata.LayerType;
 
 // 0은 어떤 형식이라도 받을 수 있음
 public enum LayerDimensionType{

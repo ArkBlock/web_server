@@ -1,4 +1,4 @@
-package net.bit41.blockintellisense.modelerrorv2;
+package net.bit41.blockintellisense;
 
 public enum ModelErrorType {
 	DimensionError,

@@ -1,6 +1,6 @@
-package net.bit41.blockintellisense.modelerrorv2.modelerror;
+package net.bit41.blockintellisense.modelerror;
 
-import net.bit41.blockintellisense.modelerrorv2.ModelErrorType;
+import net.bit41.blockintellisense.ModelErrorType;
 
 
 public class ValueError extends ModelError{

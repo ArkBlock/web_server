@@ -1,6 +1,6 @@
-package net.bit41.blockintellisense.modelerrorv2.modelerrorchecker;
+package net.bit41.blockintellisense.modelerrorchecker;
 
-import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
+import net.bit41.blockintellisense.modelerror.ModelError;
 import java.util.List;
 
 public abstract class ModelErrorChecker {

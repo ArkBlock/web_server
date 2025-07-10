@@ -1,9 +1,8 @@
-package net.bit41.blockintellisense.modelerrorv2.modelerrorchecker;
+package net.bit41.blockintellisense.modelerrorchecker;
 
-import net.bit41.blockintellisense.modelerrorv2.LayerType;
-import net.bit41.blockintellisense.modelerrorv2.modeldto.LayerConfig;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.ValueError;
+import net.bit41.blockintellisense.modelerror.*;
+import net.bit41.blockdata.modeldto.LayerConfig;
+import net.bit41.blockdata.LayerType;
 
 import java.util.ArrayList;
 import java.util.List;

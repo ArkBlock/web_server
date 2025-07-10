@@ -6,7 +6,7 @@ import net.bit41.blockintellisense.modelerrorv2.LayerType;
 import net.bit41.blockintellisense.modelerrorv2.ModelErrors;
 import net.bit41.blockintellisense.modelerrorv2.modeldto.LayerConfig;
 
-public class Main {
+public class zTestMain {
 
     public static void main(String[] args) {
 	   try {
