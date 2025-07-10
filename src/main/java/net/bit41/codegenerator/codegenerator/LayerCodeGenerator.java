@@ -1,6 +1,6 @@
-package net.bit41.codegenerator.modelcodegenerator.codegenerator;
+package net.bit41.codegenerator.codegenerator;
 
-import net.bit41.codegenerator.modelcodegenerator.LayerType;
+import net.bit41.blockdata.LayerType;
 
 import java.util.List;
 import java.util.Map;

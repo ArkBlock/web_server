@@ -1,4 +1,6 @@
-package net.bit41.codegenerator.modelcodegenerator;
+package net.bit41.codegenerator;
+
+import net.bit41.blockdata.CodeLang;
 
 public class ModelCode {
 	private final String code;

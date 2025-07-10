@@ -1,4 +1,4 @@
-package net.bit41.codegenerator.modelcodegenerator.codegenerator;
+package net.bit41.codegenerator.codegenerator;
 
 //import net.bit41.modelcodegenerator.modeldto.ModelConfig;
 

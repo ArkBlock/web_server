@@ -1,10 +1,11 @@
-package net.bit41.codegenerator.modelcodegenerator;
+package net.bit41.codegenerator;
 
 //======================================================
 import java.util.ArrayList;
 
-import net.bit41.codegenerator.modelcodegenerator.codegenerator.*;
-import net.bit41.codegenerator.modelcodegenerator.modeldto.ModelConfig;
+import net.bit41.codegenerator.codegenerator.*;
+import net.bit41.blockdata.*;
+import net.bit41.blockdata.modeldto.ModelConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 //======================================================
@@ -37,8 +38,6 @@ public class ModelCodeGenerator {
 	}
 	private void createCodes(){
 		codes.add(new BasicCodeGenerator());
-		//codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
-				//modelConfig.layers.getFirst().options , 0 , "input_layer"));
 		codes.add(new LayerCodeGenerator(modelConfig.layers.getFirst().type,
 				modelConfig.layers.getFirst().options, 0, " "));
 		for(int i = 0; i < modelConfig.layers.size()-1; i++){
