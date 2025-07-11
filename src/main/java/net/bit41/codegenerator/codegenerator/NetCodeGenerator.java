@@ -17,6 +17,8 @@ public class NetCodeGenerator extends CodeGenerator{
 	private void createNetCode(){
 		super.code.importCode = """
 				from modules.api_sender import ApiSender
+				
+				sender = ApiSender()
 				""";
 		super.code.workCode = """
 				sender.send_end(loss , acc , val_loss , val_acc)

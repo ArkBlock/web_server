@@ -28,8 +28,10 @@ public class LayerCodeGenerator extends CodeGenerator {
 	//----------------------------------------
 
 	private void createLayerCode(String dataname) {
+		super.code.importCode = """
+				from keras import layers
+				""";
 		String optCode = createOptionCode();
-
 		switch (dataname){
 			//case "input_layer" : super.code = "input_layer = layers.Input(shape=(28*28,))\n"; break;
 			case "output_layer" : super.code.workCode = String.format("output_layer = layers.%s(%s)(data)\n",

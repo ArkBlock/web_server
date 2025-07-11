@@ -23,6 +23,9 @@ public class CompileCodeGenerator extends CodeGenerator {
 	}
 	//----------------------------------------
 	private void createCompileCode(){
+		super.code.importCode = """
+				from keras.models import Model
+				""";
 		StringBuilder metrics = new StringBuilder();
 		for(var met : this.metrics){
 			metrics.append(met);
