@@ -1,6 +1,7 @@
 package net.bit41.codegenerator.codegenerator;
 
 import net.bit41.blockdata.LayerType;
+import net.bit41.blockdata.blockdata.BlockCode;
 
 import java.util.List;
 import java.util.Map;
@@ -21,7 +22,7 @@ public class LayerCodeGenerator extends CodeGenerator {
 	}
 	//----------------------------------------
 	@Override
-	public String getCode() {
+	public BlockCode getCode() {
 		return super.code;
 	}
 	//----------------------------------------
@@ -31,12 +32,12 @@ public class LayerCodeGenerator extends CodeGenerator {
 
 		switch (dataname){
 			//case "input_layer" : super.code = "input_layer = layers.Input(shape=(28*28,))\n"; break;
-			case "output_layer" : super.code = String.format("output_layer = layers.%s(%s)(data)\n",
+			case "output_layer" : super.code.workCode = String.format("output_layer = layers.%s(%s)(data)\n",
 					type.toString(), optCode); break;
-			case "data" : super.code = String.format("data = layers.%s(%s)(data)\n",
+			case "data" : super.code.workCode = String.format("data = layers.%s(%s)(data)\n",
 					type.toString(), optCode); break;
 			default:
-				super.code = String.format("data = layers.%s(%s)(input_layer)\n", type.toString(), optCode);
+				super.code.workCode = String.format("data = layers.%s(%s)(input_layer)\n", type.toString(), optCode);
 				//"data = layers.%s(%s)(input_layer)\n"
 		}
 	}
@@ -60,8 +61,6 @@ public class LayerCodeGenerator extends CodeGenerator {
 			optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 1));
 		return optionCode.toString();
 	}
-
-
 
 	private String createOptionCode(List<?> list) {
 		StringBuilder optionCode = new StringBuilder("(");

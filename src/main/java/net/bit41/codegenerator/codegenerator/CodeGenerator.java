@@ -1,6 +1,8 @@
 package net.bit41.codegenerator.codegenerator;
 
+import net.bit41.blockdata.blockdata.BlockCode;
+
 public abstract class CodeGenerator {
-	protected String code;
-	public abstract String getCode();
+	protected BlockCode code;
+	public abstract BlockCode getCode();
 }

@@ -12,29 +12,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ModelCodeGenerator {
 
-	private final ArrayList<CodeGenerator> codes = new ArrayList<>();
+	private ArrayList<CodeGenerator> codes;
 	private ModelConfig modelConfig;
-	private CodeLang codeLang;
 	//------------------------------------------------------
-	public ModelCode modelCodeGenerator(String jsonData, CodeLang codeLang) throws JsonProcessingException {
-		this.codeLang = codeLang;
-		createModelConfig(jsonData);
+	public void modelCodeGenerator(ModelConfig modelConfig) throws JsonProcessingException {
+		this.codes = new ArrayList<>();
+		this.modelConfig = modelConfig;
 		createCodes();
-		return getModelCode();
-	}
-
-	private ModelCode getModelCode() {
-		StringBuilder modelCode = new StringBuilder();
-		for (var codeGenerator : codes) {
-			modelCode.append(codeGenerator.getCode());
-		}
-		codes.clear();
-		return new ModelCode(modelCode.toString(), codeLang);
-	}
-
-	private void createModelConfig(String jsonData) throws JsonProcessingException {
-		ObjectMapper om = new ObjectMapper();
-		this.modelConfig = om.readValue(jsonData, ModelConfig.class);
 	}
 	private void createCodes(){
 		codes.add(new BasicCodeGenerator());

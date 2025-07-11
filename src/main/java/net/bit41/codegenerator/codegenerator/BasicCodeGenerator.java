@@ -1,5 +1,7 @@
 package net.bit41.codegenerator.codegenerator;
 
+import net.bit41.blockdata.blockdata.BlockCode;
+
 public class BasicCodeGenerator extends CodeGenerator {
 	//....
 	//----------------------------------------
@@ -8,20 +10,17 @@ public class BasicCodeGenerator extends CodeGenerator {
 	}
 	//----------------------------------------
 	@Override
-	public String getCode() {
+	public BlockCode getCode() {
 		return super.code;
 	}
 	//----------------------------------------
 	private void createBasicCode(){
-		 super.code = """
+		super.code.importCode = """
 				from keras.models import Model
 				from keras import layers
-				from sklearn.model_selection import train_test_split
-				from modules.api_sender import ApiSender
-				from modules.callback import ProgressCallback
-				
+				""";
+		super.code.workCode = """
 				sender = ApiSender()
-				
 				""";
 	}
 }

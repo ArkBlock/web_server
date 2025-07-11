@@ -1,5 +1,7 @@
 package net.bit41.codegenerator.codegenerator;
 
+import net.bit41.blockdata.blockdata.BlockCode;
+
 public class TrainCodeGenerator extends CodeGenerator {
 
 	private final int epochs;
@@ -12,12 +14,16 @@ public class TrainCodeGenerator extends CodeGenerator {
 	}
 	//----------------------------------------
 	@Override
-	public String getCode() {
+	public BlockCode getCode() {
 		return super.code;
 	}
 	//----------------------------------------
 	private void createTrainCode(){
-		super.code = String.format("""
+		super.code.importCode = """
+				from modules.callback import ProgressCallbacks
+				from sklearn.model_selection import train_test_split
+				""";
+		super.code.workCode = String.format("""
 				
 				train_data , train_data_val = train_test_split(train_data , test_size=0.2 , random_state=42)
 				train_label , train_label_val = train_test_split(train_label , test_size=0.2 , random_state=42)

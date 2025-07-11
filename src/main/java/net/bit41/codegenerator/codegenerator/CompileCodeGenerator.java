@@ -1,6 +1,6 @@
 package net.bit41.codegenerator.codegenerator;
 
-//import net.bit41.modelcodegenerator.modeldto.ModelConfig;
+import net.bit41.blockdata.blockdata.BlockCode;
 
 import java.util.List;
 
@@ -18,7 +18,7 @@ public class CompileCodeGenerator extends CodeGenerator {
 	}
 	//----------------------------------------
 	@Override
-	public String getCode() {
+	public BlockCode getCode() {
 		return super.code;
 	}
 	//----------------------------------------
@@ -27,10 +27,8 @@ public class CompileCodeGenerator extends CodeGenerator {
 		for(var met : this.metrics){
 			metrics.append(met);
 		}
-		super.code =  String.format("""
-				
+		super.code.workCode =  String.format("""
 				model = Model(inputs = input_layer, outputs = output_layer)
-				
 				model.compile(
 				    optimizer="%s",
 				    loss="%s",
