@@ -9,15 +9,15 @@ public class MnistPreprocesser extends Preprocesser {
 	@Override
 	void preprocessing() {
 		super.importCode = """
-				from keras.datasets import mnist\n
+				from keras.datasets import mnist
 				""";
-		super.mainCode = """		
+		super.workCode = """		
 				(train_data, train_label), (test_data , test_label) = mnist.load_data()
 				
 				train_data = train_data.reshape(60000,28*28).astype("float32")
 				test_data = test_data.reshape(10000,28*28).astype("float32")
 				
-				input_layer = layers.Input(shape=(784,))\n
+				input_layer = layers.Input(shape=(784,))
 				""";
 	}
 }
