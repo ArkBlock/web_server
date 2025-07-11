@@ -1,7 +1,6 @@
 package net.bit41.blockintellisense;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import net.bit41.blockintellisense.modelerror.ModelError;
 import net.bit41.blockintellisense.modelerrorchecker.*;
 import net.bit41.blockdata.modeldto.*;
@@ -13,13 +12,12 @@ public class ErrorManager {
 
 	private final List<ModelError> errors;
 	public ModelConfig modelConfig;
-	public ErrorManager(){
+	public ErrorManager(ModelConfig modelConfig){
+		this.modelConfig = modelConfig;
 		errors = new ArrayList<>();
 	}
 
-	public ModelErrors errorCheck(String jsonData) throws JsonProcessingException {
-		ObjectMapper mapper = new ObjectMapper();
-		modelConfig = mapper.readValue(jsonData, ModelConfig.class);
+	public ModelErrors errorCheck() throws JsonProcessingException {
 		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig.layers);
 		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig.layers);
 

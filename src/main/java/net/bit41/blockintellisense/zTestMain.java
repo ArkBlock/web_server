@@ -1,13 +1,15 @@
 package net.bit41.blockintellisense;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import net.bit41.blockdata.modeldto.ModelConfig;
 
 public class zTestMain {
 
     public static void main(String[] args) {
 	   try {
-           ErrorManager em = new ErrorManager();
-           ModelErrors msg = em.errorCheck("""
+		   ObjectMapper objectMapper = new ObjectMapper();
+		   ModelConfig modelConfig = objectMapper.readValue("""
 {
     "version": 1,
     "inputs": [
@@ -59,7 +61,9 @@ public class zTestMain {
         "batch_size": 128
     }
 }
-""");
+""", ModelConfig.class);
+		   ErrorManager em = new ErrorManager(modelConfig);
+           ModelErrors msg = em.errorCheck();
            for (var error : msg.modelErrorList) {
                System.out.println(error.message);
            }
