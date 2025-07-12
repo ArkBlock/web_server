@@ -14,7 +14,9 @@ public class LayerCodeGenerator extends CodeGenerator {
 
 	//----------------------------------------
 
-	public LayerCodeGenerator(LayerType type,Map<String, Object> options, Integer idx, String dataname){
+	public LayerCodeGenerator(LayerType type, Map<String, Object> options, Integer idx, String dataname){
+		super.code = new BlockCode();
+
 		this.type = type;
 		this.options = options;
 		this.idx = idx;
@@ -30,6 +32,7 @@ public class LayerCodeGenerator extends CodeGenerator {
 	private void createLayerCode(String dataname) {
 		super.code.importCode = """
 				from keras import layers
+				
 				""";
 		String optCode = createOptionCode();
 		switch (dataname){
