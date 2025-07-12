@@ -29,9 +29,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 				""";
 		}
 		else{
-			super.code.importCode = """
-			from sklearn.model_selection import train_test_split
-			""";
+			super.code.importCode = "";
 		}
 		if(!isTrain) {
 			super.code.workCode = String.format("""
