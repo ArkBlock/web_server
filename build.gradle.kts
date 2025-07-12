@@ -66,11 +66,13 @@ repositories {
 }
 
 dependencies {
-    implementation("net.bit41:blockdata:0.1.0-20250710.043050-1")
+    implementation("net.bit41:blockdata:0.1.0-20250710.072218-2")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
-    implementation("net.bit41:blockintellisense:0.1.0-20250707.060434-10")
-    implementation("net.bit41:blockpreprocessor:0.1.0-20250710.023759-4")
-    implementation("net.bit41:codegenerator:0.1.0-20250707.074832-11")
+    implementation("net.bit41:blockintellisense:0.1.0-20250711.103214-13")
+    implementation("net.bit41:blockpreprocessor:0.1.0-20250711.100045-7")
+    implementation("net.bit41:codegenerator:0.1.0-20250712.085916-17")
+
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
