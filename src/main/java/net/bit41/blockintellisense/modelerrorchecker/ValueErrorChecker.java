@@ -53,7 +53,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return mes;
     }
 
-    public boolean conv1dWork(Map<String,Object> options , int[] values){
+    private boolean conv1dWork(Map<String,Object> options , int[] values){
         List<ModelError> mes = new ArrayList<>();
         //System.out.println(options.get("kernel_size"));
         String v = options.get("kernel_size").toString();
@@ -71,8 +71,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return true;
         }
     }
-
-    public boolean conv2dWork(Map<String,Object> options , int[] values){
+    private boolean conv2dWork(Map<String,Object> options , int[] values){
         List<ModelError> mes = new ArrayList<>();
         //System.out.println(options.get("kernel_size"));
         String v = options.get("kernel_size").toString();
@@ -92,8 +91,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return true;
         }
     }
-
-    public boolean conv3dWork(Map<String,Object> options , int[] values){
+    private boolean conv3dWork(Map<String,Object> options , int[] values){
         List<ModelError> mes = new ArrayList<>();
         //System.out.println(options.get("kernel_size"));
         String v = options.get("kernel_size").toString();
@@ -115,8 +113,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return true;
         }
     }
-
-    public boolean maxPool1dWork(Map<String,Object> options , int[] values) {
+    private boolean maxPool1dWork(Map<String,Object> options , int[] values) {
         List<ModelError> mes = new ArrayList<>();
 
         String v = options.get("pool_size").toString();
@@ -132,8 +129,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return true;
         }
     }
-
-    public boolean maxPool2dWork(Map<String,Object> options , int[] values) {
+    private boolean maxPool2dWork(Map<String,Object> options , int[] values) {
         List<ModelError> mes = new ArrayList<>();
 
         String v = options.get("pool_size").toString();
@@ -151,8 +147,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return true;
         }
     }
-
-    public boolean maxPool3dWork(Map<String,Object> options , int[] values) {
+    private boolean maxPool3dWork(Map<String,Object> options , int[] values) {
         List<ModelError> mes = new ArrayList<>();
 
         String v = options.get("pool_size").toString();
