@@ -9,7 +9,7 @@ import net.bit41.blockdata.InputType;
 
 public class DataBlockPreprocesserManager {
 
-	BlockCode preprocessCode;
+	private BlockCode preprocessCode;
 	public DataBlockPreprocesserManager(InputType inputType){
 		Preprocessing(inputType);
 	}
