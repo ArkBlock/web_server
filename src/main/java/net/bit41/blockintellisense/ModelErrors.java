@@ -9,4 +9,13 @@ public class ModelErrors {
 	public ModelErrors(List<ModelError> modelErrorList){
 		this.modelErrorList = modelErrorList;
 	}
+
+	@Override
+	public String toString(){
+		StringBuilder errors = new StringBuilder();
+		for(var error : modelErrorList){
+			errors.append(error.message).append("\n");
+		}
+		return errors.toString();
+	}
 }

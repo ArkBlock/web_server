@@ -35,8 +35,8 @@ public class zTestMain {
             "type": "max_pooling_2d",
             "options": {
                 "pool_size": [
-                    2,
-                    2
+                    100,
+                    100
                 ]
             }
         },
@@ -64,9 +64,7 @@ public class zTestMain {
 """, ModelConfig.class);
 		   ErrorManager em = new ErrorManager(modelConfig);
            ModelErrors msg = em.errorCheck();
-           for (var error : msg.modelErrorList) {
-               System.out.println(error.message);
-           }
+           System.out.println(msg);
        }
        catch (JsonProcessingException e) {
 		   throw new RuntimeException(e);
