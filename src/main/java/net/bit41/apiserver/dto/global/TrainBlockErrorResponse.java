@@ -26,6 +26,6 @@ public record TrainBlockErrorResponse(
                 throw new IllegalStateException("Unexpected ModelError type: " + error);
         }
 
-        return new TrainBlockErrorResponse(error.type, error.blockId, -1, error.message, data);
+        return new TrainBlockErrorResponse(error.type, error.blockId, 10, error.message, data);
     }
 }
