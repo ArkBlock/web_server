@@ -10,6 +10,7 @@ import java.util.Map;
 public record TrainBlockErrorResponse(
         ModelErrorType type,
         int blockId,
+        int line,
         String message,
         Map<String, Object> data
 ) {
@@ -25,6 +26,6 @@ public record TrainBlockErrorResponse(
                 throw new IllegalStateException("Unexpected ModelError type: " + error);
         }
 
-        return new TrainBlockErrorResponse(error.type, error.blockId, error.message, data);
+        return new TrainBlockErrorResponse(error.type, error.blockId, -1, error.message, data);
     }
 }
