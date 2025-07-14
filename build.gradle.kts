@@ -94,8 +94,8 @@ tasks.test {
 
 publishing {
     publications {
-        create<MavenPublication>("library") {
-            from(components["java"])
+        create<MavenPublication>("shadow") {
+            from(components["shadow"])
         }
     }
 
