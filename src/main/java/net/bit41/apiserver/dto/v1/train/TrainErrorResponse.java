@@ -1,7 +1,7 @@
 package net.bit41.apiserver.dto.v1.train;
 
 import net.bit41.apiserver.dto.global.TrainBlockErrorResponse;
-import net.bit41.blockintellisense.modelerrorv2.ModelErrors;
+import net.bit41.blockintellisense.ModelErrors;
 
 import java.util.List;
 

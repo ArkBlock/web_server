@@ -6,8 +6,7 @@ import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.controller.websocket.WebSocketTrainHandler;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
-import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
-import net.bit41.modelcodegenerator.ModelCodeGenerator;
+import net.bit41.arkmanager.ArkManager;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
@@ -20,8 +19,7 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 public class WebSocketConfig implements WebSocketConfigurer {
 
     private final AppProps appProps;
-    private final ModelCodeGenerator codeMaker;
-    private final ErrorManager errorManager;
+    private final ArkManager arkManager;
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
@@ -31,8 +29,7 @@ public class WebSocketConfig implements WebSocketConfigurer {
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(
                         new WebSocketTrainHandler(
-                                codeMaker,
-                                errorManager,
+                                arkManager,
                                 fileManager,
                                 unixSocketManager,
                                 taskExecutor,

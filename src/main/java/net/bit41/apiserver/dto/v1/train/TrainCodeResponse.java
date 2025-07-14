@@ -1,7 +1,7 @@
 package net.bit41.apiserver.dto.v1.train;
 
-import net.bit41.modelcodegenerator.CodeLang;
-import net.bit41.modelcodegenerator.ModelCode;
+import net.bit41.blockdata.CodeLang;
+import net.bit41.blockdata.modelcode.ModelCode;
 
 public record TrainCodeResponse(
         CodeLang codeLang,

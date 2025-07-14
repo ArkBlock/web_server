@@ -1,7 +1,6 @@
 package net.bit41.apiserver.controller.v1;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -11,8 +10,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.v1.train.*;
-import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
-import net.bit41.modelcodegenerator.ModelCodeGenerator;
+import net.bit41.arkmanager.ArkManager;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,9 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class TrainController {
 
-    private final ModelCodeGenerator codeMaker;
-    private final ErrorManager errorManager;
-    private final ObjectMapper jsonMapper;
+    private final ArkManager arkManager;
 
     @PostMapping(
             path = "/code",
@@ -42,9 +38,7 @@ public class TrainController {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = TrainCodeResponse.class)))
     })
     public TrainCodeResponse getCode(@RequestBody TrainCodeRequest body) throws JsonProcessingException {
-        var projectString = jsonMapper.writeValueAsString(body.project());
-
-        var modelCode = codeMaker.modelCodeGenerator(projectString, body.codeLang());
+        var modelCode = arkManager.getClientModelCode(body.project(), body.codeLang());
 
         return TrainCodeResponse.fromModelCode(modelCode);
     }
@@ -62,9 +56,7 @@ public class TrainController {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = TrainErrorResponse.class)))
     })
     public TrainErrorResponse getError(@RequestBody TrainErrorRequest body) throws JsonProcessingException {
-        var projectString = jsonMapper.writeValueAsString(body.project());
-
-        var errors = errorManager.errorCheck(projectString);
+        var errors = arkManager.getModelErrors(body.project(), body.codeLang());
 
         return TrainErrorResponse.fromModelErrors(errors);
     }

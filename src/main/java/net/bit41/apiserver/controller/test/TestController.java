@@ -1,7 +1,6 @@
 package net.bit41.apiserver.controller.test;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -11,8 +10,8 @@ import net.bit41.apiserver.dto.test.TestRunRequest;
 import net.bit41.apiserver.dto.test.TestRunResponse;
 import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
-import net.bit41.modelcodegenerator.ModelCode;
-import net.bit41.modelcodegenerator.ModelCodeGenerator;
+import net.bit41.arkmanager.ArkManager;
+import net.bit41.blockdata.modelcode.ModelCode;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -22,9 +21,8 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class TestController {
 
-    private final ModelCodeGenerator codeMaker;
+    private final ArkManager arkManager;
     private final FileManager fileManager;
-    private final ObjectMapper jsonMapper;
 
     @GetMapping("/hello")
     @Operation(
@@ -46,8 +44,7 @@ public class TestController {
             tags = { "test" }
     )
     public ModelCode code(@RequestBody TestRunRequest body) throws JsonProcessingException {
-        var projectString = jsonMapper.writeValueAsString(body.project());
-        return codeMaker.modelCodeGenerator(projectString, body.codeLang());
+        return arkManager.getTrainModelCode(body.project(), body.codeLang());
     }
 
     @PostMapping("/run")
@@ -57,8 +54,7 @@ public class TestController {
             tags = { "test" }
     )
     public TestRunResponse run(@RequestBody TestRunRequest body) throws Exception {
-        var projectString = jsonMapper.writeValueAsString(body.project());
-        var code = codeMaker.modelCodeGenerator(projectString, body.codeLang());
+        var code = arkManager.getTrainModelCode(body.project(), body.codeLang());
 
         var runner = new CodeRunner(fileManager, code);
         runner.init();

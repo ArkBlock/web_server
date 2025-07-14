@@ -1,8 +1,8 @@
 package net.bit41.apiserver.dto.global;
 
-import net.bit41.blockintellisense.modelerrorv2.ModelErrorType;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.DimensionError;
-import net.bit41.blockintellisense.modelerrorv2.modelerror.ModelError;
+import net.bit41.blockintellisense.ModelErrorType;
+import net.bit41.blockintellisense.modelerror.DimensionError;
+import net.bit41.blockintellisense.modelerror.ModelError;
 
 import java.util.HashMap;
 import java.util.Map;

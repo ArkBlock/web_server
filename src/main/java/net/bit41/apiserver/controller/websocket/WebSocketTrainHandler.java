@@ -8,8 +8,7 @@ import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
-import net.bit41.blockintellisense.modelerrorv2.ErrorManager;
-import net.bit41.modelcodegenerator.ModelCodeGenerator;
+import net.bit41.arkmanager.ArkManager;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.CloseStatus;
@@ -27,8 +26,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class WebSocketTrainHandler extends TextWebSocketHandler {
 
-    private final ModelCodeGenerator codeMaker;
-    private final ErrorManager errorManager;
+    private final ArkManager arkManager;
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
@@ -98,10 +96,8 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         if (sessionDataMap.containsKey(session.getId()))
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
-        var projectString = jsonMapper.writeValueAsString(packet.getProject());
-
         // Check error with BlockIntelliSense.
-        var errors = errorManager.errorCheck(projectString);
+        var errors = arkManager.getModelErrors(packet.getProject(), packet.getCodeLang());
         if (!errors.modelErrorList.isEmpty()) {
             var blockErrAck = TrainBlockErrorAckPacket.fromModelErrors(errors);
             session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(blockErrAck)));
@@ -110,10 +106,15 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             return;
         }
 
-        // Generate the code.
-        var code = codeMaker.modelCodeGenerator(projectString, packet.getCodeLang());
+        // Generate the train code.
+        var code = arkManager.getTrainModelCode(packet.getProject(), packet.getCodeLang());
         if (code == null)
-            throw new RuntimeException("The code cannot be generated from the data.");
+            throw new RuntimeException("The train code cannot be generated from the data.");
+
+        // Generate the client code.
+        var clientCode = arkManager.getClientModelCode(packet.getProject(), packet.getCodeLang());
+        if (clientCode == null)
+            throw new RuntimeException("The client code cannot be generated from the data.");
 
         // Init CodeRunner
         var runner = new CodeRunner(fileManager, code);
@@ -125,8 +126,8 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         // Init Ack Packet
         var ackPacket = TrainInitAckPacket.builder()
                 .runId(runner.getRunId())
-                .codeLang(runner.getCode().getCodeLang())
-                .code(runner.getCode().getCode())
+                .codeLang(clientCode.getCodeLang())
+                .code(clientCode.getCode())
                 .build();
         session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(ackPacket)));
 

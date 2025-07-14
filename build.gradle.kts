@@ -15,30 +15,8 @@ repositories {
 	mavenCentral()
 
 	maven {
-		name = "GitLab Registry CodeGenerator"
-		url = uri("https://gitlab.bit41.net/api/v4/projects/8/packages/maven")
-		credentials(HttpHeaderCredentials::class) {
-			name = "Deploy-Token"
-			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
-		}
-		authentication {
-			create("header", HttpHeaderAuthentication::class)
-		}
-	}
-	maven {
-		name = "GitLab Registry BlockIntelliSense"
-		url = uri("https://gitlab.bit41.net/api/v4/projects/15/packages/maven")
-		credentials(HttpHeaderCredentials::class) {
-			name = "Deploy-Token"
-			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
-		}
-		authentication {
-			create("header", HttpHeaderAuthentication::class)
-		}
-	}
-	maven {
-		name = "GitLab Registry Preprocessor"
-		url = uri("https://gitlab.bit41.net/api/v4/projects/16/packages/maven")
+		name = "GitLab Registry ArkManager"
+		url = uri("https://gitlab.bit41.net/api/v4/projects/18/packages/maven")
 		credentials(HttpHeaderCredentials::class) {
 			name = "Deploy-Token"
 			value = env.fetchOrNull("PACKAGE_READ_TOKEN")
@@ -60,9 +38,7 @@ dependencies {
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 
-	implementation("net.bit41:codegenerator:0.1.0-20250707.060313-9")
-	implementation("net.bit41:blockintellisense:0.1.0-20250707.060434-10")
-	implementation("net.bit41:blockpreprocessor:0.1.0-20250709.071706-3")
+	implementation("net.bit41:arkmanager:0.1.0-20250714.062315-14")
 
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
