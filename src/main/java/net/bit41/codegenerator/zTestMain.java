@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import net.bit41.blockdata.*;
 import net.bit41.blockdata.modeldto.*;
 
+import java.util.List;
+
 public class zTestMain {
 
     public static void main(String[] args) {
@@ -84,13 +86,18 @@ public class zTestMain {
                     
                     """, ModelConfig.class);
             ModelCodeGenerator mcg = new ModelCodeGenerator(modelConfig);
-            boolean isShowClient = true; /////////////////////////////////////////////////////////////////
+            boolean isShowClient = false;
+            List<String> codes;
             if(!isShowClient) {
                 // ture = Show clientCode, false = Show ServerCode
-                mcg.createCodes(false);
+                codes = mcg.createCodes(false);
             }
             else
-                mcg.createCodes(true);
+                codes = mcg.createCodes(true);
+
+            for(var code : codes){
+                System.out.print(code);
+            }
         }
         catch (Exception e){
             System.out.println(e.getMessage());

@@ -22,7 +22,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 	private void createTrainCode(boolean isTrain){
 		if(!isTrain) {
 			super.code.importCode = """
-				from modules.callback import ProgressCallbacks
+				from modules.callback import ProgressCallback
 				from sklearn.model_selection import train_test_split
 				""";
 		}
