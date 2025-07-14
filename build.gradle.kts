@@ -68,9 +68,9 @@ repositories {
 dependencies {
     implementation("net.bit41:blockdata:0.1.0-20250710.072218-2")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
-    implementation("net.bit41:blockintellisense:0.1.0-20250711.103214-13")
+    implementation("net.bit41:blockintellisense:0.1.0-20250713.233329-17")
     implementation("net.bit41:blockpreprocessor:0.1.0-20250711.100045-7")
-    implementation("net.bit41:codegenerator:0.1.0-20250712.085916-17")
+    implementation("net.bit41:codegenerator:0.1.0-20250714.011239-18")
 
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
 

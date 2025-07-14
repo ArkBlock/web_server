@@ -2,6 +2,7 @@ package net.bit41.arkmanager;
 
 import net.bit41.blockdata.modeldto.ModelConfig;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import net.bit41.blockintellisense.ModelErrors;
 import net.bit41.codegenerator.ModelCode;
 
 public class zTestMain {
@@ -86,12 +87,6 @@ public class zTestMain {
             System.out.println("Client Code");
             ModelCode modelCodeClient = arkManager.getClientModelCode(modelConfig);
             System.out.println(modelCodeClient.getCode());
-            System.out.println("=============================================");
-            System.out.println("=============================================");
-            System.out.println("=============================================");
-            System.out.println("Train Code");
-            ModelCode modelCodeTrain = arkManager.getTrainModelCode(modelConfig);
-            System.out.println(modelCodeTrain.getCode());
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
