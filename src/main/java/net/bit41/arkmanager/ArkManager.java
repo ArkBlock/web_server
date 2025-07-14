@@ -7,7 +7,7 @@ import net.bit41.blockdata.blockdata.BlockCode;
 import net.bit41.blockdata.modeldto.*;
 import net.bit41.blockintellisense.ErrorManager;
 import net.bit41.blockintellisense.ModelErrors;
-import net.bit41.codegenerator.ModelCode;
+import net.bit41.blockdata.modelcode.ModelCode;
 import net.bit41.codegenerator.ModelCodeGenerator;
 import net.bit41.blockpreprocessor.DataBlockPreprocesserManager;
 
@@ -16,7 +16,7 @@ import java.util.Objects;
 
 public class ArkManager {
 
-	public ModelCode getClientModelCode(ModelConfig modelConfig) throws JsonProcessingException {
+	public ModelCode getClientModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
 		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst().type);
 		var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
@@ -34,7 +34,7 @@ public class ArkManager {
 		}
 		return new ModelCode(stringBuilder.toString(),CodeLang.Keras);
 	}
-	public ModelCode getTrainModelCode(ModelConfig modelConfig) throws JsonProcessingException {
+	public ModelCode getTrainModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
 		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst().type);
 		var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
@@ -51,7 +51,7 @@ public class ArkManager {
 		}
 		return new ModelCode(stringBuilder.toString(), CodeLang.Keras);
 	}
-	public ModelErrors getModelErrors(ModelConfig modelConfig) throws JsonProcessingException {
+	public ModelErrors getModelErrors(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 		var errorManager = new ErrorManager(modelConfig);
 		return errorManager.errorCheck();
 	}
