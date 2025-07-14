@@ -98,7 +98,10 @@ publishing {
     publications {
         create<MavenPublication>("library") {
             from(components["java"])
-            artifact(tasks["shadowJar"])
+        }
+
+        create<MavenPublication>("shadow") {
+            from(components["shadow"])
         }
     }
 
