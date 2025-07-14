@@ -1,9 +1,10 @@
 package net.bit41.arkmanager;
 
+import net.bit41.blockdata.CodeLang;
 import net.bit41.blockdata.modeldto.ModelConfig;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import net.bit41.blockintellisense.ModelErrors;
-import net.bit41.codegenerator.ModelCode;
+import net.bit41.blockdata.modelcode.ModelCode;
 
 public class zTestMain {
     public static void main(String[] args) {
@@ -85,7 +86,7 @@ public class zTestMain {
 
             ArkManager arkManager = new ArkManager();
             System.out.println("Client Code");
-            ModelCode modelCodeClient = arkManager.getClientModelCode(modelConfig);
+            ModelCode modelCodeClient = arkManager.getClientModelCode(modelConfig , CodeLang.Keras);
             System.out.println(modelCodeClient.getCode());
         }catch (Exception e){
             System.out.println(e.getMessage());
