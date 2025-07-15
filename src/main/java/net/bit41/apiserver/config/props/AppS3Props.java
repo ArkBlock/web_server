@@ -25,6 +25,10 @@ public class AppS3Props {
     }
 
     public StaticCredentialsProvider getAwsCredentials() {
+        if (key == null || secret == null) {
+            return null;
+        }
+
         return StaticCredentialsProvider.create(
                 AwsBasicCredentials.create(key, secret)
         );

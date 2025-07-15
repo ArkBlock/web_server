@@ -51,7 +51,8 @@ app:
   debug: false
 
   cors:
-    origins: []
+    origins:
+      - "https://www.bit41.net"
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
     max-age: 300
 
