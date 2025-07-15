@@ -8,6 +8,10 @@ spring:
   jackson:
     property-naming-strategy: snake_case
 
+  jpa:
+    hibernate:
+      ddl-auto: update
+
 logging:
   level:
     org.hibernate.SQL: DEBUG
