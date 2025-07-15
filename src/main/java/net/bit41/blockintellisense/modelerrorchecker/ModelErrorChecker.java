@@ -6,5 +6,15 @@ import java.util.List;
 public abstract class ModelErrorChecker {
 
 	protected String message;
+	protected List<String> Codelines;
+
 	public abstract List<ModelError> check();
+	public int getErrorLineIdx(int blockid){
+		for(int i = 0; i < Codelines.size(); i++) {
+			if (Codelines.get(i).contains(String.format("layer%d", blockid))) {
+				return i;
+			}
+		}
+		return -1;
+	}
 }

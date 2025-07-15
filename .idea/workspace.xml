@@ -6,7 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="구조도 수정2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrors.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrors.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/DimensionError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/DimensionError.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ModelError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ModelError.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ValueError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ValueError.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,7 +78,7 @@
   }
 }</component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="QODANA_PROBLEMS_VIEW_TAB" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 2
@@ -85,7 +93,8 @@
     &quot;Gradle.blockintellisence [:net.bit41.blockintellisense.Main.main()].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.Main.main()].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.blockintellisense [build].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.blockintellisense [build].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.blockintellisense 빌드.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
@@ -102,6 +111,7 @@
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
+    &quot;애플리케이션.지금이니.executor&quot;: &quot;Run&quot;,
     &quot;애플리케이션.지금이닷.executor&quot;: &quot;Run&quot;
   }
 }</component>
@@ -112,8 +122,9 @@
   </component>
   <component name="RunManager" selected="애플리케이션.지금이니">
     <configuration name="지금이니" type="Application" factoryName="Application" temporary="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="azul-21" />
       <option name="MAIN_CLASS_NAME" value="net.bit41.blockintellisense.zTestMain" />
-      <module name="net.bit41.blockintellisense.main" />
+      <module name="blockintellisense.main" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="net.bit41.blockintellisense.*" />
@@ -147,13 +158,13 @@
       <method v="2" />
     </configuration>
     <list>
-      <item itemvalue="애플리케이션.지금이니" />
       <item itemvalue="Gradle.blockintellisense [build]" />
+      <item itemvalue="애플리케이션.지금이니" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="애플리케이션.지금이니" />
         <item itemvalue="Gradle.blockintellisense [build]" />
+        <item itemvalue="애플리케이션.지금이니" />
       </list>
     </recent_temporary>
   </component>
@@ -214,11 +225,32 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="정리용 커밋" />
     <MESSAGE value="전체적인 캡슐화 수정 및 정리" />
     <MESSAGE value="구조도 수정" />
     <MESSAGE value="구조도 수정2" />
     <option name="LAST_COMMIT_MESSAGE" value="구조도 수정2" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.NullPointerException" package="java.lang" />
+          <option name="timeStamp" value="20" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

@@ -8,53 +8,56 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-// 값을 확인했어 ex) activation : "relu"
-//                 units      : 512
-
-
 public class ValueErrorChecker extends ModelErrorChecker{
 
     private final List<LayerConfig> layers;
-    public ValueErrorChecker(List<LayerConfig> layers){ this.layers = layers; }
+
+    public ValueErrorChecker(List<LayerConfig> layers, List<String> Codelines){
+        this.layers = layers;
+        super.Codelines = Codelines;
+    }
 
 
     @Override
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
-        int[] values = new int[]{32, 32};
+        int[] values = new int[]{32, 32};  // 예시 값
 
-            for (var layer : layers) {
-                boolean isError = false;
-                switch (layer.type) {
-                    case LayerType.Conv1D:
-                        isError = conv1dWork(layer.options, values);
-                        break;
-                    case LayerType.Conv2D:
-                        isError = conv2dWork(layer.options, values);
-                        break;
-                    case LayerType.Conv3D:
-                        isError = conv3dWork(layer.options, values);
-                        break;
-                    case LayerType.MaxPooling1D:
-                        maxPool1dWork(layer.options, values);
-                        break;
-                    case LayerType.MaxPooling2D:
-                        isError = maxPool2dWork(layer.options, values);
-                        break;
-                    case LayerType.MaxPooling3D:
-                        isError = maxPool3dWork(layer.options, values);
-                        break;
-                }
-                if (isError) {
-                    String msg = String.format("value Error : probably the value of the %d layer is zero.", layer.id);
-                    mes.add(new ValueError(layer.id, msg));
-                }
+        for (LayerConfig layer : layers) {
+            int errorLine = getErrorLineIdx(layer.id);
+
+            boolean isError = false;
+            switch (layer.type) {
+                case LayerType.Conv1D:
+                    isError = conv1dWork(layer.options, values);
+                    break;
+                case LayerType.Conv2D:
+                    isError = conv2dWork(layer.options, values);
+                    break;
+                case LayerType.Conv3D:
+                    isError = conv3dWork(layer.options, values);
+                    break;
+                case LayerType.MaxPooling1D:
+                    maxPool1dWork(layer.options, values);
+                    break;
+                case LayerType.MaxPooling2D:
+                    isError = maxPool2dWork(layer.options, values);
+                    break;
+                case LayerType.MaxPooling3D:
+                    isError = maxPool3dWork(layer.options, values);
+                    break;
             }
-            return mes;
+
+            if (isError) {
+                String msg = String.format("Value Error: Probably the value of the %d layer is zero.\nLine: %d, Error", layer.id, errorLine);
+                mes.add(new ValueError(layer.id, errorLine, msg));
+            }
+        }
+
+        return mes;
     }
 
     private boolean conv1dWork(Map<String,Object> options , int[] values){
-        List<ModelError> mes = new ArrayList<>();
         //System.out.println(options.get("kernel_size"));
         String v = options.get("kernel_size").toString();
         String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
@@ -72,7 +75,6 @@ public class ValueErrorChecker extends ModelErrorChecker{
         }
     }
     private boolean conv2dWork(Map<String,Object> options , int[] values){
-        List<ModelError> mes = new ArrayList<>();
         //System.out.println(options.get("kernel_size"));
         String v = options.get("kernel_size").toString();
         String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
@@ -92,7 +94,6 @@ public class ValueErrorChecker extends ModelErrorChecker{
         }
     }
     private boolean conv3dWork(Map<String,Object> options , int[] values){
-        List<ModelError> mes = new ArrayList<>();
         //System.out.println(options.get("kernel_size"));
         String v = options.get("kernel_size").toString();
         String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
@@ -109,13 +110,10 @@ public class ValueErrorChecker extends ModelErrorChecker{
             return false;
         }
         else{
-
             return true;
         }
     }
     private boolean maxPool1dWork(Map<String,Object> options , int[] values) {
-        List<ModelError> mes = new ArrayList<>();
-
         String v = options.get("pool_size").toString();
         String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
         String[] value = v1.split(",");
@@ -130,8 +128,6 @@ public class ValueErrorChecker extends ModelErrorChecker{
         }
     }
     private boolean maxPool2dWork(Map<String,Object> options , int[] values) {
-        List<ModelError> mes = new ArrayList<>();
-
         String v = options.get("pool_size").toString();
         String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
         String[] value = v1.split(",");
@@ -148,8 +144,6 @@ public class ValueErrorChecker extends ModelErrorChecker{
         }
     }
     private boolean maxPool3dWork(Map<String,Object> options , int[] values) {
-        List<ModelError> mes = new ArrayList<>();
-
         String v = options.get("pool_size").toString();
         String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
         String[] value = v1.split(",");

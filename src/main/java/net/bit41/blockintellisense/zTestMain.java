@@ -62,7 +62,12 @@ public class zTestMain {
     }
 }
 """, ModelConfig.class);
-		   ErrorManager em = new ErrorManager(modelConfig);
+           String pyhtonCode = """
+                   layer1 = layers.Dense(units=128, activate='relu')(input_layer)
+                   layer2 = layers.Dense(units=56, activate='relu')(layer1)
+                   layer3 = layers.Dense(units=10, activate='relu')(layer2)
+                   """;
+		   ErrorManager em = new ErrorManager(modelConfig, pyhtonCode);
            ModelErrors msg = em.errorCheck();
            System.out.println(msg);
        }

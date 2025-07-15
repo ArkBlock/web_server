@@ -6,20 +6,25 @@ import net.bit41.blockintellisense.modelerrorchecker.*;
 import net.bit41.blockdata.modeldto.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ErrorManager {
-
 	private final List<ModelError> errors;
 	public ModelConfig modelConfig;
-	public ErrorManager(ModelConfig modelConfig){
+	private List<String> codelines;
+
+	public ErrorManager(ModelConfig modelConfig, String pythonCode){
 		this.modelConfig = modelConfig;
+
+		this.codelines = new ArrayList<>();
+		codelines = Arrays.stream(pythonCode.split("\n")).toList();
 		errors = new ArrayList<>();
 	}
 
 	public ModelErrors errorCheck() throws JsonProcessingException {
-		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig.layers);
-		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig.layers);
+		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig.layers, codelines);
+		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig.layers, codelines);
 
 		errors.addAll(dimensionEC.check());
 		errors.addAll(valueEC.check());

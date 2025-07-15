@@ -6,8 +6,8 @@ public class DimensionError extends ModelError{
 	public int outputTensor;
 	public int inputTensor;
 
-	public DimensionError(int blockid , int outputTensor , int inputTensor , String msg){
-		super(ModelErrorType.DimensionError , blockid , msg);
+	public DimensionError(int blockid , int outputTensor , int inputTensor , int line, String msg){
+		super(ModelErrorType.DimensionError , blockid , line , msg);
 		this.outputTensor = outputTensor;
 		this.inputTensor = inputTensor;
 	}
