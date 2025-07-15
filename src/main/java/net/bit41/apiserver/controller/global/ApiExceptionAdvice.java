@@ -4,10 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.global.ErrorResponse;
-import net.bit41.apiserver.exception.ApiBadRequestException;
-import net.bit41.apiserver.exception.ApiJsonParsingException;
-import net.bit41.apiserver.exception.ApiException;
-import net.bit41.apiserver.exception.ApiValidationException;
+import net.bit41.apiserver.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -15,6 +12,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import software.amazon.awssdk.services.s3.model.S3Exception;
 
 import java.nio.file.AccessDeniedException;
 import java.util.HashMap;
@@ -66,6 +64,14 @@ public class ApiExceptionAdvice {
         var err = new ErrorResponse("FORBIDDEN", "The client must have an permission to access it.", new HashMap<>());
 
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(err);
+    }
+
+    @ExceptionHandler({S3Exception.class})
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final S3Exception ex) {
+        var apiEx = new ApiS3Exception();
+        var err = ErrorResponse.fromApiException(apiEx);
+
+        return ResponseEntity.status(apiEx.getStatus()).body(err);
     }
 
     @ExceptionHandler({Exception.class})

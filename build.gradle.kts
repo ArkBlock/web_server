@@ -43,6 +43,7 @@ dependencies {
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
 	implementation("org.testcontainers:testcontainers:1.21.1")
+	implementation("software.amazon.awssdk:s3:2.31.78")
 
 	developmentOnly("org.springframework.boot:spring-boot-devtools")
 

@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +30,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -38,6 +38,7 @@ import java.util.UUID;
 @Tag(name = "projects", description = "프로젝트 관련 API입니다.")
 @Slf4j
 @RequiredArgsConstructor
+@Transactional
 public class ProjectController {
 
     private final ObjectMapper jsonMapper;
@@ -156,7 +157,6 @@ public class ProjectController {
             var projectString = jsonMapper.writeValueAsString(body.data());
             project.setData(projectString);
         }
-        project.setUpdatedAt(OffsetDateTime.now());
 
         projectRepository.save(project);
     }

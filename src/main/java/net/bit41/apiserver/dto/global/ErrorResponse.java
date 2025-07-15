@@ -20,17 +20,29 @@ public record ErrorResponse(
         var data = new HashMap<String, Object>();
 
         switch (exception) {
+            case ApiDatasetAlreadyUploadedException ex:
+                data.put("id", ex.getId());
+                break;
+            case ApiDatasetNotFoundException ex:
+                data.put("id", ex.getId());
+                break;
             case ApiJsonParsingException ex:
                 data.put("location", ex.getLocation());
                 break;
-            case ApiUserNotFoundException ex:
+            case ApiProjectNotFoundException ex:
                 data.put("id", ex.getId());
                 break;
             case ApiUserEmailNotFoundException ex:
                 data.put("email", ex.getEmail());
                 break;
-            case ApiProjectNotFoundException ex:
+            case ApiUserEmailUsed ex:
+                data.put("email", ex.getEmail());
+                break;
+            case ApiUserNotFoundException ex:
                 data.put("id", ex.getId());
+                break;
+            case ApiUserUsernameUsed ex:
+                data.put("username", ex.getUsername());
                 break;
             default:
                 break;

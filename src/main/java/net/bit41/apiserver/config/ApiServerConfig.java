@@ -10,10 +10,14 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeIn;
 import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.models.info.Info;
+import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.arkmanager.ArkManager;
 import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.S3Configuration;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
 @Configuration
 @SecurityScheme(
@@ -41,6 +45,38 @@ public class ApiServerConfig {
     @Bean
     public ModelResolver modelResolver(ObjectMapper objectMapper) {
         return new ModelResolver(objectMapper);
+    }
+
+    @Bean
+    public S3Client s3Client(AppProps appProps) {
+        return S3Client.builder()
+                .endpointOverride(appProps.getS3().getEndpoint())
+                .forcePathStyle(appProps.getS3().isForcePathStyle())
+                .region(appProps.getS3().getAwsRegion())
+                .credentialsProvider(appProps.getS3().getAwsCredentials())
+                .build();
+    }
+
+    @Bean
+    public S3Presigner s3Presigner(AppProps appProps) {
+        return S3Presigner.builder()
+                .endpointOverride(appProps.getS3().getEndpoint())
+                .serviceConfiguration(
+                        S3Configuration.builder().pathStyleAccessEnabled(appProps.getS3().isForcePathStyle()).build()
+                )
+                .region(appProps.getS3().getAwsRegion())
+                .credentialsProvider(appProps.getS3().getAwsCredentials())
+                .build();
+    }
+
+    @Bean
+    public GroupedOpenApi openApiGroupV1Dataset() {
+        return GroupedOpenApi.builder()
+                .group("datasets")
+                .addOpenApiCustomizer(openApi -> openApi.info(new Info().title("프로젝트 관련 API")))
+                .packagesToScan("net.bit41.apiserver.controller.v1")
+                .pathsToMatch("/v1/datasets/**")
+                .build();
     }
 
     @Bean

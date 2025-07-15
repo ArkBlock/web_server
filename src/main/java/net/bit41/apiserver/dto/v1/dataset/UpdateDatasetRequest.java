@@ -1,0 +1,8 @@
+package net.bit41.apiserver.dto.v1.dataset;
+
+import jakarta.validation.constraints.Size;
+
+public record UpdateDatasetRequest(
+        @Size(min = 1, max = 50)
+        String name
+) {}

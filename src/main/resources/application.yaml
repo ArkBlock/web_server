@@ -54,3 +54,11 @@ app:
     origins: []
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
     max-age: 300
+
+  s3:
+    endpoint: https://file.bit41.net
+    forcePathStyle: true
+    region: bit41
+
+    buckets:
+      dataset: arkblock-dataset

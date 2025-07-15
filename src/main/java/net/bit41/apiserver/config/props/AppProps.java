@@ -13,4 +13,6 @@ public class AppProps {
     private boolean debug;
 
     private AppCorsProps cors;
+
+    private AppS3Props s3;
 }
