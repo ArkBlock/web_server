@@ -12,7 +12,11 @@ public record ErrorResponse(
         Map<String, Object> data
 ) {
     public static ErrorResponse fromApiException(ApiException exception) {
-        var type = StringUtil.camelCaseToScreamingSnakeCase(exception.getClass().getSimpleName().replaceFirst("Exception", ""));
+        var type = StringUtil.camelCaseToScreamingSnakeCase(exception.getClass()
+                .getSimpleName()
+                .replaceFirst("Api", "")
+                .replaceFirst("Exception", "")
+        );
         var data = new HashMap<String, Object>();
 
         switch (exception) {
