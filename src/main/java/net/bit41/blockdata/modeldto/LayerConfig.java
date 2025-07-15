@@ -1,5 +1,4 @@
 package net.bit41.blockdata.modeldto;
-
 import net.bit41.blockdata.LayerType;
 
 import java.util.List;
