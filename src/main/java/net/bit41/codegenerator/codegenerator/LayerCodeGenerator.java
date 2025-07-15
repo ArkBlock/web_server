@@ -2,6 +2,7 @@ package net.bit41.codegenerator.codegenerator;
 
 import net.bit41.blockdata.LayerType;
 import net.bit41.blockdata.blockdata.BlockCode;
+import net.bit41.blockdata.modeldto.LayerConfig;
 
 import java.util.List;
 import java.util.Map;
@@ -10,17 +11,27 @@ public class LayerCodeGenerator extends CodeGenerator {
 
 	private final LayerType type;
 	private final Map<String, Object> options;
-	private final int idx;
+	private List<Integer> inputIds;
+	private final int id;
 
 	//----------------------------------------
 
-	public LayerCodeGenerator(LayerType type, Map<String, Object> options, Integer idx, String dataname){
+	public LayerCodeGenerator(LayerConfig layerConfig, String layerName, List<Integer> inputIds){
+		this.inputIds = inputIds;
 		super.code = new BlockCode();
 
-		this.type = type;
-		this.options = options;
-		this.idx = idx;
-		createLayerCode(dataname);
+		this.type = layerConfig.type;
+		this.options = layerConfig.options;
+		this.id = layerConfig.id;
+		createLayerCode(layerName);
+	}
+	public LayerCodeGenerator(LayerConfig layerConfig, String layerName){
+		super.code = new BlockCode();
+
+		this.type = layerConfig.type;
+		this.options = layerConfig.options;
+		this.id = layerConfig.id;
+		createLayerCode(layerName);
 	}
 	//----------------------------------------
 	@Override
@@ -29,21 +40,28 @@ public class LayerCodeGenerator extends CodeGenerator {
 	}
 	//----------------------------------------
 
-	private void createLayerCode(String dataname) {
+	private void createLayerCode(String layerName) {
 		super.code.importCode = """
 				from keras import layers
-				
 				""";
 		String optCode = createOptionCode();
-		switch (dataname){
-			//case "input_layer" : super.code = "input_layer = layers.Input(shape=(28*28,))\n"; break;
-			case "output_layer" : super.code.workCode = String.format("output_layer = layers.%s(%s)(data)\n",
-					type.toString(), optCode); break;
-			case "data" : super.code.workCode = String.format("data = layers.%s(%s)(data)\n",
-					type.toString(), optCode); break;
-			default:
-				super.code.workCode = String.format("data = layers.%s(%s)(input_layer)\n", type.toString(), optCode);
-				//"data = layers.%s(%s)(input_layer)\n"
+		if(inputIds == null) {
+			super.code.workCode = String.format(
+					"%s = layers.%s(%s)(input_layer)", layerName , type, optCode);
+		}
+		else if(inputIds.size() <= 1) {
+			super.code.workCode = String.format(
+					"%s = layers.%s(%s)(layer%d)", layerName , type, optCode , inputIds.getFirst());
+		}
+		else {
+			String layeradd = "layer_add = layers.add([";
+			for(int inputId : inputIds){
+				layeradd += "layer" + String.format("%d", inputId) + ",";
+			}
+			layeradd = layeradd.substring(0, layeradd.length() - 1);
+			layeradd+= "])\n";
+			super.code.workCode = layeradd +
+					String.format("%s = layers.%s(%s)(layer_add)", layerName , type , optCode);
 		}
 	}
 

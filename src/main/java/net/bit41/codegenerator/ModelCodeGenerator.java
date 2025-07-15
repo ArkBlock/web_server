@@ -36,21 +36,27 @@ public class ModelCodeGenerator {
 				= new CompileCodeGenerator(compileConfig.optimizer, compileConfig.loss, compileConfig.metrics);
 		TrainCodeGenerator fitCode
 				= new TrainCodeGenerator(trainConfig.epochs, trainConfig.batch_size, isShowClient);
+		LayersCodeGenerator layersCode
+				= new LayersCodeGenerator(modelConfig.layers , modelConfig.inputs.getFirst().id);
 
 		blockCodes.add(compileCode.getCode().importCode);
 		blockCodes.add(fitCode.getCode().importCode);
+		blockCodes.add(layersCode.getCode().importCode);
+		blockCodes.add(netCode.getCode().importCode);
 
-		for(int i = 0; i < modelConfig.layers.size(); i++){
-			LayerConfig LayerConfig = modelConfig.layers.get(i);
-			LayerCodeGenerator layerCode
-					= new LayerCodeGenerator(LayerConfig.type, LayerConfig.options, LayerConfig.id, "data");
-			if( i == 0) {
-				blockCodes.add(layerCode.getCode().importCode);
-				blockCodes.add(netCode.getCode().importCode);
-			}
-			blockCodes.add(layerCode.getCode().workCode);
-		}
+//		for(int i = 0; i < modelConfig.layers.size(); i++){
+//			LayerConfig LayerConfig = modelConfig.layers.get(i);
+//			LayerCodeGenerator layerCode
+//					= new LayerCodeGenerator(modelConfig.layers.get(i), "data");
+//			if( i == 0) {
+//				blockCodes.add(layerCode.getCode().importCode);
+//				blockCodes.add(netCode.getCode().importCode);
+//			}
+//			blockCodes.add(layerCode.getCode().workCode);
+//		}
 
+
+		blockCodes.add(layersCode.getCode().workCode);
 		blockCodes.add(compileCode.getCode().workCode);
 		blockCodes.add(fitCode.getCode().workCode);
 		blockCodes.add(netCode.getCode().workCode);

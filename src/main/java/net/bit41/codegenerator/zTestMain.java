@@ -37,7 +37,7 @@ public class zTestMain {
                             "activation": "relu"
                           },
                           "next_ids": [
-                            3
+                            3,4
                           ]
                         },
                         {
@@ -90,11 +90,11 @@ public class zTestMain {
             List<String> codes;
             if(!isShowClient) {
                 // ture = Show clientCode, false = Show ServerCode
-                codes = mcg.createCodes(false);
+                codes = mcg.createCodes(isShowClient);
             }
-            else
-                codes = mcg.createCodes(true);
-
+            else {
+                codes = mcg.createCodes(isShowClient);
+            }
             for(var code : codes){
                 System.out.print(code);
             }
