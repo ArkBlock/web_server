@@ -85,9 +85,13 @@ public class zTestMain {
                     """ , ModelConfig.class);
 
             ArkManager arkManager = new ArkManager();
-            System.out.println("Client Code");
-            ModelCode modelCodeClient = arkManager.getClientModelCode(modelConfig , CodeLang.Keras);
-            System.out.println(modelCodeClient.getCode());
+//            System.out.println("Client Code");
+//            ModelCode modelCodeClient = arkManager.getClientModelCode(modelConfig , CodeLang.Keras);
+//            System.out.println(modelCodeClient.getCode());
+
+            System.out.println("Train Code");
+            ModelCode modelCodeTrain = arkManager.getTrainModelCode(modelConfig , CodeLang.Keras);
+            System.out.println(modelCodeTrain.getCode());
         }catch (Exception e){
             System.out.println(e.getMessage());
         }
