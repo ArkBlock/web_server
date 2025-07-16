@@ -37,7 +37,10 @@ public class ProjectEntity {
     private String description;
 
     // TODO: JSON Type
-    @Column(nullable = false)
+    @Column(
+            nullable = false,
+            columnDefinition = "text" // Postgresql slow problem
+    )
     @Lob
     @Basic(fetch = FetchType.LAZY)
     private String data;
