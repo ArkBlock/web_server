@@ -25,4 +25,9 @@ public class TrainProgressAckPacket implements TrainPacket {
     private List<Float> acc;
     private List<Float> valLoss;
     private List<Float> valAcc;
+
+    public boolean isLastBatch() {
+        var lastBatch = batches.get(epoch - 1);
+        return lastBatch != null && lastBatch >= totalBatches;
+    }
 }

@@ -105,7 +105,7 @@ public class InTrainSocketRunnable implements Runnable {
                 .valAcc(Arrays.asList(valAcc))
                 .build();
 
-        sendWebSocketPacket(session, wsPacket);
+        sendWebSocketProgressPacket(session, wsPacket);
     }
 
     private void handleInProgressEpochPacket(WebSocketSession session, InTrainProgressEpochPacket packet) throws IOException {
@@ -126,7 +126,7 @@ public class InTrainSocketRunnable implements Runnable {
                 .valAcc(Arrays.asList(valAcc))
                 .build();
 
-        sendWebSocketPacket(session, wsPacket);
+        sendWebSocketProgressPacket(session, wsPacket);
     }
 
     private void handleInEndPacket(WebSocketSession session, InTrainEndPacket packet) throws IOException {
@@ -147,12 +147,17 @@ public class InTrainSocketRunnable implements Runnable {
         if (!session.isOpen())
             return;
 
-        var isProgress = packet.getId() == TrainPacketId.ProgressAck;
-        if (isProgress && lastProgressSendTime > 0 && System.currentTimeMillis() - lastProgressSendTime < progressMinInterval)
+        session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
+    }
+
+    private void sendWebSocketProgressPacket(WebSocketSession session, TrainProgressAckPacket packet) throws IOException {
+        if (!session.isOpen())
+            return;
+
+        if (lastProgressSendTime > 0 && !packet.isLastBatch() && System.currentTimeMillis() - lastProgressSendTime < progressMinInterval)
             return;
 
         session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
-        if (isProgress)
-            lastProgressSendTime = System.currentTimeMillis();
+        lastProgressSendTime = System.currentTimeMillis();
     }
 }
