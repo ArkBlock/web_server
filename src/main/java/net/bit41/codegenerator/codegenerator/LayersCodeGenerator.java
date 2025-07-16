@@ -60,6 +60,7 @@ public class LayersCodeGenerator extends CodeGenerator {
 						null);
 			}
 			layersBlockCodes.add(layerCodeGenerator.getCode());
+			isVisit.put(id , true);
 		}
 		//--------------------------
 		Queue<Integer> searchIds = new LinkedList<>();
@@ -75,7 +76,8 @@ public class LayersCodeGenerator extends CodeGenerator {
 			temp.clear();
 		}
 		//--------------------------
-		for(int id : searchIds){
+		while(!searchIds.isEmpty()){
+			int id = searchIds.poll();
 			LayerCodeGenerator layerCodeGenerator;
 			if(modelGraph.getOutputLayerIds().contains(id))
 				layerCodeGenerator = new LayerCodeGenerator(
@@ -88,10 +90,14 @@ public class LayersCodeGenerator extends CodeGenerator {
 						String.format("layer%d", id),
 						modelGraph.getPrev(id));
 			}
-			if(!isVisit.get(id)) {
+
+			if(!isVisit.get(id) && isAllVisit(id)) {
 				layersBlockCodes.add(layerCodeGenerator.getCode());
-				isVisit.remove(id);
 				isVisit.put(id,true);
+			} else {
+				if(!isVisit.get(id)) {
+					searchIds.add(id);
+				}
 			}
 		}
 
@@ -102,9 +108,10 @@ public class LayersCodeGenerator extends CodeGenerator {
 		}
 	}
 	//===========================================
-	private boolean isAllVisit(List<Integer> ids){
-		for(int id : ids){
-			if(isVisit.get(id) == false){
+	private boolean isAllVisit(int id){
+		List<Integer> ids = modelGraph.getPrev(id);
+		for(int id_ : ids){
+			if(isVisit.get(id_) == false){
 				return false;
 			}
 		}
