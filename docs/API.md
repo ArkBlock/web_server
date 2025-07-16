@@ -50,11 +50,13 @@
 ###### 400
 
 - `BAD_REQUEST`: 요청 본문 형식이 잘못되었을 때 발생하는 오류입니다.
-- `BAD_JSON`: 요청 본문 JSON 구문 분석 오류가 발생했을 때 발생하는 오류입니다.
+- `JSON_PARSING`: 요청 본문 JSON 구문 분석 오류가 발생했을 때 발생하는 오류입니다.
   - `location`: JSON 오류가 발생한 위치입니다.
 - `VALIDATION`: 요청 본문 검증을 실패했을 때 발생합니다.
 - `USER_PASSWORD_INCORRECT`: 사용자 비밀번호가 틀렸을 때 발생합니다.
 - `DATASET_ALREADY_UPLOADED`: 데이터셋이 이미 업로드된 상태일 때 발생합니다.
+  - `id`: 데이터셋 아이디입니다.
+- `DATASET_NOT_UPLOADED`: 데이터셋이 업로드되지 않은 상태일 때 발생합니다.
   - `id`: 데이터셋 아이디입니다.
 
 ###### 401
