@@ -78,9 +78,8 @@ public class SecurityConfig {
 
         http.logout((logout) -> logout
                 .logoutUrl("/v1/sessions/logout")
-                .logoutSuccessHandler((req, res, auth) -> {
-                    res.getWriter().write("The session is successfully logged out.");
-                }));
+                .logoutSuccessHandler((req, res, auth)
+                        -> res.getWriter().write("The session is successfully logged out.")));
 
         return http.build();
     }

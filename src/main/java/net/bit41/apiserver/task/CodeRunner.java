@@ -16,6 +16,7 @@ import org.testcontainers.utility.MountableFile;
 import java.io.FileWriter;
 import java.nio.file.Path;
 import java.util.Collections;
+import java.util.Map;
 import java.util.UUID;
 
 @Getter
@@ -26,6 +27,8 @@ public class CodeRunner {
 
     private final UUID runId;
     private final ModelCode code;
+    private final Map<Integer, Path> datasetPaths;
+
     private final Path codePath;
     private final Path sockPath;
     private GenericContainer<?> container;
@@ -33,11 +36,12 @@ public class CodeRunner {
     @Getter(AccessLevel.NONE)
     private final FileManager fileManager;
 
-    public CodeRunner(FileManager fileManager, ModelCode code) {
+    public CodeRunner(FileManager fileManager, ModelCode code, Map<Integer, Path> datasetPaths) {
         this.fileManager = fileManager;
 
         this.runId = UUID.randomUUID();
         this.code = code;
+        this.datasetPaths = datasetPaths;
 
         this.codePath = fileManager.getTmpCodePath(runId);
         this.sockPath = fileManager.getTmpCodeSockPath(runId);
@@ -96,8 +100,18 @@ public class CodeRunner {
                             sockPath.toString(),
                             "/var/run/bit41.sock",
                             BindMode.READ_WRITE
-                    )
-                    .start();
+                    );
+
+            // Datasets
+            for (var dataset : datasetPaths.entrySet()) {
+                container.withFileSystemBind(
+                        dataset.getValue().toString(),
+                        String.format("/app/datasets/%d/", dataset.getKey()),
+                        BindMode.READ_ONLY
+                );
+            }
+
+            container.start();
 
             // Logger streaming
             var logConsumer = new Slf4jLogConsumer(log)

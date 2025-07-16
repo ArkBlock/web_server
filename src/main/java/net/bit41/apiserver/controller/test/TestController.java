@@ -14,6 +14,8 @@ import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.modelcode.ModelCode;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
+
 @RestController
 @RequestMapping("/test")
 @Tag(name = "test", description = "테스트용 API입니다.")
@@ -56,7 +58,7 @@ public class TestController {
     public TestRunResponse run(@RequestBody TestRunRequest body) throws Exception {
         var code = arkManager.getTrainModelCode(body.project(), body.codeLang());
 
-        var runner = new CodeRunner(fileManager, code);
+        var runner = new CodeRunner(fileManager, code, Collections.emptyMap());
         runner.init();
 
         var result = runner.run();

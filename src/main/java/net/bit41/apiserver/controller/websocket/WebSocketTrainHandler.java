@@ -4,11 +4,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.websocket.*;
+import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
+import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
+import net.bit41.apiserver.repository.DatasetRepository;
 import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
+import net.bit41.blockdata.InputType;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.CloseStatus;
@@ -17,8 +21,8 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
-import java.util.Map;
-import java.util.Set;
+import java.nio.file.Path;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -31,6 +35,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
     private final ObjectMapper jsonMapper;
+    private final DatasetRepository datasetRepository;
 
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
     private final Map<String, WebSocketSessionData> sessionDataMap = new ConcurrentHashMap<>();
@@ -116,8 +121,27 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         if (clientCode == null)
             throw new RuntimeException("The client code cannot be generated from the data.");
 
+        // Init custom dataset
+        var datasetPaths = new HashMap<Integer, Path>();
+        for (var input : packet.getProject()
+                .inputs
+                .stream()
+                .filter(i -> i.type == InputType.Custom)
+                .toList()
+        ) {
+            var inputId = UUID.fromString(input.options.custom_id);
+            var dataset = datasetRepository.findById(inputId)
+                    .orElseThrow(() -> new ApiDatasetNotFoundException(inputId));
+
+            if (!dataset.isUploaded()) {
+                throw new ApiDatasetNotUploadedException(inputId);
+            }
+
+            datasetPaths.put(input.id, fileManager.loadDataset(inputId));
+        }
+
         // Init CodeRunner
-        var runner = new CodeRunner(fileManager, code);
+        var runner = new CodeRunner(fileManager, code, datasetPaths);
         runner.init();
 
         // Init the UNIX socket for container communication.

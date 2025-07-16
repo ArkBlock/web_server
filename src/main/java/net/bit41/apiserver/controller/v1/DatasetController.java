@@ -12,6 +12,7 @@ import net.bit41.apiserver.dto.v1.dataset.*;
 import net.bit41.apiserver.entity.DatasetEntity;
 import net.bit41.apiserver.exception.ApiDatasetAlreadyUploadedException;
 import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
+import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.repository.DatasetRepository;
 import net.bit41.apiserver.security.user.ApiUserDetails;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -39,6 +40,7 @@ public class DatasetController {
     private final DatasetRepository datasetRepository;
     private final S3Client s3Client;
     private final S3Presigner s3Presigner;
+    private final FileManager fileManager;
 
     @GetMapping(
             path = "",
@@ -103,7 +105,7 @@ public class DatasetController {
         if (entity.isUploaded()) {
             var deleteObjectRequest = DeleteObjectRequest.builder()
                     .bucket(appProps.getS3().getBuckets().getDataset())
-                    .key(getDatasetKey(id, user.getUser().getId()))
+                    .key(fileManager.getS3DatasetKey(id))
                     .build();
 
             s3Client.deleteObject(deleteObjectRequest);
@@ -142,7 +144,7 @@ public class DatasetController {
 
         var createMultipartUploadRequest = CreateMultipartUploadRequest.builder()
                 .bucket(appProps.getS3().getBuckets().getDataset())
-                .key(getDatasetKey(savedEntity.getId(), user.getUser().getId()))
+                .key(fileManager.getS3DatasetKey(savedEntity.getId()))
                 .contentType("application/zip")
                 //.metadata(metadata)
                 .build();
@@ -178,7 +180,7 @@ public class DatasetController {
 
         var uploadPartRequest = UploadPartRequest.builder()
                 .bucket(appProps.getS3().getBuckets().getDataset())
-                .key(getDatasetKey(body.id(), user.getUser().getId()))
+                .key(fileManager.getS3DatasetKey(body.id()))
                 .uploadId(entity.getUploadId())
                 .partNumber(body.partNumber())
                 .build();
@@ -217,7 +219,7 @@ public class DatasetController {
 
         var completeMultipartUploadRequest = CompleteMultipartUploadRequest.builder()
                 .bucket(appProps.getS3().getBuckets().getDataset())
-                .key(getDatasetKey(body.id(), user.getUser().getId()))
+                .key(fileManager.getS3DatasetKey(body.id()))
                 .uploadId(entity.getUploadId()).multipartUpload(
                         CompletedMultipartUpload.builder()
                                 .parts(
@@ -260,7 +262,7 @@ public class DatasetController {
 
         var abortMultipartUploadRequest = AbortMultipartUploadRequest.builder()
                 .bucket(appProps.getS3().getBuckets().getDataset())
-                .key(getDatasetKey(body.id(), user.getUser().getId()))
+                .key(fileManager.getS3DatasetKey(body.id()))
                 .uploadId(entity.getUploadId())
                 .build();
 
@@ -268,9 +270,5 @@ public class DatasetController {
         log.debug("The dataset with the ID {} multipart upload is aborted.", body.id());
 
         datasetRepository.delete(entity);
-    }
-
-    private String getDatasetKey(UUID id, UUID userId) {
-        return String.format("%s/%s.zip", userId, id);
     }
 }

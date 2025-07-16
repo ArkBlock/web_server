@@ -6,6 +6,7 @@ import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.controller.websocket.WebSocketTrainHandler;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
+import net.bit41.apiserver.repository.DatasetRepository;
 import net.bit41.arkmanager.ArkManager;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.TaskExecutor;
@@ -24,6 +25,7 @@ public class WebSocketConfig implements WebSocketConfigurer {
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
     private final ObjectMapper jsonMapper;
+    private final DatasetRepository datasetRepository;
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
@@ -33,7 +35,8 @@ public class WebSocketConfig implements WebSocketConfigurer {
                                 fileManager,
                                 unixSocketManager,
                                 taskExecutor,
-                                jsonMapper
+                                jsonMapper,
+                                datasetRepository
                         ),
                         "/v1/ws/train"
                 )
