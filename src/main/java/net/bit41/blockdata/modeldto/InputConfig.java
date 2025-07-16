@@ -6,5 +6,6 @@ import java.util.List;
 public class InputConfig {
 	public int id;
 	public InputType type;
+	public InputOptions options;
 	public List<Integer> next_ids;
 }
