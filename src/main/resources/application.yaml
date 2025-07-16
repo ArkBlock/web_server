@@ -3,7 +3,7 @@ spring:
     name: apiserver
 
   datasource:
-    url: jdbc:h2:mem:test;NON_KEYWORDS=USER
+    url: jdbc:h2:mem:test
 
   jackson:
     property-naming-strategy: snake_case
