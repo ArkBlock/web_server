@@ -158,7 +158,8 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                 jsonMapper,
                 runner.getRunId(),
                 session,
-                sessionData
+                sessionData,
+                100
         ));
         sessionData.setRunSockTask(sockTask);
 

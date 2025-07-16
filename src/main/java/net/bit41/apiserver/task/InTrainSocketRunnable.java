@@ -7,6 +7,7 @@ import net.bit41.apiserver.controller.websocket.WebSocketSessionData;
 import net.bit41.apiserver.dto.internal.*;
 import net.bit41.apiserver.dto.websocket.TrainEndAckPacket;
 import net.bit41.apiserver.dto.websocket.TrainPacket;
+import net.bit41.apiserver.dto.websocket.TrainPacketId;
 import net.bit41.apiserver.dto.websocket.TrainProgressAckPacket;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import org.springframework.web.socket.TextMessage;
@@ -27,6 +28,9 @@ public class InTrainSocketRunnable implements Runnable {
     private final UUID runId;
     private final WebSocketSession session;
     private final WebSocketSessionData sessionData;
+    private final long progressMinInterval;
+
+    private long lastProgressSendTime = -1;
 
     private int epoch = 1;
     private int totalEpochs;
@@ -143,6 +147,12 @@ public class InTrainSocketRunnable implements Runnable {
         if (!session.isOpen())
             return;
 
+        var isProgress = packet.getId() == TrainPacketId.ProgressAck;
+        if (isProgress && lastProgressSendTime > 0 && System.currentTimeMillis() - lastProgressSendTime < progressMinInterval)
+            return;
+
         session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
+        if (isProgress)
+            lastProgressSendTime = System.currentTimeMillis();
     }
 }
