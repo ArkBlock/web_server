@@ -45,25 +45,34 @@ public class LayersCodeGenerator extends CodeGenerator {
 		}
 	}
 	//===========================================
-
 	private void createLayersCode(){
 		for(int id : modelGraph.getInputLayerIds()){
 			LayerCodeGenerator layerCodeGenerator;
 			if(modelGraph.getOutputLayerIds().contains(id))
 				layerCodeGenerator = new LayerCodeGenerator(
 						layerConfigMap.get(id),
-						"output_layer");
+						"output_layer",
+						null);
 			else {
 				layerCodeGenerator = new LayerCodeGenerator(
 						layerConfigMap.get(id),
-						String.format("layer%d", id));
+						String.format("layer%d", id),
+						null);
 			}
 			layersBlockCodes.add(layerCodeGenerator.getCode());
 		}
 		//--------------------------
 		Queue<Integer> searchIds = new LinkedList<>();
-		for(int id: modelGraph.getInputLayerIds()){
-			searchIds.addAll(createLayersCode(modelGraph.getNext(id)));
+		Queue<Integer> nextIds = new LinkedList<>(modelGraph.getInputLayerIds());
+		Queue<Integer> temp = new LinkedList<>();
+		while(!nextIds.isEmpty()){
+			for(int id : nextIds){
+				searchIds.addAll(modelGraph.getNext(id));
+				temp.addAll(modelGraph.getNext(id));
+			}
+			nextIds.clear();
+			nextIds.addAll(temp);
+			temp.clear();
 		}
 		//--------------------------
 		for(int id : searchIds){
@@ -85,17 +94,20 @@ public class LayersCodeGenerator extends CodeGenerator {
 				isVisit.put(id,true);
 			}
 		}
+
 		super.code.importCode = layersBlockCodes.getFirst().importCode;
-		for(var code : layersBlockCodes){
-			super.code.workCode += code.workCode + "\n";
+		for (var code : layersBlockCodes) {
+			if (code != null && code.workCode != null)
+				super.code.workCode += code.workCode + "\n";
 		}
 	}
-
-	private Queue<Integer> createLayersCode(List<Integer> ids){
-		Queue<Integer> searchIds = new LinkedList<>(ids);
-		for(int id: ids){
-			searchIds.addAll(createLayersCode(modelGraph.getNext(id)));
+	//===========================================
+	private boolean isAllVisit(List<Integer> ids){
+		for(int id : ids){
+			if(isVisit.get(id) == false){
+				return false;
+			}
 		}
-		return searchIds;
+		return true;
 	}
 }

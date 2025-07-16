@@ -25,14 +25,6 @@ public class LayerCodeGenerator extends CodeGenerator {
 		this.id = layerConfig.id;
 		createLayerCode(layerName);
 	}
-	public LayerCodeGenerator(LayerConfig layerConfig, String layerName){
-		super.code = new BlockCode();
-
-		this.type = layerConfig.type;
-		this.options = layerConfig.options;
-		this.id = layerConfig.id;
-		createLayerCode(layerName);
-	}
 	//----------------------------------------
 	@Override
 	public BlockCode getCode() {
