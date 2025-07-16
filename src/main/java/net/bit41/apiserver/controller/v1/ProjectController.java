@@ -16,7 +16,6 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.bit41.apiserver.dto.v1.project.CreateProjectRequest;
 import net.bit41.apiserver.dto.v1.project.ProjectResponse;
 import net.bit41.apiserver.dto.v1.project.ProjectSimpleResponse;
 import net.bit41.apiserver.dto.v1.project.UpdateProjectRequest;
@@ -24,6 +23,7 @@ import net.bit41.apiserver.entity.ProjectEntity;
 import net.bit41.apiserver.exception.ApiProjectNotFoundException;
 import net.bit41.apiserver.repository.ProjectRepository;
 import net.bit41.apiserver.security.user.ApiUserDetails;
+import net.bit41.blockdata.modeldto.ProjectConfig;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -86,7 +86,7 @@ public class ProjectController {
         var project = projectRepository.findByIdAndUser(id, user.getUser())
                 .orElseThrow(() -> new ApiProjectNotFoundException(id));
 
-        var data = jsonMapper.readValue(project.getData(), Object.class);
+        var data = jsonMapper.readValue(project.getData(), ProjectConfig.class);
         return ProjectResponse.fromEntity(project, data);
     }
 
@@ -109,15 +109,15 @@ public class ProjectController {
     })
     public ResponseEntity<Void> createProject(
             @AuthenticationPrincipal ApiUserDetails user,
-            @RequestBody @Valid CreateProjectRequest body,
+            @RequestBody ProjectConfig body,
             HttpServletRequest request
     ) throws JsonProcessingException, URISyntaxException {
-        var projectString = jsonMapper.writeValueAsString(body.data());
+        var projectString = jsonMapper.writeValueAsString(body);
 
         var project = ProjectEntity.builder()
                 .user(user.getUser())
-                .name(body.name())
-                .description(body.description())
+                .name(body.metadata.name)
+                .description(body.metadata.description)
                 .data(projectString)
                 .build();
         var savedProject = projectRepository.save(project);
