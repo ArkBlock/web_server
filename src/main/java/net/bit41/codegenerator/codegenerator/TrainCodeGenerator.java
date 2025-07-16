@@ -51,7 +51,7 @@ public class TrainCodeGenerator extends CodeGenerator {
 		}
 		else{
 			super.code.workCode = String.format("""
-					model.fit(train_data ,train_label ,epochs=%d , batch_size=%d, validation_split=0.2);
+					model.fit(train_data ,train_label ,epochs=%d , batch_size=%d, validation_split=0.2)
 					""",epochs , batch_size);
 		}
 	}
