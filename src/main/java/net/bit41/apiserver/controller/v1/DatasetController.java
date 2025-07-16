@@ -60,6 +60,26 @@ public class DatasetController {
                 .toList();
     }
 
+    @GetMapping(
+            path = "/{id}",
+            produces = "application/json"
+    )
+    @Operation(
+            summary = "로그인된 사용자의 데이터셋을 불러옵니다.",
+            description = "로그인된 사용자의 데이터셋을 불러옵니다.",
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
+    )
+    public DatasetResponse getDataset(
+            @AuthenticationPrincipal ApiUserDetails user,
+            @PathVariable UUID id
+    ) {
+        var dataset = datasetRepository.findByIdAndUser(id, user.getUser())
+                .orElseThrow(() -> new ApiDatasetNotFoundException(id));
+
+        return DatasetResponse.fromEntity(dataset);
+    }
+
     @PatchMapping(
             path = "/{id}",
             produces = "application/json"
