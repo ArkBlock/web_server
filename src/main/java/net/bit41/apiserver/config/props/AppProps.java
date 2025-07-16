@@ -3,6 +3,7 @@ package net.bit41.apiserver.config.props;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.NestedConfigurationProperty;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -12,7 +13,9 @@ import org.springframework.stereotype.Component;
 public class AppProps {
     private boolean debug;
 
+    @NestedConfigurationProperty
     private AppCorsProps cors;
 
+    @NestedConfigurationProperty
     private AppS3Props s3;
 }
