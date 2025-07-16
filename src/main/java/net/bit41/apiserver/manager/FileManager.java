@@ -31,7 +31,7 @@ public class FileManager {
     }
 
     public Path getTmpCodeSockPath(UUID runId) {
-        // If it is too long, the error will be occurred so...
+        // If the socket path is too long, the error will be occurred so...
         return APP_TMP_DIR.resolve(runId + ".sock");
     }
 
