@@ -14,10 +14,6 @@ import net.bit41.blockpreprocessor.DataBlockPreprocesserManager;
 import java.util.List;
 import java.util.Objects;
 
-class ModelOptimizer{
-
-}
-
 public class ArkManager {
 
 	public ModelCode getClientModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
@@ -58,8 +54,5 @@ public class ArkManager {
 	public ModelErrors getModelErrors(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 		var errorManager = new ErrorManager(modelConfig);
 		return errorManager.errorCheck();
-	}
-	public ModelOptimizer getModelOptimizer(ModelConfig modelConfig, CodeLang codeLang)throws JsonProcessingException{
-		return new ModelOptimizer();
 	}
 }
