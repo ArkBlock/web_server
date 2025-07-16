@@ -2,6 +2,7 @@ package net.bit41.blockpreprocessor;
 
 import net.bit41.blockdata.blockdata.BlockCode;
 import net.bit41.blockpreprocessor.basicpreprocesser.Cifar10Preprocesser;
+import net.bit41.blockpreprocessor.basicpreprocesser.CustomPreprocessor;
 import net.bit41.blockpreprocessor.basicpreprocesser.FashionMnistPreprocesser;
 import net.bit41.blockpreprocessor.basicpreprocesser.MnistPreprocesser;
 
@@ -24,6 +25,7 @@ public class DataBlockPreprocesserManager {
 			case InputType.Mnist -> MnistPreprocessing();
 			case InputType.FashionMnist -> FashionMnistPreprocessing();
 			case InputType.Cifar10 -> Cifar10Preprocessing();
+			case InputType.Custom -> CustomPreprocessing();
 		}
 	}
 	//===========================================
@@ -38,5 +40,9 @@ public class DataBlockPreprocesserManager {
 	private void Cifar10Preprocessing(){
 		Cifar10Preprocesser Preprocesser = new Cifar10Preprocesser();
 		preprocessCode =  Preprocesser.getPrepeocessCode();
+	}
+	private void CustomPreprocessing() {
+		var preprocessor = new CustomPreprocessor();
+		preprocessCode = preprocessor.getPrepeocessCode();
 	}
 }
