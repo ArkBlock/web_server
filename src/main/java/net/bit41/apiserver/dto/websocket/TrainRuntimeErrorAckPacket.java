@@ -8,10 +8,10 @@ import lombok.*;
 @Getter
 @ToString
 public class TrainRuntimeErrorAckPacket implements TrainPacket {
+    private String message;
+
     @Override
     public TrainPacketId getId() {
         return TrainPacketId.RuntimeErrorAck;
     }
-
-    private String message;
 }

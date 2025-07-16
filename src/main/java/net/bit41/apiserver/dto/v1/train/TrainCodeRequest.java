@@ -6,4 +6,5 @@ import net.bit41.blockdata.modeldto.ModelConfig;
 public record TrainCodeRequest(
         CodeLang codeLang,
         ModelConfig project
-) {}
+) {
+}

@@ -6,4 +6,5 @@ import java.nio.channels.ServerSocketChannel;
 public record UnixSocketChannel(
         UnixDomainSocketAddress addr,
         ServerSocketChannel serverChannel
-) {}
+) {
+}

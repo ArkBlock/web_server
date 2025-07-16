@@ -10,11 +10,11 @@ import net.bit41.blockdata.modeldto.ModelConfig;
 @Getter
 @ToString
 public class TrainInitPacket implements TrainPacket {
+    private CodeLang codeLang;
+    private ModelConfig project;
+
     @Override
     public TrainPacketId getId() {
         return TrainPacketId.Init;
     }
-
-    private CodeLang codeLang;
-    private ModelConfig project;
 }

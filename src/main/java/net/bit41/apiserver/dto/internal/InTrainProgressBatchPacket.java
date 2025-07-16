@@ -8,15 +8,15 @@ import lombok.*;
 @Getter
 @ToString
 public class InTrainProgressBatchPacket implements InTrainPacket {
-    @Override
-    public InTrainPacketId getId() {
-        return InTrainPacketId.ProgressBatch;
-    }
-
     private int batch;
     private int totalBatches;
     private int epochTotalDuration;
     private int batchPerDuration;
     private float loss;
     private float acc;
+
+    @Override
+    public InTrainPacketId getId() {
+        return InTrainPacketId.ProgressBatch;
+    }
 }

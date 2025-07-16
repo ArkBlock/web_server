@@ -52,8 +52,8 @@ public class ProjectController {
     @Operation(
             summary = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다.",
             description = "현재 로그인된 사용자의 저장된 프로젝트 목록을 불러옵니다. 프로젝트 JSON 데이터는 제외합니다.",
-            tags = { "projects" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(array = @ArraySchema(schema = @Schema(implementation = ProjectSimpleResponse.class))))
@@ -73,8 +73,8 @@ public class ProjectController {
     @Operation(
             summary = "프로젝트 정보를 불러옵니다.",
             description = "프로젝트 정보를 불러옵니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
-            tags = { "projects" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = ProjectResponse.class)))
@@ -97,8 +97,8 @@ public class ProjectController {
     @Operation(
             summary = "프로젝트를 생성하고 저장합니다.",
             description = "프로젝트를 생성하고 저장합니다.",
-            tags = { "projects" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     @ApiResponses(value = {
             @ApiResponse(
@@ -133,8 +133,8 @@ public class ProjectController {
     @Operation(
             summary = "저장된 프로젝트를 수정합니다.",
             description = "저장된 프로젝트를 수정합니다. 제공된 필드만 수정합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
-            tags = { "projects" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
@@ -168,8 +168,8 @@ public class ProjectController {
     @Operation(
             summary = "저장된 프로젝트를 삭제합니다.",
             description = "저장된 프로젝트를 삭제합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
-            tags = { "projects" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)

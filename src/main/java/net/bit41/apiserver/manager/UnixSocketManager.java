@@ -43,7 +43,9 @@ public class UnixSocketManager {
         var socket = sockets.get(runId);
         try {
             socket.serverChannel().close();
-        } catch (IOException ignored) {}
+        } catch (IOException ignored) {
+            // no-op
+        }
 
         // UNIX Socket file must be removed manually.
         socket.addr().getPath().toFile().delete();

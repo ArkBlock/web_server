@@ -11,12 +11,12 @@ import java.util.UUID;
 @Getter
 @ToString
 public class TrainInitAckPacket implements TrainPacket {
+    private UUID runId;
+    private CodeLang codeLang;
+    private String code;
+
     @Override
     public TrainPacketId getId() {
         return TrainPacketId.InitAck;
     }
-
-    private UUID runId;
-    private CodeLang codeLang;
-    private String code;
 }

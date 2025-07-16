@@ -77,7 +77,7 @@ public class FileManager {
 
     public void cleanFiles() {
         try {
-            for (var file : Objects.requireNonNullElse(APP_RUN_TMP_DIR.toFile().listFiles(), new File[] {})) {
+            for (var file : Objects.requireNonNullElse(APP_RUN_TMP_DIR.toFile().listFiles(), new File[]{})) {
                 file.delete();
             }
 
@@ -159,7 +159,7 @@ public class FileManager {
         return path;
     }
 
-    public static File newFile(File destinationDir, ZipEntry zipEntry) throws IOException {
+    private File newFile(File destinationDir, ZipEntry zipEntry) throws IOException {
         File destFile = new File(destinationDir, zipEntry.getName());
 
         String destDirPath = destinationDir.getCanonicalPath();

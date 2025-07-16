@@ -8,16 +8,16 @@ import java.util.UUID;
 @Getter
 public class ApiProjectNotFoundException extends ApiException {
 
-  private final UUID id;
+    private final UUID id;
 
-  public ApiProjectNotFoundException(UUID id) {
-    super(String.format("The project with the ID \"%s\" is not found.", id));
+    public ApiProjectNotFoundException(UUID id) {
+        super(String.format("The project with the ID \"%s\" is not found.", id));
 
-    this.id = id;
-  }
+        this.id = id;
+    }
 
-  @Override
-  public HttpStatus getStatus() {
-    return HttpStatus.NOT_FOUND;
-  }
+    @Override
+    public HttpStatus getStatus() {
+        return HttpStatus.NOT_FOUND;
+    }
 }

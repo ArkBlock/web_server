@@ -14,4 +14,5 @@ public record DatasetUploadPresignRequest(
         @Min(0)
         @Max(10_000)
         Integer partNumber
-) {}
+) {
+}

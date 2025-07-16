@@ -25,7 +25,6 @@ import software.amazon.awssdk.services.s3.presigner.model.UploadPartPresignReque
 import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -49,8 +48,8 @@ public class DatasetController {
     @Operation(
             summary = "로그인된 사용자의 모든 데이터셋 목록을 불러옵니다.",
             description = "로그인된 사용자의 모든 데이터셋 목록을 불러옵니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public List<DatasetResponse> getDatasets(@AuthenticationPrincipal ApiUserDetails user) {
         var datasets = datasetRepository.findAllByUser(user.getUser());
@@ -68,8 +67,8 @@ public class DatasetController {
     @Operation(
             summary = "데이터셋을 수정합니다.",
             description = "데이터셋을 수정합니다. 제공된 필드만 수정합니다. 로그인된 사용자의 데이터셋만 허용합니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public void updateDataset(
             @AuthenticationPrincipal ApiUserDetails user,
@@ -93,8 +92,8 @@ public class DatasetController {
     @Operation(
             summary = "데이터셋을 삭제합니다.",
             description = "데이터셋을 삭제합니다. 로그인된 사용자의 데이터셋만 허용합니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public void deleteDataset(
             @AuthenticationPrincipal ApiUserDetails user,
@@ -121,8 +120,8 @@ public class DatasetController {
     @Operation(
             summary = "데이터셋 업로드를 시작하기 위한 Upload ID 및 파일 서버 연결 정보를 제공합니다.",
             description = "데이터셋 업로드를 시작하기 위한 Upload ID 및 파일 서버 연결 정보를 제공합니다. 업로드, 업로드 완료, 업로드 중단시 Upload ID가 필수적으로 필요하니, 클라이언트는 저장해야 합니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public DatasetUploadInitResponse uploadInit(
             @AuthenticationPrincipal ApiUserDetails user,
@@ -137,16 +136,10 @@ public class DatasetController {
                 .build();
         var savedEntity = datasetRepository.save(entity);
 
-        var metadata = Map.of(
-                "user_id", user.getUser().getId().toString(),
-                "name", body.name()
-        );
-
         var createMultipartUploadRequest = CreateMultipartUploadRequest.builder()
                 .bucket(appProps.getS3().getBuckets().getDataset())
                 .key(fileManager.getS3DatasetKey(savedEntity.getId()))
                 .contentType("application/zip")
-                //.metadata(metadata)
                 .build();
 
         var createMultipartUploadResponse = s3Client.createMultipartUpload(createMultipartUploadRequest);
@@ -165,8 +158,8 @@ public class DatasetController {
     @Operation(
             summary = "데이터셋 파일 업로드를 위한 Presigned URL을 발급 받습니다.",
             description = "데이터셋 파일 업로드를 위한 Presigned URL을 발급 받습니다. Upload ID가 필수적입니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public DatasetUploadPresignResponse uploadPresign(
             @AuthenticationPrincipal ApiUserDetails user,
@@ -204,8 +197,8 @@ public class DatasetController {
     @Operation(
             summary = "데이터셋 파일 업로드를 완전히 완료했을 때, 파일 서버의 파일 조각을 완성합니다.",
             description = "데이터셋 파일 업로드를 완전히 완료했을 때, 파일 서버의 파일 조각을 완성합니다. Upload ID가 필수적입니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public void uploadComplete(
             @AuthenticationPrincipal ApiUserDetails user,
@@ -247,8 +240,8 @@ public class DatasetController {
     @Operation(
             summary = "데이터셋 업로드를 시작했는데, 업로드를 중간에 취소하고 정리할 사용합니다.",
             description = "데이터셋 업로드를 시작했는데, 업로드를 중간에 취소하고 정리할 때 사용합니다. Upload ID가 필수적입니다.",
-            tags = { "datasets" },
-            security = { @SecurityRequirement(name = "securityCookie") }
+            tags = {"datasets"},
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     public void uploadAbort(
             @AuthenticationPrincipal ApiUserDetails user,

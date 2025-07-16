@@ -10,4 +10,5 @@ public record UpdateProjectRequest(
         String description,
 
         Object data
-) {}
+) {
+}

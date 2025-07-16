@@ -7,7 +7,6 @@ import net.bit41.apiserver.controller.websocket.WebSocketSessionData;
 import net.bit41.apiserver.dto.internal.*;
 import net.bit41.apiserver.dto.websocket.TrainEndAckPacket;
 import net.bit41.apiserver.dto.websocket.TrainPacket;
-import net.bit41.apiserver.dto.websocket.TrainPacketId;
 import net.bit41.apiserver.dto.websocket.TrainProgressAckPacket;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import org.springframework.web.socket.TextMessage;

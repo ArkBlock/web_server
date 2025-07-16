@@ -8,11 +8,11 @@ import lombok.*;
 @Getter
 @ToString
 public class InTrainProgressInitPacket implements InTrainPacket {
+    private int totalBatches;
+    private int totalEpochs;
+
     @Override
     public InTrainPacketId getId() {
         return InTrainPacketId.ProgressInit;
     }
-
-    private int totalBatches;
-    private int totalEpochs;
 }

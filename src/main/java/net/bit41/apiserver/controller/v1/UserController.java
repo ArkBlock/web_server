@@ -12,7 +12,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.bit41.apiserver.security.user.ApiUserDetails;
 import net.bit41.apiserver.dto.v1.user.CreateUserRequest;
 import net.bit41.apiserver.dto.v1.user.PublicUserResponse;
 import net.bit41.apiserver.dto.v1.user.UserResponse;
@@ -21,6 +20,7 @@ import net.bit41.apiserver.exception.ApiUserEmailUsed;
 import net.bit41.apiserver.exception.ApiUserNotFoundException;
 import net.bit41.apiserver.exception.ApiUserUsernameUsed;
 import net.bit41.apiserver.repository.UserRepository;
+import net.bit41.apiserver.security.user.ApiUserDetails;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -110,7 +110,7 @@ public class UserController {
             summary = "현재 로그인된 사용자를 조회합니다.",
             description = "현재 로그인된 사용자를 조회합니다.",
             tags = {"users"},
-            security = { @SecurityRequirement(name = "securityCookie") }
+            security = {@SecurityRequirement(name = "securityCookie")}
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = UserResponse.class))),

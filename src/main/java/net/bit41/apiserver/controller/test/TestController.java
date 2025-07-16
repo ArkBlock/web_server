@@ -8,8 +8,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.test.TestRunRequest;
 import net.bit41.apiserver.dto.test.TestRunResponse;
-import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
+import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.modelcode.ModelCode;
 import org.springframework.web.bind.annotation.*;
@@ -30,7 +30,7 @@ public class TestController {
     @Operation(
             summary = "첫 테스트 주소입니다.",
             description = "서버 로그에 Hello, World!를 출력합니다. 또한, 응답으로 클라이언트 아이피를 반환합니다.",
-            tags = { "test" }
+            tags = {"test"}
     )
     public String hello(HttpServletRequest request) {
         log.info("!!!!!!!!!! Hello World !!!!!!!!!!");
@@ -43,7 +43,7 @@ public class TestController {
     @Operation(
             summary = "학습 파이썬 코드를 생성합니다.",
             description = "학습 파이썬 코드 생성하여 반환합니다.",
-            tags = { "test" }
+            tags = {"test"}
     )
     public ModelCode code(@RequestBody TestRunRequest body) throws JsonProcessingException {
         return arkManager.getTrainModelCode(body.project(), body.codeLang());
@@ -53,7 +53,7 @@ public class TestController {
     @Operation(
             summary = "학습 파이썬 코드를 생성하고, 실행합니다.",
             description = "학습 파이썬 코드를 생성하고, 종료 코드, 표준 출력, 표준 오류 출력을 반환합니다. 실행이 종료될 때까지 블로킹이 발생하기 때문에 응답까지 오래 걸릴 수도 있습니다.",
-            tags = { "test" }
+            tags = {"test"}
     )
     public TestRunResponse run(@RequestBody TestRunRequest body) throws Exception {
         var code = arkManager.getTrainModelCode(body.project(), body.codeLang());

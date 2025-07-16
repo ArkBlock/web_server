@@ -10,11 +10,6 @@ import java.util.List;
 @Getter
 @ToString
 public class TrainProgressAckPacket implements TrainPacket {
-    @Override
-    public TrainPacketId getId() {
-        return TrainPacketId.ProgressAck;
-    }
-
     private int epoch;
     private int totalEpochs;
     private List<Integer> batches;
@@ -25,6 +20,11 @@ public class TrainProgressAckPacket implements TrainPacket {
     private List<Float> acc;
     private List<Float> valLoss;
     private List<Float> valAcc;
+
+    @Override
+    public TrainPacketId getId() {
+        return TrainPacketId.ProgressAck;
+    }
 
     public boolean isLastBatch() {
         var lastBatch = batches.get(epoch - 1);

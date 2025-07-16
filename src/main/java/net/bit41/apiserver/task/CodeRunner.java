@@ -31,10 +31,9 @@ public class CodeRunner {
 
     private final Path codePath;
     private final Path sockPath;
-    private GenericContainer<?> container;
-
     @Getter(AccessLevel.NONE)
     private final FileManager fileManager;
+    private GenericContainer<?> container;
 
     public CodeRunner(FileManager fileManager, ModelCode code, Map<Integer, Path> datasetPaths) {
         this.fileManager = fileManager;

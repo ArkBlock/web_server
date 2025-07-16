@@ -12,11 +12,6 @@ import java.util.List;
 @Getter
 @ToString
 public class TrainBlockErrorAckPacket implements TrainPacket {
-    @Override
-    public TrainPacketId getId() {
-        return TrainPacketId.BlockErrorAck;
-    }
-
     private List<TrainBlockErrorResponse> errors;
 
     public static TrainBlockErrorAckPacket fromModelErrors(ModelErrors errors) {
@@ -28,5 +23,10 @@ public class TrainBlockErrorAckPacket implements TrainPacket {
         return TrainBlockErrorAckPacket.builder()
                 .errors(errs)
                 .build();
+    }
+
+    @Override
+    public TrainPacketId getId() {
+        return TrainPacketId.BlockErrorAck;
     }
 }

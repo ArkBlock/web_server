@@ -15,4 +15,5 @@ public record CreateUserRequest(
 
         @Size(min = 2, max = 30)
         String username
-) {}
+) {
+}

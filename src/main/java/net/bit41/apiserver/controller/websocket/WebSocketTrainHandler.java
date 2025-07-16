@@ -6,10 +6,10 @@ import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.websocket.*;
 import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
 import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
-import net.bit41.apiserver.repository.DatasetRepository;
-import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
+import net.bit41.apiserver.repository.DatasetRepository;
+import net.bit41.apiserver.task.CodeRunner;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.InputType;
@@ -22,7 +22,10 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -169,7 +172,9 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                         .build();
                 try {
                     session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(errAck)));
-                } catch (IOException ignored) {}
+                } catch (IOException ignored) {
+                    // no-op
+                }
 
                 return null;
             }

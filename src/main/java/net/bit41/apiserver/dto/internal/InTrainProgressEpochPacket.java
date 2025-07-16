@@ -8,13 +8,13 @@ import lombok.*;
 @Getter
 @ToString
 public class InTrainProgressEpochPacket implements InTrainPacket {
-    @Override
-    public InTrainPacketId getId() {
-        return InTrainPacketId.ProgressEpoch;
-    }
-
     private int epoch;
     private int totalEpochs;
     private Float valLoss;
     private Float valAcc;
+
+    @Override
+    public InTrainPacketId getId() {
+        return InTrainPacketId.ProgressEpoch;
+    }
 }
