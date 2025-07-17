@@ -92,7 +92,7 @@ public class UserController {
         }
 
         var user = UserEntity.builder()
-                .email(body.email())
+                .email(body.email().toLowerCase())
                 .password(passwordEncoder.encode(body.password()))
                 .username(body.username())
                 .build();
