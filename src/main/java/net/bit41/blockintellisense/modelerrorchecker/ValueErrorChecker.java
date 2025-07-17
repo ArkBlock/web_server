@@ -1,5 +1,8 @@
 package net.bit41.blockintellisense.modelerrorchecker;
 
+import net.bit41.blockdata.InputType;
+import net.bit41.blockdata.modeldto.InputConfig;
+import net.bit41.blockdata.modeldto.ModelConfig;
 import net.bit41.blockintellisense.modelerror.*;
 import net.bit41.blockdata.modeldto.LayerConfig;
 import net.bit41.blockdata.LayerType;
@@ -11,9 +14,11 @@ import java.util.Map;
 public class ValueErrorChecker extends ModelErrorChecker{
 
     private final List<LayerConfig> layers;
+    private final List<InputConfig> inputs;
 
-    public ValueErrorChecker(List<LayerConfig> layers, List<String> Codelines){
-        this.layers = layers;
+    public ValueErrorChecker(ModelConfig modelConfig, List<String> Codelines){
+        this.layers = modelConfig.layers;
+        this.inputs = modelConfig.inputs;
         super.Codelines = Codelines;
     }
 
@@ -21,7 +26,13 @@ public class ValueErrorChecker extends ModelErrorChecker{
     @Override
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
-        int[] values = new int[]{32, 32};  // 예시 값
+        InputType inputType = inputs.getFirst().type;
+        int[] values;  // 예시 값
+        switch (inputType){
+            case InputType.Mnist, InputType.FashionMnist -> values = new int[]{28*28};
+	        case InputType.Cifar10 -> values = new int[]{32,32};
+            default -> values = new int[] {0 , 0};
+        }
 
         for (LayerConfig layer : layers) {
             int errorLine = getErrorLineIdx(layer.id);
@@ -121,11 +132,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
 
         int result_x = values[0] / pooling_x;
 
-        if (result_x > 0) {
-            return false;
-        } else {
-            return true;
-        }
+	    return result_x <= 0;
     }
     private boolean maxPool2dWork(Map<String,Object> options , int[] values) {
         String v = options.get("pool_size").toString();
@@ -137,11 +144,7 @@ public class ValueErrorChecker extends ModelErrorChecker{
         int result_x = values[0] / pooling_x;
         int result_y = values[1] / pooling_y;
 
-        if (result_x > 0 && result_y > 0) {
-            return false;
-        } else {
-            return true;
-        }
+	    return result_x <= 0 || result_y <= 0;
     }
     private boolean maxPool3dWork(Map<String,Object> options , int[] values) {
         String v = options.get("pool_size").toString();
@@ -155,10 +158,6 @@ public class ValueErrorChecker extends ModelErrorChecker{
         int result_y = values[1] / pooling_y;
         int result_z = values[2] / pooling_z;
 
-        if (result_x > 0 && result_y > 0 && result_z > 0) {
-            return false;
-        } else {
-            return true;
-        }
+	    return result_x <= 0 || result_y <= 0 || result_z <= 0;
     }
 }

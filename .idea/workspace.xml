@@ -4,17 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="구조도 수정2">
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="ModelErrors toString 추가">
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorCheck.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrors.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrors.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/DimensionError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/DimensionError.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ModelError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ModelError.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ValueError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ValueError.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrorType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrorType.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,6 +53,13 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="UPDATE_TYPE" value="REBASE" />
@@ -93,7 +96,7 @@
     &quot;Gradle.blockintellisence [:net.bit41.blockintellisense.Main.main()].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.Main.main()].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.blockintellisense [build].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.blockintellisense [build].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense 빌드.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
@@ -120,11 +123,10 @@
       <recent name="E:\source\bit\Project\BitFinalProject\blockintellisense\images" />
     </key>
   </component>
-  <component name="RunManager" selected="애플리케이션.지금이니">
-    <configuration name="지금이니" type="Application" factoryName="Application" temporary="true">
-      <option name="ALTERNATIVE_JRE_PATH" value="azul-21" />
+  <component name="RunManager" selected="애플리케이션.지금이니!">
+    <configuration name="지금이니!" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="net.bit41.blockintellisense.zTestMain" />
-      <module name="blockintellisense.main" />
+      <module name="net.bit41.blockintellisense.main" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="net.bit41.blockintellisense.*" />
@@ -159,12 +161,12 @@
     </configuration>
     <list>
       <item itemvalue="Gradle.blockintellisense [build]" />
-      <item itemvalue="애플리케이션.지금이니" />
+      <item itemvalue="애플리케이션.지금이니!" />
     </list>
     <recent_temporary>
       <list>
+        <item itemvalue="애플리케이션.지금이니!" />
         <item itemvalue="Gradle.blockintellisense [build]" />
-        <item itemvalue="애플리케이션.지금이니" />
       </list>
     </recent_temporary>
   </component>
@@ -219,7 +221,15 @@
       <option name="project" value="LOCAL" />
       <updated>1752296015380</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="ModelErrors toString 추가">
+      <option name="closed" value="true" />
+      <created>1752449544550</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1752449544550</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -241,7 +251,8 @@
     <MESSAGE value="전체적인 캡슐화 수정 및 정리" />
     <MESSAGE value="구조도 수정" />
     <MESSAGE value="구조도 수정2" />
-    <option name="LAST_COMMIT_MESSAGE" value="구조도 수정2" />
+    <MESSAGE value="ModelErrors toString 추가" />
+    <option name="LAST_COMMIT_MESSAGE" value="ModelErrors toString 추가" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

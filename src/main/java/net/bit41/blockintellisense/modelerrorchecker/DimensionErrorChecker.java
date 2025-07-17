@@ -1,5 +1,7 @@
 package net.bit41.blockintellisense.modelerrorchecker;
 
+import net.bit41.blockdata.modeldto.InputConfig;
+import net.bit41.blockdata.modeldto.ModelConfig;
 import net.bit41.blockintellisense.LayerDimensionType;
 import net.bit41.blockintellisense.modelerror.DimensionError;
 import net.bit41.blockintellisense.modelerror.ModelError;
@@ -12,16 +14,28 @@ import java.util.List;
 
 public class DimensionErrorChecker extends ModelErrorChecker {
 	private final List<LayerConfig> layers;
+	private final List<InputConfig> inputs;
 
 
-	public DimensionErrorChecker(List<LayerConfig> layers, List<String> Codelines){
-		this.layers = layers;
+	public DimensionErrorChecker(ModelConfig modelConfig, List<String> Codelines){
+		this.layers = modelConfig.layers;
+		this.inputs = modelConfig.inputs;
 		super.Codelines = Codelines;
 	}
 
 	@Override
 	public List<ModelError> check() {
 		List<ModelError> mes = new ArrayList<>();
+		String[] inputshape;
+		for(String line : Codelines){
+			if(line.contains("layer.Input(")){
+				inputshape = line
+						.substring("input_layer = layers.Input(shape=".length())
+						.replace("(" , "")
+						.replace(")","")
+						.split(",");
+			}
+		}
 
 		for (int i = 0; i < layers.size() - 1; i++) {
 

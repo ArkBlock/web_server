@@ -23,8 +23,8 @@ public class ErrorManager {
 	}
 
 	public ModelErrors errorCheck() throws JsonProcessingException {
-		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig.layers, codelines);
-		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig.layers, codelines);
+		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig, codelines);
+		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig, codelines);
 
 		errors.addAll(dimensionEC.check());
 		errors.addAll(valueEC.check());
