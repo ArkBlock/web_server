@@ -26,8 +26,14 @@ public record ErrorResponse(
             case ApiDatasetNotFoundException ex:
                 data.put("id", ex.getId());
                 break;
+            case ApiDatasetNotUploadedException ex:
+                data.put("id", ex.getId());
+                break;
             case ApiJsonParsingException ex:
                 data.put("location", ex.getLocation());
+                break;
+            case ApiModelNotFoundException ex:
+                data.put("id", ex.getId());
                 break;
             case ApiProjectNotFoundException ex:
                 data.put("id", ex.getId());

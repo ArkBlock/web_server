@@ -80,6 +80,16 @@ public class ApiServerConfig {
     }
 
     @Bean
+    public GroupedOpenApi openApiGroupV1Model() {
+        return GroupedOpenApi.builder()
+                .group("models")
+                .addOpenApiCustomizer(openApi -> openApi.info(new Info().title("모델 관련 API")))
+                .packagesToScan("net.bit41.apiserver.controller.v1")
+                .pathsToMatch("/v1/models/**")
+                .build();
+    }
+
+    @Bean
     public GroupedOpenApi openApiGroupV1Project() {
         return GroupedOpenApi.builder()
                 .group("projects")
