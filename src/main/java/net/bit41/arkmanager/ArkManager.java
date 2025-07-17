@@ -52,7 +52,7 @@ public class ArkManager {
 		return new ModelCode(stringBuilder.toString(), CodeLang.Keras);
 	}
 	public ModelErrors getModelErrors(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
-		var errorManager = new ErrorManager(modelConfig);
+		var errorManager = new ErrorManager(modelConfig , getClientModelCode(modelConfig , codeLang).getCode());
 		return errorManager.errorCheck();
 	}
 }
