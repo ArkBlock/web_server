@@ -26,22 +26,25 @@ public class DimensionErrorChecker extends ModelErrorChecker {
 	@Override
 	public List<ModelError> check() {
 		List<ModelError> mes = new ArrayList<>();
-		String[] inputshape;
-		for(String line : Codelines){
-			if(line.contains("layer.Input(")){
-				inputshape = line
-						.substring("input_layer = layers.Input(shape=".length())
-						.replace("(" , "")
-						.replace(")","")
-						.split(",");
-			}
-		}
+
+		InputConfig inputConfig = inputs.getFirst();
+
+		System.out.println(inputConfig.id);
+		System.out.println(inputConfig.type.toString());
+		System.out.println(inputConfig.next_ids.toString());
+
+		//switch (DataName){
+		//	case "mnist" : case "fashionMnist" : dimension = 2;
+		//	case "cifar10" : dimension = 4;
+		//}
 
 		for (int i = 0; i < layers.size() - 1; i++) {
+			InputConfig input = new InputConfig();
+
 
 			int next_inputdim = LayerDimensionType.typeToDimensionType(layers.get(i+1).type).input_Dim();
 			int cur_outputdim = LayerDimensionType.typeToDimensionType(layers.get(i).type).output_Dim();
-			if(next_inputdim != 0) {
+			if(next_inputdim != 0 || cur_outputdim != 0) {
 				if(cur_outputdim!= next_inputdim){
 					mes.add(new DimensionError(
 							layers.get(i).id,

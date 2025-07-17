@@ -11,7 +11,7 @@ public enum LayerDimensionType{
 
 	// 차원 변경 없는 Point-wise 연산: 가변 차원 유지
 	@JsonProperty("activation") Activation(),
-	@JsonProperty("dropout") Dropout(),
+	@JsonProperty("dropout") Dropout(0,0),
 	@JsonProperty("masking") Masking(),
 	@JsonProperty("identity") Identity(),
 
