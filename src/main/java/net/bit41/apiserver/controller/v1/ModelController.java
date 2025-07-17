@@ -22,7 +22,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/v1/models")
-@Tag(name = "datasets", description = "학습 모델 관련 API입니다.")
+@Tag(name = "models", description = "학습 모델 관련 API입니다.")
 @Slf4j
 @RequiredArgsConstructor
 @Transactional
