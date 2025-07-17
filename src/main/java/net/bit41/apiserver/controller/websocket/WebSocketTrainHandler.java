@@ -3,6 +3,7 @@ package net.bit41.apiserver.controller.websocket;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.dto.websocket.*;
 import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
 import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
@@ -33,6 +34,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @RequiredArgsConstructor
 public class WebSocketTrainHandler extends TextWebSocketHandler {
 
+    private final AppProps appProps;
     private final ArkManager arkManager;
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
@@ -144,7 +146,12 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         }
 
         // Init CodeRunner
-        var runner = new CodeRunner(fileManager, code, datasetPaths);
+        var runner = new CodeRunner(
+                fileManager,
+                appProps.getDocker().getImages().getAiTrainImage(),
+                code,
+                datasetPaths
+        );
         runner.init();
 
         // Init the UNIX socket for container communication.

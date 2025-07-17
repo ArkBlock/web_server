@@ -17,5 +17,8 @@ public class AppProps {
     private AppCorsProps cors;
 
     @NestedConfigurationProperty
+    private AppDockerProps docker;
+
+    @NestedConfigurationProperty
     private AppS3Props s3;
 }

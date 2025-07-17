@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.dto.test.TestRunRequest;
 import net.bit41.apiserver.dto.test.TestRunResponse;
 import net.bit41.apiserver.manager.FileManager;
@@ -23,6 +24,7 @@ import java.util.Collections;
 @RequiredArgsConstructor
 public class TestController {
 
+    private final AppProps appProps;
     private final ArkManager arkManager;
     private final FileManager fileManager;
 
@@ -58,7 +60,12 @@ public class TestController {
     public TestRunResponse run(@RequestBody TestRunRequest body) throws Exception {
         var code = arkManager.getTrainModelCode(body.project(), body.codeLang());
 
-        var runner = new CodeRunner(fileManager, code, Collections.emptyMap());
+        var runner = new CodeRunner(
+                fileManager,
+                appProps.getDocker().getImages().getAiTrainImage(),
+                code,
+                Collections.emptyMap()
+        );
         runner.init();
 
         var result = runner.run();

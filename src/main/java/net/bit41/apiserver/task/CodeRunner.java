@@ -22,10 +22,9 @@ import java.util.UUID;
 @Getter
 @Slf4j
 public class CodeRunner {
-    public static final DockerImageName DOCKER_IMAGE_AI_TRAIN =
-            DockerImageName.parse("gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.4.0");
 
     private final UUID runId;
+    private final DockerImageName image;
     private final ModelCode code;
     private final Map<Integer, Path> datasetPaths;
 
@@ -35,13 +34,13 @@ public class CodeRunner {
     private final FileManager fileManager;
     private GenericContainer<?> container;
 
-    public CodeRunner(FileManager fileManager, ModelCode code, Map<Integer, Path> datasetPaths) {
+    public CodeRunner(FileManager fileManager, DockerImageName image, ModelCode code, Map<Integer, Path> datasetPaths) {
         this.fileManager = fileManager;
-
-        this.runId = UUID.randomUUID();
+        this.image = image;
         this.code = code;
         this.datasetPaths = datasetPaths;
 
+        this.runId = UUID.randomUUID();
         this.codePath = fileManager.getTmpCodePath(runId);
         this.sockPath = fileManager.getTmpCodeSockPath(runId);
     }
@@ -62,7 +61,7 @@ public class CodeRunner {
 
     public Container.ExecResult run() throws Exception {
         try {
-            container = new GenericContainer<>(DOCKER_IMAGE_AI_TRAIN);
+            container = new GenericContainer<>(image);
 
             // GPU runtime if available.
             try (var info = container.getDockerClient().infoCmd()) {
