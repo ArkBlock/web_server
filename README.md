@@ -22,3 +22,14 @@ BLOCKINTELLISENSE_DEPLOY_TOKEN=ExampleToken5678
 ## 구조도
 
 ![Diagram](./docs/Diagram.png)
+
+## 실행
+
+기본적으로 Docker 이미지로 배포되어 있기 때문에, 일반적인 Docker 실행 방식으로 실행할 수 있습니다.
+
+### 볼륨 바인딩
+
+Docker Daemon에 직접적으로 연결하여 수행하는 기능 및 유닉스 도메인 소켓을 호스트 서버와 공유하고 있기 때문에, 아래 주소를 볼륨 바인딩 작업해야 합니다.
+
+- `/var/run/docker.sock`: Docker Daemon 소켓 경로
+- `/tmp/arkblock-apiserver/`: API 서버에서 만든 컨테이너와 UNIX 소켓으로 통신하기 위한 공유 디렉터리입니다.
