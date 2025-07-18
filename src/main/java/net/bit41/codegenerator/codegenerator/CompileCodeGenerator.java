@@ -36,7 +36,7 @@ public class CompileCodeGenerator extends CodeGenerator {
         }
         super.code.workCode = String.format("""
                 
-                model = Model(inputs = input_layer, outputs = output_layer)
+                model = Model(inputs = input_layer , outputs = output_layer)
                 model.compile(
                     optimizer="%s",
                     loss="%s",

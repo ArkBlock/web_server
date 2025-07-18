@@ -61,19 +61,19 @@ public class LayerCodeGenerator extends CodeGenerator {
 		StringBuilder optionCode = new StringBuilder();
 		for(var opt : options.entrySet()){
 			switch (opt.getValue()) {
-				case Integer i -> optionCode.append(String.format("%s=%d,", opt.getKey(), (int) opt.getValue()));
-				case String s -> optionCode.append(String.format("%s=\"%s\",", opt.getKey(), s));
-				case Float v -> optionCode.append(String.format("%s=%f,", opt.getKey(), v));
-				case Boolean b ->optionCode.append(String.format("%s=%s,",opt.getKey(),
+				case Integer i -> optionCode.append(String.format("%s=%d , ", opt.getKey(), (int) opt.getValue()));
+				case String s -> optionCode.append(String.format("%s=\"%s\" , ", opt.getKey(), s));
+				case Float v -> optionCode.append(String.format("%s=%f , ", opt.getKey(), v));
+				case Boolean b ->optionCode.append(String.format("%s=%s , ",opt.getKey(),
 						(b.toString().substring(0,1).toUpperCase()
 								+ b.toString().substring(1).toLowerCase())));
 				case List<?> objects ->
-						optionCode.append(String.format("%s=%s,", opt.getKey(), createOptionCode(objects)));
-				case null, default -> optionCode.append(",");
+						optionCode.append(String.format("%s=%s , ", opt.getKey(), createOptionCode(objects)));
+				case null, default -> optionCode.append(" , ");
 			}
 		}
 		if(!optionCode.isEmpty())
-			optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 1));
+			optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 3));
 		return optionCode.toString();
 	}
 
