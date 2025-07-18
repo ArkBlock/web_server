@@ -18,6 +18,7 @@ class ApiSender:
             )
         except Exception as err:
             eprint("Cannot connect to the ArkBlock UNIX socket:", err)
+            raise err
 
     def close(self):
         try:

@@ -78,6 +78,8 @@ public class CodeRunner {
                                                     .withCount(-1)
                                     )
                             ));
+                } else {
+                    log.warn("Docker nvidia runtime is not detected. The training will be run by CPU, so it might be slow.");
                 }
             }
 
