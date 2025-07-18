@@ -61,9 +61,9 @@ public class LayerCodeGenerator extends CodeGenerator {
 		StringBuilder optionCode = new StringBuilder();
 		for(var opt : options.entrySet()){
 			switch (opt.getValue()) {
-				case Integer i -> optionCode.append(String.format("%s=%d , ", opt.getKey(), (int) opt.getValue()));
 				case String s -> optionCode.append(String.format("%s=\"%s\" , ", opt.getKey(), s));
-				case Float v -> optionCode.append(String.format("%s=%f , ", opt.getKey(), v));
+				case Double d -> optionCode.append(String.format("%s=%f , ", opt.getKey(), d));
+				case Integer i -> optionCode.append(String.format("%s=%d , ", opt.getKey(), i));
 				case Boolean b ->optionCode.append(String.format("%s=%s , ",opt.getKey(),
 						(b.toString().substring(0,1).toUpperCase()
 								+ b.toString().substring(1).toLowerCase())));

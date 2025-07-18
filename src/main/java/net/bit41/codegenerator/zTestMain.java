@@ -30,7 +30,7 @@ public class zTestMain {
                                  "id": 2,
                                  "type": "dense",
                                  "options": {
-                                     "units": 10,
+                                     "units": 0.1,
                                      "activation": "relu"
                                  },
                                  "next_ids": [
