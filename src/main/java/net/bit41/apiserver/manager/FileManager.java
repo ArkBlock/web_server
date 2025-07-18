@@ -15,6 +15,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.zip.ZipEntry;
@@ -27,6 +28,14 @@ public class FileManager {
     public static final Path APP_RUN_DIR = Path.of(System.getProperty("user.dir"), "run");
     public static final Path APP_RUN_TMP_DIR = APP_RUN_DIR.resolve("tmp");
     public static final Path APP_TMP_DIR = Path.of("/tmp", "arkblock-apiserver");
+    
+    public static final List<String> ASSETS_MODULES = List.of(
+            "api_sender.py",
+            "callback.py",
+            "optimizer_api_sender.py",
+            "train_api_sender.py",
+            "util.py"
+    );
 
     private final AppProps appProps;
     private final ResourceLoader resourceLoader;
@@ -60,8 +69,9 @@ public class FileManager {
     public void init() {
         APP_RUN_TMP_DIR.resolve("dataset").toFile().mkdirs();
         getTmpPythonModulePath().toFile().mkdirs();
-        saveResource("assets/api_sender.py", getTmpPythonModulePath().resolve("api_sender.py"));
-        saveResource("assets/callback.py", getTmpPythonModulePath().resolve("callback.py"));
+        for (var name : ASSETS_MODULES) {
+            saveResource(String.format("assets/modules/%s", name), getTmpPythonModulePath().resolve(name));
+        }
 
         APP_TMP_DIR.toFile().mkdirs();
     }
