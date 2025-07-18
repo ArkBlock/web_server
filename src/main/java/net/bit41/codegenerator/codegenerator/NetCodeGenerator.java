@@ -18,9 +18,9 @@ public class NetCodeGenerator extends CodeGenerator{
 	private void createNetCode(boolean isNet){
 		if(!isNet) {
 			super.code.importCode = """
-					from modules.api_sender import ApiSender
+					from modules.train_api_sender import TrainApiSender
 					
-					sender = ApiSender()
+					sender = TrainApiSender()
 					
 					""";
 			super.code.workCode = """
