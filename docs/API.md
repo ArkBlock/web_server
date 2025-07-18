@@ -1,6 +1,6 @@
-# Bit41 API Server API 문서
+# ArkBlock API Server API 문서
 
-프론트엔드 ⇄ API 서버 통신 API 문서입니다.
+ArkBlock 프론트엔드 ⇄ ArkBlock API 서버 통신 API 문서입니다.
 
 ## REST API
 

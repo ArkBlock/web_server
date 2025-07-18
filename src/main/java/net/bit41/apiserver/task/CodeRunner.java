@@ -96,7 +96,7 @@ public class CodeRunner {
                     // UNIX socket for internal communication
                     .withFileSystemBind(
                             sockPath.toString(),
-                            "/var/run/bit41.sock",
+                            "/var/run/arkblock.sock",
                             BindMode.READ_WRITE
                     );
 

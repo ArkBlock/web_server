@@ -9,11 +9,11 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         property = "id"
 )
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = InTrainProgressInitPacket.class, name = "ProgressInit"),
-        @JsonSubTypes.Type(value = InTrainProgressBatchPacket.class, name = "ProgressBatch"),
-        @JsonSubTypes.Type(value = InTrainProgressEpochPacket.class, name = "ProgressEpoch"),
+        @JsonSubTypes.Type(value = InTrainProgressInitPacket.class, name = "PROGRESS_INIT"),
+        @JsonSubTypes.Type(value = InTrainProgressBatchPacket.class, name = "PROGRESS_BATCH"),
+        @JsonSubTypes.Type(value = InTrainProgressEpochPacket.class, name = "PROGRESS_EPOCH"),
 
-        @JsonSubTypes.Type(value = InTrainEndPacket.class, name = "End")
+        @JsonSubTypes.Type(value = InTrainEndPacket.class, name = "END")
 })
 public interface InTrainPacket {
     InTrainPacketId getId();
