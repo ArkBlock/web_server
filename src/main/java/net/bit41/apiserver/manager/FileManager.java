@@ -26,7 +26,7 @@ import java.util.zip.ZipInputStream;
 public class FileManager {
     public static final Path APP_RUN_DIR = Path.of(System.getProperty("user.dir"), "run");
     public static final Path APP_RUN_TMP_DIR = APP_RUN_DIR.resolve("tmp");
-    public static final Path APP_TMP_DIR = Path.of("/tmp", "arkblock-apiserver");
+    public static final Path APP_TMP_DIR = Path.of("/tmp", "arkblock-api");
 
     private final AppProps appProps;
     private final ResourceLoader resourceLoader;
