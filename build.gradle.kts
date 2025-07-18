@@ -18,10 +18,24 @@ repositories {
             create("header", HttpHeaderAuthentication::class)
         }
     }
+
+    maven {
+        name = "GitLab Registry CodeGenerator"
+        url = uri("https://gitlab.bit41.net/api/v4/projects/8/packages/maven")
+        credentials(HttpHeaderCredentials::class) {
+            name = "Deploy-Token"
+            value = env.fetchOrNull("PACKAGE_READ_TOKEN")
+        }
+        authentication {
+            create("header", HttpHeaderAuthentication::class)
+        }
+    }
 }
 
 dependencies {
-    implementation("net.bit41:blockdata:0.1.0-20250710.072218-2")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
+    implementation("net.bit41:blockdata:0.1.0-20250715.074650-5")
+    implementation("net.bit41:codegenerator:0.1.0-20250712.085916-17")
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
