@@ -18,7 +18,7 @@ public class ArkManager {
 
 	public ModelCode getClientModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
-		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst().type);
+		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst());
 		var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
 
 		BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
@@ -36,7 +36,7 @@ public class ArkManager {
 	}
 	public ModelCode getTrainModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
-		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst().type);
+		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst());
 		var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
 
 		BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
