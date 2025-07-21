@@ -46,6 +46,9 @@ public class CustomPreprocessor extends Preprocesser {
 				
 				test_data = np.concatenate(X_test, axis=0)
 				test_label = np.concatenate(y_test, axis=0)
+				
+				input_layer = layers.Input(shape=(32, 32, 3))
+				
 				""" , inputId, inputId);
 	}
 }
