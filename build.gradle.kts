@@ -69,7 +69,7 @@ dependencies {
     implementation("net.bit41:blockdata:0.1.0-20250717.004426-9")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
     implementation("net.bit41:blockintellisense:0.1.0-20250717.114451-19")
-    implementation("net.bit41:blockpreprocessor:0.1.0-20250721.012610-11")
+    implementation("net.bit41:blockpreprocessor:0.1.0-20250721.013517-12")
     implementation("net.bit41:codegenerator:0.1.0-20250718.055859-26")
 
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
