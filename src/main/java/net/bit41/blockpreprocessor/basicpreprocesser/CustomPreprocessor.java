@@ -16,6 +16,7 @@ public class CustomPreprocessor extends Preprocesser {
 	void preprocessing() {
 		super.importCode = """
 				from keras.utils import image_dataset_from_directory
+				import numpy as np
 				""";
 		super.workCode = String.format("""
 				train_ds = image_dataset_from_directory(
