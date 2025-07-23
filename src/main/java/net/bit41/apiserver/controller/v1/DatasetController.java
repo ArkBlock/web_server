@@ -1,6 +1,11 @@
 package net.bit41.apiserver.controller.v1;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.transaction.Transactional;
@@ -51,6 +56,9 @@ public class DatasetController {
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(array = @ArraySchema(schema = @Schema(implementation = DatasetResponse.class))))
+    })
     public List<DatasetResponse> getDatasets(@AuthenticationPrincipal ApiUserDetails user) {
         var datasets = datasetRepository.findAllByUser(user.getUser());
 
@@ -70,6 +78,9 @@ public class DatasetController {
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = DatasetResponse.class)))
+    })
     public DatasetResponse getDataset(
             @AuthenticationPrincipal ApiUserDetails user,
             @PathVariable UUID id
@@ -90,6 +101,9 @@ public class DatasetController {
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
+    })
     public void updateDataset(
             @AuthenticationPrincipal ApiUserDetails user,
             @PathVariable UUID id,
@@ -115,6 +129,9 @@ public class DatasetController {
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
+    })
     public void deleteDataset(
             @AuthenticationPrincipal ApiUserDetails user,
             @PathVariable UUID id
@@ -138,11 +155,14 @@ public class DatasetController {
             produces = "application/json"
     )
     @Operation(
-            summary = "데이터셋 업로드를 시작하기 위한 Upload ID 및 파일 서버 연결 정보를 제공합니다.",
-            description = "데이터셋 업로드를 시작하기 위한 Upload ID 및 파일 서버 연결 정보를 제공합니다. 업로드, 업로드 완료, 업로드 중단시 Upload ID가 필수적으로 필요하니, 클라이언트는 저장해야 합니다.",
+            summary = "데이터셋 업로드를 시작하기 위한 데이터셋 ID 정보를 제공합니다.",
+            description = "데이터셋 업로드를 시작하기 위한 데이터셋 ID 정보를 제공합니다. 업로드, 업로드 완료, 업로드 중단시 데이터셋 ID가 필수적으로 필요하니, 클라이언트는 저장해야 합니다.",
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = DatasetUploadInitResponse.class)))
+    })
     public DatasetUploadInitResponse uploadInit(
             @AuthenticationPrincipal ApiUserDetails user,
             @RequestBody @Valid DatasetUploadInitRequest body
@@ -177,10 +197,13 @@ public class DatasetController {
     )
     @Operation(
             summary = "데이터셋 파일 업로드를 위한 Presigned URL을 발급 받습니다.",
-            description = "데이터셋 파일 업로드를 위한 Presigned URL을 발급 받습니다. Upload ID가 필수적입니다.",
+            description = "데이터셋 파일 업로드를 위한 Presigned URL을 발급 받습니다. 데이터셋 ID가 필수적입니다.",
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = DatasetUploadPresignResponse.class)))
+    })
     public DatasetUploadPresignResponse uploadPresign(
             @AuthenticationPrincipal ApiUserDetails user,
             @RequestBody @Valid DatasetUploadPresignRequest body
@@ -216,10 +239,13 @@ public class DatasetController {
     )
     @Operation(
             summary = "데이터셋 파일 업로드를 완전히 완료했을 때, 파일 서버의 파일 조각을 완성합니다.",
-            description = "데이터셋 파일 업로드를 완전히 완료했을 때, 파일 서버의 파일 조각을 완성합니다. Upload ID가 필수적입니다.",
+            description = "데이터셋 파일 업로드를 완전히 완료했을 때, 파일 서버의 파일 조각을 완성합니다. 데이터셋 ID가 필수적입니다.",
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
+    })
     public void uploadComplete(
             @AuthenticationPrincipal ApiUserDetails user,
             @RequestBody @Valid DatasetUploadCompleteRequest body
@@ -259,10 +285,13 @@ public class DatasetController {
     )
     @Operation(
             summary = "데이터셋 업로드를 시작했는데, 업로드를 중간에 취소하고 정리할 사용합니다.",
-            description = "데이터셋 업로드를 시작했는데, 업로드를 중간에 취소하고 정리할 때 사용합니다. Upload ID가 필수적입니다.",
+            description = "데이터셋 업로드를 시작했는데, 업로드를 중간에 취소하고 정리할 때 사용합니다. 데이터셋 ID가 필수적입니다.",
             tags = {"datasets"},
             security = {@SecurityRequirement(name = "securityCookie")}
     )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content)
+    })
     public void uploadAbort(
             @AuthenticationPrincipal ApiUserDetails user,
             @RequestBody @Valid DatasetUploadAbortRequest body
