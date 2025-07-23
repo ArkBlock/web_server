@@ -68,7 +68,7 @@ public class TrainController {
         return TrainErrorResponse.fromModelErrors(errors);
     }
 
-    @GetMapping(
+    @PostMapping(
             path = "/optimize",
             produces = MediaType.TEXT_EVENT_STREAM_VALUE
     )
