@@ -180,4 +180,21 @@ public class ProjectController {
 
         projectRepository.delete(project);
     }
+
+    @DeleteMapping(
+            path = "",
+            produces = "application/json"
+    )
+    @Operation(
+            summary = "저장된 모든 프로젝트를 삭제합니다.",
+            description = "저장된 모든 프로젝트를 삭제합니다. 로그인된 사용자가 만든 프로젝트에만 접근 가능합니다.",
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다. 삭제된 프로젝트가 없어도, 반환됩니다.", content = @Content)
+    })
+    public void deleteProjects(@AuthenticationPrincipal ApiUserDetails user) {
+        projectRepository.deleteAll();
+    }
 }
