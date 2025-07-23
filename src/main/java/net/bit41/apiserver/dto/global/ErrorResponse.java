@@ -41,14 +41,17 @@ public record ErrorResponse(
             case ApiUserEmailNotFoundException ex:
                 data.put("email", ex.getEmail());
                 break;
-            case ApiUserEmailUsed ex:
+            case ApiUserEmailUsedException ex:
                 data.put("email", ex.getEmail());
                 break;
             case ApiUserNotFoundException ex:
                 data.put("id", ex.getId());
                 break;
-            case ApiUserUsernameUsed ex:
+            case ApiUserUsernameUsedException ex:
                 data.put("username", ex.getUsername());
+                break;
+            case ApiMethodNotAllowedException ex:
+                data.put("method", ex.getMethod());
                 break;
             default:
                 break;

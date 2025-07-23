@@ -84,6 +84,11 @@ ArkBlock 프론트엔드 ⇄ ArkBlock API 서버 통신 API 문서입니다.
 - `MODEL_NOT_FOUND`: 모델 고유 아이디로 찾을 수 없을 때 발생합니다.
   - `id`: 모델 아이디입니다.
 
+###### 405
+
+- `METHOD_NOT_ALLOWED`: 허용되지 않은 HTTP 메서드입니다.
+  - `method`: HTTP 메서드입니다.
+
 ###### 500
 
 - `INTERNAL_SERVER`: 예상치 못한 내부적인 서버 오류입니다.

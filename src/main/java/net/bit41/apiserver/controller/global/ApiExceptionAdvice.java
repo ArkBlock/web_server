@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -69,6 +70,14 @@ public class ApiExceptionAdvice {
     @ExceptionHandler({S3Exception.class})
     public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final S3Exception ex) {
         var apiEx = new ApiS3Exception();
+        var err = ErrorResponse.fromApiException(apiEx);
+
+        return ResponseEntity.status(apiEx.getStatus()).body(err);
+    }
+
+    @ExceptionHandler({HttpRequestMethodNotSupportedException.class})
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final HttpRequestMethodNotSupportedException ex) {
+        var apiEx = new ApiMethodNotAllowedException(ex.getMethod());
         var err = ErrorResponse.fromApiException(apiEx);
 
         return ResponseEntity.status(apiEx.getStatus()).body(err);

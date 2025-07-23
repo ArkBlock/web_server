@@ -6,16 +6,16 @@ import org.springframework.http.HttpStatus;
 @Getter
 public class ApiMethodNotAllowedException extends ApiException {
 
-    private final String email;
+    private final String method;
 
-    public ApiMethodNotAllowedException(String email) {
-        super(String.format("The user email \"%s\" is already used.", email));
+    public ApiMethodNotAllowedException(String method) {
+        super(String.format("The method \"%s\" is not allowed.", method));
 
-        this.email = email;
+        this.method = method;
     }
 
     @Override
     public HttpStatus getStatus() {
-        return HttpStatus.BAD_REQUEST;
+        return HttpStatus.METHOD_NOT_ALLOWED;
     }
 }

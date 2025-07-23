@@ -4,11 +4,11 @@ import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 @Getter
-public class ApiUserUsernameUsed extends ApiException {
+public class ApiUserUsernameUsedException extends ApiException {
 
     private final String username;
 
-    public ApiUserUsernameUsed(String username) {
+    public ApiUserUsernameUsedException(String username) {
         super(String.format("The user username \"%s\" is already used.", username));
 
         this.username = username;

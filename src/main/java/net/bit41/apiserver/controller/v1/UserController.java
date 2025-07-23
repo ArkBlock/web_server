@@ -16,9 +16,9 @@ import net.bit41.apiserver.dto.v1.user.CreateUserRequest;
 import net.bit41.apiserver.dto.v1.user.PublicUserResponse;
 import net.bit41.apiserver.dto.v1.user.UserResponse;
 import net.bit41.apiserver.entity.UserEntity;
-import net.bit41.apiserver.exception.ApiUserEmailUsed;
+import net.bit41.apiserver.exception.ApiUserEmailUsedException;
 import net.bit41.apiserver.exception.ApiUserNotFoundException;
-import net.bit41.apiserver.exception.ApiUserUsernameUsed;
+import net.bit41.apiserver.exception.ApiUserUsernameUsedException;
 import net.bit41.apiserver.repository.UserRepository;
 import net.bit41.apiserver.security.user.ApiUserDetails;
 import org.springframework.http.ResponseEntity;
@@ -83,12 +83,12 @@ public class UserController {
     ) throws URISyntaxException {
         var userEmail = userRepository.findByEmail(body.email());
         if (userEmail.isPresent()) {
-            throw new ApiUserEmailUsed(body.email());
+            throw new ApiUserEmailUsedException(body.email());
         }
 
         var userUsername = userRepository.findByUsername(body.username());
         if (userUsername.isPresent()) {
-            throw new ApiUserUsernameUsed(body.username());
+            throw new ApiUserUsernameUsedException(body.username());
         }
 
         var user = UserEntity.builder()
