@@ -12,4 +12,12 @@ public class BlockCode {
 		this.importCode = importCode;
 		this.workCode = workCode;
 	}
+
+	@Override
+	public String toString() {
+		return String.format("""
+				%s
+				%s
+				""" , importCode , workCode);
+	}
 }
