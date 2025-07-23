@@ -14,6 +14,7 @@ import net.bit41.apiserver.dto.v1.train.TrainCodeResponse;
 import net.bit41.apiserver.dto.v1.train.TrainErrorRequest;
 import net.bit41.apiserver.dto.v1.train.TrainErrorResponse;
 import net.bit41.arkmanager.ArkManager;
+import net.bit41.blockdata.modeldto.ModelConfig;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -62,5 +63,30 @@ public class TrainController {
         var errors = arkManager.getModelErrors(body.project(), body.codeLang());
 
         return TrainErrorResponse.fromModelErrors(errors);
+    }
+
+    @PostMapping(
+            path = "/optimize",
+            produces = "application/json"
+    )
+    @Operation(
+            summary = "[미구현, 임의 값으로 변경 중] 제공된 프로젝트를 최적화합니다.",
+            description = "[미구현, 임의 값으로 변경 중] 제공된 프로젝트를 최적화합니다. 최적화된 프로젝트를 응답합니다.",
+            tags = {"train"}
+    )
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = ModelConfig.class)))
+    })
+    public ModelConfig getError(@RequestBody ModelConfig body) throws JsonProcessingException {
+        // TODO: 최적화 기능 추가되면 적용
+        for (var layer : body.layers) {
+            for (var opt : layer.options.entrySet()) {
+                if (opt.getValue() instanceof Integer) {
+                    opt.setValue(java.util.concurrent.ThreadLocalRandom.current().nextInt(1_000));
+                }
+            }
+        }
+
+        return body;
     }
 }
