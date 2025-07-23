@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -51,6 +52,14 @@ public class ApiExceptionAdvice {
         var err = ErrorResponse.fromApiException(apiEx);
 
         return ResponseEntity.status(apiEx.getStatus()).body(err);
+    }
+
+    @ExceptionHandler({HttpMediaTypeNotAcceptableException.class})
+    public ResponseEntity<ErrorResponse> exceptionHandler(HttpServletRequest request, final HttpMediaTypeNotAcceptableException ex) {
+        var apiEx = new ApiBadRequestException(ex.getMessage());
+        var err = ErrorResponse.fromApiException(apiEx);
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
     }
 
     @ExceptionHandler({AuthenticationException.class})
