@@ -1,6 +1,6 @@
 package net.bit41.blockdata.modelgraph;
 
-import net.bit41.blockdata.modeldto.InputConfig;
+
 import net.bit41.blockdata.modeldto.LayerConfig;
 
 import java.util.ArrayList;
