@@ -1,6 +1,6 @@
-package net.bit41.apiserver.dto.websocket;
+package net.bit41.apiserver.dto.sse.optimize;
 
-public enum TrainPacketId {
+public enum OptimizePacketId {
     Init,
     InitAck,
 

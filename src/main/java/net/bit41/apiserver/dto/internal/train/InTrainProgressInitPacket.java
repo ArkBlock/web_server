@@ -1,4 +1,4 @@
-package net.bit41.apiserver.dto.internal;
+package net.bit41.apiserver.dto.internal.train;
 
 import lombok.*;
 

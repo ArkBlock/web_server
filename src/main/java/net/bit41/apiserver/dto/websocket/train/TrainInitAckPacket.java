@@ -1,4 +1,4 @@
-package net.bit41.apiserver.dto.websocket;
+package net.bit41.apiserver.dto.websocket.train;
 
 import lombok.*;
 import net.bit41.blockdata.CodeLang;

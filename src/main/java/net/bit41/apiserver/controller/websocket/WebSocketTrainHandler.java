@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
-import net.bit41.apiserver.dto.websocket.*;
+import net.bit41.apiserver.dto.websocket.train.*;
 import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
 import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
 import net.bit41.apiserver.manager.FileManager;
@@ -149,7 +149,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         var runner = new CodeRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
-                code,
+                code.getCode(),
                 datasetPaths
         );
         runner.init();
@@ -170,7 +170,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         sessionDataMap.put(session.getId(), sessionData);
 
         // Run the code.
-        var task = CompletableFuture.supplyAsync(() -> {
+        var runTask = CompletableFuture.supplyAsync(() -> {
             try {
                 return runner.run();
             } catch (Exception ex) {
@@ -186,7 +186,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                 return null;
             }
         }, taskExecutor);
-        sessionData.setRunTask(task);
+        sessionData.setRunTask(runTask);
 
         // The handler for internal socket.
         var sockTask = CompletableFuture.runAsync(new InTrainSocketRunnable(
@@ -200,7 +200,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         sessionData.setRunSockTask(sockTask);
 
         // The handler to close websocket.
-        CompletableFuture.allOf(task, sockTask).thenAccept((result) -> {
+        CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
             log.info("The websocket train connection({}) tasks are completed!", session.getRemoteAddress());
 
             try {

@@ -1,0 +1,20 @@
+package net.bit41.apiserver.dto.sse.optimize;
+
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "id"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = OptimizeInitAckPacket.class, name = "InitAck"),
+
+        @JsonSubTypes.Type(value = OptimizeEndAckPacket.class, name = "EndAck"),
+
+        @JsonSubTypes.Type(value = OptimizeRuntimeErrorAckPacket.class, name = "RuntimeErrorAck")
+})
+public interface OptimizePacket {
+    OptimizePacketId getId();
+}

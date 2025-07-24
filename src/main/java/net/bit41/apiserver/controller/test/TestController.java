@@ -63,7 +63,7 @@ public class TestController {
         var runner = new CodeRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
-                code,
+                code.getCode(),
                 Collections.emptyMap()
         );
         runner.init();

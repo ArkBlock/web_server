@@ -1,30 +1,23 @@
 package net.bit41.apiserver.task;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.controller.websocket.WebSocketSessionData;
-import net.bit41.apiserver.dto.internal.*;
-import net.bit41.apiserver.dto.websocket.TrainEndAckPacket;
-import net.bit41.apiserver.dto.websocket.TrainPacket;
-import net.bit41.apiserver.dto.websocket.TrainProgressAckPacket;
+import net.bit41.apiserver.dto.internal.train.*;
+import net.bit41.apiserver.dto.websocket.train.TrainEndAckPacket;
+import net.bit41.apiserver.dto.websocket.train.TrainPacket;
+import net.bit41.apiserver.dto.websocket.train.TrainProgressAckPacket;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
-import java.nio.channels.SocketChannel;
 import java.util.Arrays;
 import java.util.UUID;
 
-@RequiredArgsConstructor
 @Slf4j
-public class InTrainSocketRunnable implements Runnable {
+public class InTrainSocketRunnable extends AbstractInSocketRunnable {
 
-    private final UnixSocketManager unixSocketManager;
-    private final ObjectMapper mapper;
-
-    private final UUID runId;
     private final WebSocketSession session;
     private final WebSocketSessionData sessionData;
     private final long progressMinInterval;
@@ -42,37 +35,34 @@ public class InTrainSocketRunnable implements Runnable {
     private Float[] valLoss;
     private Float[] valAcc;
 
-    @Override
-    public void run() {
-        try (SocketChannel sock = unixSocketManager.accept(runId)) {
-            sockLoop:
-            while (session.isOpen()) {
-                var rawPacket = unixSocketManager.readInternalRunPacket(sock);
-                if (rawPacket == null)
-                    break;
+    public InTrainSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, WebSocketSession session, WebSocketSessionData sessionData, long progressMinInterval) {
+        super(unixSocketManager, mapper, runId);
 
-                var inPacket = mapper.readValue(rawPacket, InTrainPacket.class);
-                log.debug("The internal run packet is received: {}", inPacket);
-
-                switch (inPacket.getId()) {
-                    case ProgressInit -> handleInProgressInitPacket(session, (InTrainProgressInitPacket) inPacket);
-                    case ProgressBatch -> handleInProgressBatchPacket(session, (InTrainProgressBatchPacket) inPacket);
-                    case ProgressEpoch -> handleInProgressEpochPacket(session, (InTrainProgressEpochPacket) inPacket);
-                    case End -> {
-                        handleInEndPacket(session, (InTrainEndPacket) inPacket);
-                        // Close the socket.
-                        break sockLoop;
-                    }
-                }
-            }
-        } catch (Exception ex) {
-            log.error("The error is occurred in the internal socket!", ex);
-        } finally {
-            unixSocketManager.close(runId);
-        }
+        this.session = session;
+        this.sessionData = sessionData;
+        this.progressMinInterval = progressMinInterval;
     }
 
-    private void handleInProgressInitPacket(WebSocketSession session, InTrainProgressInitPacket packet) throws IOException {
+    @Override
+    protected boolean handleRawPacket(String rawPacket) throws IOException {
+        var inPacket = mapper.readValue(rawPacket, InTrainPacket.class);
+        log.debug("The internal train packet is received: {}", inPacket);
+
+        switch (inPacket.getId()) {
+            case ProgressInit -> handleInProgressInitPacket((InTrainProgressInitPacket) inPacket);
+            case ProgressBatch -> handleInProgressBatchPacket((InTrainProgressBatchPacket) inPacket);
+            case ProgressEpoch -> handleInProgressEpochPacket((InTrainProgressEpochPacket) inPacket);
+            case End -> {
+                handleInEndPacket((InTrainEndPacket) inPacket);
+                // Close the socket.
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private void handleInProgressInitPacket(InTrainProgressInitPacket packet) throws IOException {
         totalEpochs = packet.getTotalEpochs();
         epochTotalDurations = new Integer[totalEpochs];
         batchPerDuration = new Integer[totalEpochs];
@@ -84,7 +74,7 @@ public class InTrainSocketRunnable implements Runnable {
         valAcc = new Float[totalEpochs];
     }
 
-    private void handleInProgressBatchPacket(WebSocketSession session, InTrainProgressBatchPacket packet) throws IOException {
+    private void handleInProgressBatchPacket(InTrainProgressBatchPacket packet) throws IOException {
         batches[epoch - 1] = packet.getBatch();
         epochTotalDurations[epoch - 1] = packet.getEpochTotalDuration();
         batchPerDuration[epoch - 1] = packet.getBatchPerDuration();
@@ -104,10 +94,10 @@ public class InTrainSocketRunnable implements Runnable {
                 .valAcc(Arrays.asList(valAcc))
                 .build();
 
-        sendWebSocketProgressPacket(session, wsPacket);
+        sendWebSocketProgressPacket(wsPacket);
     }
 
-    private void handleInProgressEpochPacket(WebSocketSession session, InTrainProgressEpochPacket packet) throws IOException {
+    private void handleInProgressEpochPacket(InTrainProgressEpochPacket packet) throws IOException {
         epoch = packet.getEpoch();
         valLoss[epoch - 1] = packet.getValLoss();
         valAcc[epoch - 1] = packet.getValAcc();
@@ -125,10 +115,10 @@ public class InTrainSocketRunnable implements Runnable {
                 .valAcc(Arrays.asList(valAcc))
                 .build();
 
-        sendWebSocketProgressPacket(session, wsPacket);
+        sendWebSocketProgressPacket(wsPacket);
     }
 
-    private void handleInEndPacket(WebSocketSession session, InTrainEndPacket packet) throws IOException {
+    private void handleInEndPacket(InTrainEndPacket packet) throws IOException {
         var wsPacket = TrainEndAckPacket.builder()
                 .duration(System.currentTimeMillis() - sessionData.getStartTime())
 
@@ -139,18 +129,18 @@ public class InTrainSocketRunnable implements Runnable {
 
                 .build();
 
-        sendWebSocketPacket(session, wsPacket);
+        sendWebSocketPacket(wsPacket);
     }
 
-    private void sendWebSocketPacket(WebSocketSession session, TrainPacket packet) throws IOException {
-        if (!session.isOpen())
+    private void sendWebSocketPacket(TrainPacket packet) throws IOException {
+        if (!isExternalSocketOpen())
             return;
 
         session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
     }
 
-    private void sendWebSocketProgressPacket(WebSocketSession session, TrainProgressAckPacket packet) throws IOException {
-        if (!session.isOpen())
+    private void sendWebSocketProgressPacket(TrainProgressAckPacket packet) throws IOException {
+        if (!isExternalSocketOpen())
             return;
 
         if (lastProgressSendTime > 0 && !packet.isLastBatch() && System.currentTimeMillis() - lastProgressSendTime < progressMinInterval)
@@ -158,5 +148,10 @@ public class InTrainSocketRunnable implements Runnable {
 
         session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
         lastProgressSendTime = System.currentTimeMillis();
+    }
+
+    @Override
+    public boolean isExternalSocketOpen() {
+        return session.isOpen();
     }
 }

@@ -1,26 +1,39 @@
 package net.bit41.apiserver.controller.v1;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.config.props.AppProps;
+import net.bit41.apiserver.dto.sse.optimize.OptimizeRuntimeErrorAckPacket;
 import net.bit41.apiserver.dto.v1.train.TrainCodeRequest;
 import net.bit41.apiserver.dto.v1.train.TrainCodeResponse;
 import net.bit41.apiserver.dto.v1.train.TrainErrorRequest;
 import net.bit41.apiserver.dto.v1.train.TrainErrorResponse;
+import net.bit41.apiserver.manager.FileManager;
+import net.bit41.apiserver.manager.UnixSocketManager;
+import net.bit41.apiserver.task.CodeRunner;
+import net.bit41.apiserver.task.InOptimizeSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.modeldto.ModelConfig;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.io.IOException;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/v1/train")
@@ -29,8 +42,12 @@ import java.io.IOException;
 @RequiredArgsConstructor
 public class TrainController {
 
+    private final AppProps appProps;
     private final ArkManager arkManager;
     private final TaskExecutor taskExecutor;
+    private final FileManager fileManager;
+    private final UnixSocketManager unixSocketManager;
+    private final ObjectMapper jsonMapper;
 
     @PostMapping(
             path = "/code",
@@ -80,30 +97,68 @@ public class TrainController {
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = ModelConfig.class)))
     })
-    public SseEmitter getOptimize(@RequestBody ModelConfig body) {
-        var res = new SseEmitter();
+    public SseEmitter getOptimize(@RequestBody ModelConfig body, HttpServletRequest request) throws IOException {
+        var emitter = new SseEmitter();
 
-        taskExecutor.execute(() -> {
+        // TODO: 최적화 기능 추가되면 적용
+        var runner = new CodeRunner(
+                fileManager,
+                appProps.getDocker().getImages().getAiTrainImage(),
+                String.format("""
+                        from modules.optimizer_api_sender import OptimizerApiSender
+                        import time
+                        
+                        sender = OptimizerApiSender()
+                        
+                        print('Hello, Optimizer!')
+                        sender.send_init()
+                        
+                        time.sleep(3)
+                        
+                        sender.send_end(%s)
+                        """.trim(), jsonMapper.writeValueAsString(body).replaceAll("null", "None")),
+                Map.of()
+        );
+        runner.init();
+
+        var serverChannel = unixSocketManager.init(runner.getRunId());
+
+        var runTask = CompletableFuture.runAsync(() -> {
             try {
-                // TODO: 최적화 기능 추가되면 적용
-                Thread.sleep(3_000L);
-
-                for (var layer : body.layers) {
-                    for (var opt : layer.options.entrySet()) {
-                        if (opt.getValue() instanceof Integer) {
-                            opt.setValue(java.util.concurrent.ThreadLocalRandom.current().nextInt(1_000));
-                        }
-                    }
+                runner.run();
+            } catch (Exception ex) {
+                var errAck = OptimizeRuntimeErrorAckPacket.builder()
+                        .message(ex.getLocalizedMessage())
+                        .build();
+                try {
+                    emitter.send(errAck, MediaType.APPLICATION_JSON);
+                } catch (IOException ignored) {
+                    // no-op
                 }
-
-                res.send(SseEmitter.event().data(body, MediaType.APPLICATION_JSON));
-
-                res.complete();
-            } catch (InterruptedException | IOException ex) {
-                res.completeWithError(ex);
             }
+        }, taskExecutor);
+
+        var sockTask = CompletableFuture.runAsync(new InOptimizeSocketRunnable(
+                unixSocketManager,
+                jsonMapper,
+                runner.getRunId(),
+                emitter
+        ));
+
+        CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
+            log.info("The SSE optimize connection({}) tasks are completed!", request.getRemoteAddr());
+
+            emitter.complete();
         });
 
-        return res;
+        emitter.onCompletion(() -> {
+            log.info("The SSE optimize connection({}) is completed. Closing the container.", request.getRemoteAddr());
+
+            runner.exit();
+            runTask.cancel(true);
+            sockTask.cancel(true);
+        });
+
+        return emitter;
     }
 }

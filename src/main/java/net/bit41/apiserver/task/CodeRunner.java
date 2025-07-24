@@ -5,7 +5,6 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.manager.FileManager;
-import net.bit41.blockdata.modelcode.ModelCode;
 import org.testcontainers.containers.BindMode;
 import org.testcontainers.containers.Container;
 import org.testcontainers.containers.GenericContainer;
@@ -25,7 +24,7 @@ public class CodeRunner {
 
     private final UUID runId;
     private final DockerImageName image;
-    private final ModelCode code;
+    private final String code;
     private final Map<Integer, Path> datasetPaths;
 
     private final Path codePath;
@@ -34,7 +33,7 @@ public class CodeRunner {
     private final FileManager fileManager;
     private GenericContainer<?> container;
 
-    public CodeRunner(FileManager fileManager, DockerImageName image, ModelCode code, Map<Integer, Path> datasetPaths) {
+    public CodeRunner(FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths) {
         this.fileManager = fileManager;
         this.image = image;
         this.code = code;
@@ -47,7 +46,7 @@ public class CodeRunner {
 
     public void init() {
         try (var writer = new FileWriter(codePath.toFile())) {
-            writer.write(code.getCode());
+            writer.write(code);
         } catch (Exception ex) {
             log.error("Failed to create the python code file.", ex);
         }
@@ -79,7 +78,7 @@ public class CodeRunner {
                                     )
                             ));
                 } else {
-                    log.warn("Docker nvidia runtime is not detected. The training will be run by CPU, so it might be slow.");
+                    log.warn("Docker nvidia runtime is not detected. The container will be run by CPU, so it might be slow.");
                 }
             }
 
@@ -89,7 +88,7 @@ public class CodeRunner {
                     // Python codes
                     .withCopyFileToContainer(
                             MountableFile.forHostPath(codePath),
-                            "/app/train.py"
+                            "/app/run.py"
                     )
                     .withCopyFileToContainer(
                             MountableFile.forHostPath(fileManager.getTmpPythonModulePath()),
@@ -118,7 +117,7 @@ public class CodeRunner {
                     .withSeparateOutputStreams();
             container.followOutput(logConsumer);
 
-            var result = container.execInContainer("python", "/app/train.py");
+            var result = container.execInContainer("python", "/app/run.py");
 
             log.debug("The container({}) is ended.", runId);
             log.debug("- Exit Code: {}", result.getExitCode());
@@ -126,7 +125,7 @@ public class CodeRunner {
             log.debug("- STDERR: {}", result.getStderr());
 
             if (result.getExitCode() != 0 && result.getExitCode() != 137) {
-                throw new RuntimeException(String.format("The train is not finished successfully!\n\nExit Code: %d\nError log: %s", result.getExitCode(), result.getStderr()));
+                throw new RuntimeException(String.format("The container is not finished successfully!\n\nExit Code: %d\nError log: %s", result.getExitCode(), result.getStderr()));
             }
 
             return result;

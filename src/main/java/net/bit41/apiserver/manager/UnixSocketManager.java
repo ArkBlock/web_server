@@ -57,7 +57,7 @@ public class UnixSocketManager {
         return sockets.get(runId).serverChannel().accept();
     }
 
-    public String readInternalRunPacket(SocketChannel sock) throws IOException {
+    public String readInternalSocketPacket(SocketChannel sock) throws IOException {
         var bufSize = ByteBuffer.allocate(4);
         if (sock.read(bufSize) < 0)
             return null;
