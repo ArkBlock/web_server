@@ -43,8 +43,8 @@ public class DatabaseConfig {
                 .name("MNIST 예시")
                 .description("MNIST 예시 모델입니다.")
                 .data("""
-{"inputs":[{"id":1,"type":"mnist","options":{},"next_ids":[2]}],"layers":[{"id":2,"type":"dense","options":{"units":100,"activation":"relu"},"next_ids":[3]},{"id":3,"type":"dense","options":{"units":10,"activation":"softmax"},"next_ids":[]}],"metadata":{"name":"MNIST 예시","description":"MNIST 예시 모델입니다.","block_pos":[{"id":1,"pos":[406,146]},{"id":2,"pos":[406,235]},{"id":3,"pos":[406,419]}]}}
-                """.trim())
+                        {"inputs":[{"id":1,"type":"mnist","options":{},"next_ids":[2]}],"layers":[{"id":2,"type":"dense","options":{"units":100,"activation":"relu"},"next_ids":[3]},{"id":3,"type":"dense","options":{"units":10,"activation":"softmax"},"next_ids":[]}],"metadata":{"name":"MNIST 예시","description":"MNIST 예시 모델입니다.","block_pos":[{"id":1,"pos":[406,146]},{"id":2,"pos":[406,235]},{"id":3,"pos":[406,419]}]}}
+                        """.trim())
                 .createdAt(OffsetDateTime.of(2025, 7, 17, 10, 33, 0, 0, ZoneOffset.ofHours(9)))
                 .build();
         modelRepository.save(model);

@@ -1,6 +1,9 @@
 package net.bit41.apiserver.dto.sse.optimize;
 
-import lombok.*;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @NoArgsConstructor
 @Builder
