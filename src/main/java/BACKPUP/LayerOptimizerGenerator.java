@@ -1,15 +1,13 @@
-package net.bit41.blockoptimizer.Tuna;
+package BACKPUP;
 
 import net.bit41.blockdata.LayerType;
 import net.bit41.blockdata.blockdata.BlockCode;
 import net.bit41.blockdata.modeldto.*;
-import net.bit41.codegenerator.codegenerator.CodeGenerator;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class LayerOptimizerGenerator extends CodeGenerator {
+public class LayerOptimizerGenerator extends CodeOptimizerGenerator {
     private final LayerType type;
     private final Map<String, Object> options;
     private List<Integer> inputIds;

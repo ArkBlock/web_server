@@ -1,9 +1,7 @@
-package net.bit41.blockoptimizer;
+package BACKPUP;
 
 import net.bit41.blockdata.modeldto.*;
-import net.bit41.blockoptimizer.Tuna.*;
 import net.bit41.blockdata.modelgraph.ModelGraph;
-import net.bit41.codegenerator.codegenerator.NetCodeGenerator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,11 +16,11 @@ public class ModelOptimizerGenerator {
         modelGraph = new ModelGraph(modelConfig.layers);
     }
 
-    public List<String> createOptimizerCode(boolean isShowClient) {
+    public List<String> createOptimizerCode() {
         List<String> blockCodes = new ArrayList<>();
 
         CompileConfig compileConfig = modelConfig.compile;
-        NetCodeGenerator netCode = new NetCodeGenerator(isShowClient);
+        NetOptimizerCode netCode = new NetOptimizerCode();
 
         OptimizerValueGenerator optimizerValue = new OptimizerValueGenerator();
 

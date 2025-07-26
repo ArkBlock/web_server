@@ -1,9 +1,8 @@
-package net.bit41.blockoptimizer.Tuna;
+package BACKPUP;
 
 import net.bit41.blockdata.blockdata.BlockCode;
-import net.bit41.codegenerator.codegenerator.CodeGenerator;
 
-public class OptimizerValueGenerator extends CodeGenerator {
+public class OptimizerValueGenerator extends CodeOptimizerGenerator {
     public OptimizerValueGenerator() {
         super.code = new BlockCode();
         createValueOptimizerCode();

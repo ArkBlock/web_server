@@ -1,9 +1,8 @@
-package net.bit41.blockoptimizer.Tuna;
+package BACKPUP;
 
 import net.bit41.blockdata.blockdata.BlockCode;
-import net.bit41.codegenerator.codegenerator.CodeGenerator;
 
-public class StudyOptimizerGenerator extends CodeGenerator {
+public class StudyOptimizerGenerator extends CodeOptimizerGenerator {
     private final int n_trials;
 
     //----------------------------------------

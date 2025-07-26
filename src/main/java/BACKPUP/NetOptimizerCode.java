@@ -1,10 +1,8 @@
-package net.bit41.blockoptimizer.Tuna;
+package BACKPUP;
 
 import net.bit41.blockdata.blockdata.BlockCode;
 
-import java.util.List;
-
-public class NetOptimizerCode extends CodeGenerator {
+public class NetOptimizerCode extends CodeOptimizerGenerator {
 
     //----------------------------------------
     public NetOptimizerCode() {

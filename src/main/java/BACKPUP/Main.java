@@ -1,8 +1,7 @@
-package net.bit41.blockoptimizer;
+package BACKPUP;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import net.bit41.blockdata.modeldto.ModelConfig;
-import net.bit41.codegenerator.ModelCodeGenerator;
 
 import java.io.IOException;
 import java.util.List;
@@ -90,10 +89,10 @@ public class Main {
 
             if(!isShowClient) {
                 // ture = Show clientCode, false = Show ServerCode
-                codes = optimizerCode.createOptimizerCode(isShowClient);
+                codes = optimizerCode.createOptimizerCode();
             }
             else {
-                codes = optimizerCode.createOptimizerCode(isShowClient);
+                codes = optimizerCode.createOptimizerCode();
             }
             for(var code : codes){
                 System.out.print(code);

@@ -1,11 +1,9 @@
-package net.bit41.blockoptimizer.Tuna;
+package BACKPUP;
 
 import net.bit41.blockdata.blockdata.BlockCode;
-import net.bit41.codegenerator.codegenerator.CodeGenerator;
-
 import java.util.List;
 
-public class CompileOptimizerGenerator extends CodeGenerator {
+public class CompileOptimizerGenerator extends CodeOptimizerGenerator {
     private final List<String> metrics;
 
     //----------------------------------------
@@ -16,10 +14,6 @@ public class CompileOptimizerGenerator extends CodeGenerator {
     }
 
     //----------------------------------------
-    @Override
-    public BlockCode getCode() {
-        return super.code;
-    }
 
     //----------------------------------------
     private void createCompileCode(String OptimizerType) {
@@ -42,5 +36,10 @@ public class CompileOptimizerGenerator extends CodeGenerator {
                 """, OptimizerType, metrics);
 
 
+    }
+
+    @Override
+    public BlockCode getCode() {
+        return null;
     }
 }
