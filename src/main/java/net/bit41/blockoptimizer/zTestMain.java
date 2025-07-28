@@ -1,8 +1,11 @@
 package net.bit41.blockoptimizer;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import net.bit41.blockdata.CodeLang;
 import net.bit41.blockdata.blockdata.BlockCode;
 import net.bit41.blockdata.modeldto.ModelConfig;
+
+import java.util.List;
 
 public class zTestMain {
 	public static void main(String[] args){
@@ -218,8 +221,9 @@ public class zTestMain {
 							input_layer = layers.Input(shape=(32,32,3))
 							"""
 					);
-			OptmManager optmrManager = new OptmManager(modelConfig, preprocessing);
-			System.out.println(optmrManager.getCode());
+			OptmManager optmrManager = new OptmManager(modelConfig , CodeLang.Keras);
+			List<BlockCode> blockCodeList = optmrManager.createCodes(preprocessing);
+			System.out.println(blockCodeList);
 		} catch (Exception e) {
 			throw new RuntimeException(e);
 		}
