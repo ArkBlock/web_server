@@ -31,6 +31,9 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/v1/train")
@@ -45,6 +48,7 @@ public class TrainController {
     private final FileManager fileManager;
     private final UnixSocketManager unixSocketManager;
     private final ObjectMapper jsonMapper;
+    private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
 
     @PostMapping(
             path = "/code",
@@ -129,19 +133,15 @@ public class TrainController {
                 emitter
         ));
 
-        var keepTask = CompletableFuture.runAsync(() -> {
+        var keepTask = scheduler.scheduleAtFixedRate(() -> {
             try {
-                while (true) {
-                    Thread.sleep(20_000L);
-
-                    emitter.send(SseEmitter.event()
-                            .comment("I'm alive!")
-                            .build());
-                }
-            } catch (IOException | InterruptedException e) {
+                emitter.send(SseEmitter.event()
+                        .comment("I'm alive!")
+                        .build());
+            } catch (IOException e) {
                 // no-op
             }
-        });
+        }, 20, 20, TimeUnit.SECONDS);
 
         CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
             log.info("The SSE optimize connection({}) tasks are completed!", request.getRemoteAddr());
