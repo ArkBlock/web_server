@@ -43,10 +43,9 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 								layer["options"][option_name] = value
 					except:
 						continue
-				model_json = json.dumps(model_dict)
 				
 				optimizer_api_sender = OptimizerApiSender()
-				optimizer_api_sender.send_end(model_json)
+				optimizer_api_sender.send_end(model_dict)
 				""", model_json);
 	}
 }
