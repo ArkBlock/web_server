@@ -1,5 +1,6 @@
 package net.bit41.blockoptimizer;
 
+import net.bit41.blockdata.CodeLang;
 import net.bit41.blockdata.blockdata.BlockCode;
 import net.bit41.blockdata.modeldto.ModelConfig;
 import net.bit41.blockoptimizer.blockoptmcodegenerator.OptmCodeGenerator;
@@ -13,28 +14,22 @@ import java.util.List;
 
 public class OptmManager {
 
-	private final BlockCode code;
-	private final List<OptmCodeGenerator> optmCodeGeneratorList;
+	private final ModelConfig modelConfig;
+	private List<OptmCodeGenerator> optmCodeGeneratorList;
 
-	public OptmManager(ModelConfig modelConfig , BlockCode blockPreprocessorCode){
-		code = new BlockCode();
+	public OptmManager(ModelConfig modelConfig , CodeLang codeLang){
+		this.modelConfig = modelConfig;
+	}
+	public List<BlockCode> createCodes(BlockCode preprocessorCode){
 		optmCodeGeneratorList = new ArrayList<>();
-		optmCodeGeneratorList.add(new ModelBuildCodeGenerator(modelConfig , blockPreprocessorCode));
+		optmCodeGeneratorList.add(new ModelBuildCodeGenerator(modelConfig , preprocessorCode));
 		optmCodeGeneratorList.add(new ObjectiveOptmCodeGenerator());
 		optmCodeGeneratorList.add(new StudyOptmCodeGenerator());
 		optmCodeGeneratorList.add(new NetworkOptmCodeGenerator(modelConfig));
-
-		createCode();
-	}
-
-	public BlockCode getCode(){
-		return code;
-	}
-
-	private void createCode(){
+		List<BlockCode> blockCodes = new ArrayList<>();
 		for(OptmCodeGenerator optmCodeGenerator : optmCodeGeneratorList){
-			this.code.importCode += optmCodeGenerator.getCode().importCode;
-			this.code.workCode += optmCodeGenerator.getCode().workCode;
+			blockCodes.add(optmCodeGenerator.getCode());
 		}
+		return blockCodes;
 	}
 }
