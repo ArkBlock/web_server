@@ -17,15 +17,16 @@ public class ModelBuildCodeGenerator extends OptmCodeGenerator {
 		this.modelConfig = modelConfig;
 		preprocessingCodes = new String[]{"", ""};
 		PreprocessoerCodeSplit(blockPreprocessorCode);
-
+		importCode = blockPreprocessorCode.importCode;
 		createCode();
 	}
 	@Override
 	protected void createCode() {
-		super.code.importCode ="""
+		super.code.importCode =String.format("""
 				from keras.models import Model
 				from keras import layers
-				""";
+				%s
+				""", importCode);
 		var layersOptmCodeGenerator = new LayersOptmCodeGenerator(modelConfig);
 		var compileOptimizerGenerator = new CompileOptmCodeGenerator();
 		super.code.workCode = String.format("""
