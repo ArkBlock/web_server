@@ -98,7 +98,7 @@ public class TrainController {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = ModelConfig.class)))
     })
     public SseEmitter getOptimize(@RequestBody ModelConfig body, HttpServletRequest request) throws IOException {
-        var emitter = new SseEmitter();
+        var emitter = new SseEmitter(30L * 60 * 1000); // 30 mins
 
         // TODO: 최적화 기능 추가되면 적용
         var runner = new CodeRunner(
