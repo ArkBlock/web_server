@@ -27,6 +27,9 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 		super.code.importCode = """
 				from modules.optimizer_api_sender import OptimizerApiSender
 				import json
+				
+				optimizer_api_sender = OptimizerApiSender()
+				optimizer_api_sender.send_init()
 				""";
 
 		super.code.workCode = String.format("""
@@ -43,8 +46,6 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 								layer["options"][option_name] = value
 					except:
 						continue
-				
-				optimizer_api_sender = OptimizerApiSender()
 				optimizer_api_sender.send_end(model_dict)
 				""", model_json);
 	}
