@@ -25,7 +25,7 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 		}
 
 		super.code.importCode = """
-				from optimizer_api_sender import OptimizerApiSender
+				from modules.optimizer_api_sender import OptimizerApiSender
 				import json
 				""";
 
