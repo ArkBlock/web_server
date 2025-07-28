@@ -14,6 +14,7 @@ public class AppDockerImagesProps {
     public DockerImageName getAiTrainImage() {
         return DockerImageName.parse(aiTrain);
     }
+
     public DockerImageName getAiOptimizeImage() {
         return DockerImageName.parse(aiOptimize);
     }
