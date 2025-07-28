@@ -16,7 +16,7 @@ public class zTestMain {
     "inputs": [
         {
             "id": 1,
-            "type": "cifar10",
+            "type": "mnist",
             "next_ids": [
                 2
             ]
@@ -185,7 +185,7 @@ public class zTestMain {
 //            System.out.println(modelCodeClient.getCode());
 
             System.out.println("Train Code");
-            ModelCode modelCodeTrain = arkManager.getTrainModelCode(modelConfig , CodeLang.Keras);
+            ModelCode modelCodeTrain = arkManager.getOptimizerCode(modelConfig , CodeLang.Keras);
             System.out.println(modelCodeTrain.getCode());
         }catch (Exception e){
             System.out.println(e.getMessage());
