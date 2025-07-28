@@ -54,15 +54,6 @@ public class InOptimizeSocketRunnable extends AbstractInSocketRunnable {
     }
 
     private void handleInEndPacket(InOptimizeEndPacket packet) throws IOException {
-        // FIXME: 임시 변환 코드
-        for (var layer : packet.getProject().layers) {
-            for (var opt : layer.options.entrySet()) {
-                if (opt.getValue() instanceof Integer) {
-                    opt.setValue(java.util.concurrent.ThreadLocalRandom.current().nextInt(1_000));
-                }
-            }
-        }
-
         var ssePacket = OptimizeEndAckPacket.builder()
                 .project(packet.getProject())
                 .build();

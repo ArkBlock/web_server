@@ -62,11 +62,12 @@ app:
 
   docker:
     images:
-      aiTrain: "gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.4.0"
+      ai-train: "gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.5.0"
+      ai-optimize: "gitlab-registry.bit41.net/bit41/apiserver/ai-optimize:0.1.0"
 
   s3:
     endpoint: https://file.bit41.net
-    forcePathStyle: true
+    force-path-style: true
     region: bit41
 
     buckets:

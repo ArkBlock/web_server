@@ -13,10 +13,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.dto.sse.optimize.OptimizeRuntimeErrorAckPacket;
-import net.bit41.apiserver.dto.v1.train.TrainCodeRequest;
-import net.bit41.apiserver.dto.v1.train.TrainCodeResponse;
-import net.bit41.apiserver.dto.v1.train.TrainErrorRequest;
-import net.bit41.apiserver.dto.v1.train.TrainErrorResponse;
+import net.bit41.apiserver.dto.v1.train.*;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.task.CodeRunner;
@@ -90,33 +87,20 @@ public class TrainController {
             produces = MediaType.TEXT_EVENT_STREAM_VALUE
     )
     @Operation(
-            summary = "[미구현, 임의 값으로 변경 중] (SSE) 제공된 프로젝트를 최적화합니다.",
-            description = "[미구현, 임의 값으로 변경 중] 제공된 프로젝트를 최적화합니다. 최적화된 프로젝트를 응답합니다. 응답하는데 시간이 걸릴 수 있기 때문에 SSE를 사용합니다.",
+            summary = "(SSE) 제공된 프로젝트를 최적화합니다.",
+            description = "제공된 프로젝트를 최적화합니다. 최적화된 프로젝트를 응답합니다. 응답하는데 시간이 걸릴 수 있기 때문에 SSE를 사용합니다. 30분 초과시 연결이 강제 종료됩니다.",
             tags = {"train"}
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다.", content = @Content(schema = @Schema(implementation = ModelConfig.class)))
     })
-    public SseEmitter getOptimize(@RequestBody ModelConfig body, HttpServletRequest request) throws IOException {
+    public SseEmitter getOptimize(@RequestBody TrainOptimizeRequest body, HttpServletRequest request) throws IOException {
         var emitter = new SseEmitter(30L * 60 * 1000); // 30 mins
 
-        // TODO: 최적화 기능 추가되면 적용
         var runner = new CodeRunner(
                 fileManager,
-                appProps.getDocker().getImages().getAiTrainImage(),
-                String.format("""
-                        from modules.optimizer_api_sender import OptimizerApiSender
-                        import time
-                        
-                        sender = OptimizerApiSender()
-                        
-                        print('Hello, Optimizer!')
-                        sender.send_init()
-                        
-                        time.sleep(3)
-                        
-                        sender.send_end(%s)
-                        """.trim(), jsonMapper.writeValueAsString(body).replaceAll("null", "None")),
+                appProps.getDocker().getImages().getAiOptimizeImage(),
+                arkManager.getOptimizerCode(body.project(), body.codeLang()).getCode(),
                 Map.of()
         );
         runner.init();

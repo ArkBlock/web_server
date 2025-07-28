@@ -10,6 +10,8 @@ RUN wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2204/x86
     && apt-get update \
     && apt-get install -y cudnn9-cuda-12
 
-RUN pip install scikit-learn
+COPY requirements.txt ./
+
+RUN pip install -r requirements.txt
 
 RUN python -c "import keras; keras.datasets.mnist.load_data(); keras.datasets.cifar10.load_data(); keras.datasets.cifar100.load_data(); keras.datasets.fashion_mnist.load_data()"
