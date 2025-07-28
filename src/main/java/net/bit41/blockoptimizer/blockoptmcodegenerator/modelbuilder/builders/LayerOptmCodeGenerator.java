@@ -11,7 +11,6 @@ import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 
 public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 
@@ -33,7 +32,6 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 			System.out.println(e.getMessage());
 		}
 	}
-
 	public LayerOptmCodeGenerator(LayerConfig layerConfig , String layerName , List<Integer> inputIds){
 		super.code       = new BlockCode();
 		this.layerConfig = layerConfig;
@@ -46,12 +44,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 	@Override
 	protected void createCode() {
 		String option = createOptionCode();
-		StringBuilder layerAdd = new StringBuilder("\tlayer_add = layers.add([");
-		for(int inputId : inputIds){
-			layerAdd.append("layer").append(String.format("%d", inputId)).append(",");
-		}
-		layerAdd = new StringBuilder(layerAdd.substring(0, layerAdd.length() - 1));
-		layerAdd.append("])\n");
+		String layerAdd = createAddLayerCode();
 
 		super.code.workCode = switch (inputIds.size()){
 			case 0 -> createLayerWorkCode(option , "input_layer");
@@ -61,23 +54,26 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 	}
 
 	private String createLayerWorkCode(String option , String prevLayerName){
-		return String.format("""
+		 return String.format("""
 					\t%s = layers.%s(%s)(%s)
 					""", layerName , layerConfig.type , option , prevLayerName);
 	}
 
 	private String createOptionCode() {
-		String optionCode = "";
+		StringBuilder optionCode = new StringBuilder();
 		for(var option : layerConfig.options.entrySet()) {
-			if(paramConfigs != null && isIncludeOption(option)) {
-				optionCode += createOptionCode(paramConfigs.get(option.getKey()), option.getKey());
+			if(Objects.equals(layerName, "output_layer")){
+				optionCode.append(createOptionCode(option));
+			}
+			else if(paramConfigs != null && isIncludeOption(option)) {
+				optionCode.append(createOptionCode(paramConfigs.get(option.getKey()), option.getKey()));
 			} else {
-				optionCode += createOptionCode(option);
+				optionCode.append(createOptionCode(option));
 			}
 		}
 		if(!optionCode.isEmpty())
-			optionCode = optionCode.substring(0,optionCode.length()-2);
-		return optionCode;
+			optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 3));
+		return optionCode.toString();
 	}
 	private String createOptionCode(ParamConfig paramConfig, String paramName) {
 		if (paramConfig == null) return "";
@@ -104,7 +100,6 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 		if (paramConfig.minFloat != null && paramConfig.maxFloat != null) {
 			return String.format("%s=trial.suggest_float(\"%s\", %f, %f) , ",paramName, key, paramConfig.minFloat, paramConfig.maxFloat);
 		}
-		// 기타 타입은 기본값 반환
 		return "";
 	}
 	private String createOptionCode(Map.Entry<String , Object> option){
@@ -133,6 +128,16 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 		}
 		optionCode = new StringBuilder(optionCode.substring(0, optionCode.length() - 1));
 		return optionCode + ")";
+	}
+
+	private String createAddLayerCode(){
+		StringBuilder layerAdd = new StringBuilder("\tlayer_add = layers.add([");
+		for(int inputId : inputIds){
+			layerAdd.append("layer").append(String.format("%d", inputId)).append(",");
+		}
+		layerAdd = new StringBuilder(layerAdd.substring(0, layerAdd.length() - 1));
+		layerAdd.append("])\n");
+		return layerAdd.toString();
 	}
 
 	private boolean isIncludeOption(Map.Entry<String , Object> option){
