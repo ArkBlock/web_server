@@ -4,13 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="ModelErrors toString 추가">
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorCheck.java" afterDir="false" />
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/BACKUP/DimensionErrorChecker.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorChecker.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrorType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrorType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrors.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ModelErrors.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorCheck.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,7 +82,7 @@
   <component name="GitLabMergeRequestsSettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;first&quot;: &quot;https://gitlab.bit41.net/bit41/blockintellisense.git&quot;,
-    &quot;second&quot;: &quot;07e1435c-46a4-41f4-a606-25b2185961b3&quot;
+    &quot;second&quot;: &quot;f542b738-2e00-440d-8d05-3a7e2749743f&quot;
   }
 }</component>
   <component name="ProblemsViewState">
@@ -98,6 +103,7 @@
     &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense [build].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.blockintellisense 빌드.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.소스 다운로드.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
@@ -113,7 +119,9 @@
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
+    &quot;애플리케이션.지금이니!.executor&quot;: &quot;Debug&quot;,
     &quot;애플리케이션.지금이니.executor&quot;: &quot;Run&quot;,
     &quot;애플리케이션.지금이닷.executor&quot;: &quot;Run&quot;
   }
@@ -122,11 +130,14 @@
     <key name="CopyFile.RECENT_KEYS">
       <recent name="E:\source\bit\Project\BitFinalProject\blockintellisense\images" />
     </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="BACKUP" />
+    </key>
   </component>
   <component name="RunManager" selected="애플리케이션.지금이니!">
     <configuration name="지금이니!" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="net.bit41.blockintellisense.zTestMain" />
-      <module name="net.bit41.blockintellisense.main" />
+      <module name="blockintellisense.main" />
       <extension name="coverage">
         <pattern>
           <option name="PATTERN" value="net.bit41.blockintellisense.*" />
@@ -229,7 +240,15 @@
       <option name="project" value="LOCAL" />
       <updated>1752449544550</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="drop 추가 , add output dimension 0 check">
+      <option name="closed" value="true" />
+      <created>1752756679179</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1752756679179</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -252,7 +271,8 @@
     <MESSAGE value="구조도 수정" />
     <MESSAGE value="구조도 수정2" />
     <MESSAGE value="ModelErrors toString 추가" />
-    <option name="LAST_COMMIT_MESSAGE" value="ModelErrors toString 추가" />
+    <MESSAGE value="drop 추가 , add output dimension 0 check" />
+    <option name="LAST_COMMIT_MESSAGE" value="drop 추가 , add output dimension 0 check" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -261,7 +281,32 @@
           <properties class="java.lang.NullPointerException" package="java.lang" />
           <option name="timeStamp" value="20" />
         </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.ArrayIndexOutOfBoundsException" package="java.lang" />
+          <option name="timeStamp" value="37" />
+        </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.ClassCastException" package="java.lang" />
+          <option name="timeStamp" value="77" />
+        </breakpoint>
+        <breakpoint enabled="true" type="java-exception">
+          <properties class="java.lang.IndexOutOfBoundsException" package="java.lang" />
+          <option name="timeStamp" value="88" />
+        </breakpoint>
       </breakpoints>
     </breakpoint-manager>
+    <pin-to-top-manager>
+      <pinned-members>
+        <PinnedItemInfo parentTag="net.bit41.blockdata.modeldto.LayerConfig" memberName="id" />
+        <PinnedItemInfo parentTag="java.lang.String" memberName="value" />
+        <PinnedItemInfo parentTag="net.bit41.blockintellisense.modelerrorchecker.ValueErrorChecker" memberName="graph" />
+        <PinnedItemInfo parentTag="net.bit41.blockintellisense.modelerrorchecker.ValueErrorChecker" memberName="message" />
+      </pinned-members>
+    </pin-to-top-manager>
+    <watches-manager>
+      <configuration name="GradleRunConfiguration">
+        <watch expression="TensorMergerEC" />
+      </configuration>
+    </watches-manager>
   </component>
 </project>

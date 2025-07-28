@@ -24,10 +24,13 @@ public class ErrorManager {
 
 	public ModelErrors errorCheck() throws JsonProcessingException {
 		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig, codelines);
-		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig, codelines);
-
 		errors.addAll(dimensionEC.check());
+
+		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig, codelines , errors.size());
 		errors.addAll(valueEC.check());
+
+		TensorMergeErrorChecker TensorMergerEC = new TensorMergeErrorChecker(modelConfig, codelines);
+		errors.addAll(TensorMergerEC.check());
 		return new ModelErrors(errors);
 	}
 }
