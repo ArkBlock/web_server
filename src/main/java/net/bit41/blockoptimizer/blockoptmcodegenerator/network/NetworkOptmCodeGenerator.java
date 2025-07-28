@@ -36,12 +36,14 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 				model_dict = json.loads(model_json)
 				for key, value in study.best_params.items():
 				        layer_id_str, option_name = key.split("_", 1)
-				        layer_id = int(layer_id_str)
-				
-				        for layer in model_dict["layers"]:
-				            if layer["id"] == layer_id and option_name in layer["options"]:
-				                layer["options"][option_name] = value
-				model_json = json.dump(model_dict)
+				        try:
+					        layer_id = int(layer_id_str)
+				            for layer in model_dict["layers"]:
+				                if layer["id"] == layer_id and option_name in layer["options"]:
+				                    layer["options"][option_name] = value
+				        except:
+				            continue;
+				model_json = json.dumps(model_dict)
 				
 				optimizer_api_sender = OptimizerApiSender()
 				optimizer_api_sender.send_end(model_json)
