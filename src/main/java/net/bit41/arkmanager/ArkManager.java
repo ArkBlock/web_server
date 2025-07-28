@@ -8,9 +8,11 @@ import net.bit41.blockdata.modeldto.*;
 import net.bit41.blockintellisense.ErrorManager;
 import net.bit41.blockintellisense.ModelErrors;
 import net.bit41.blockdata.modelcode.ModelCode;
+import net.bit41.blockoptimizer.OptmManager;
 import net.bit41.codegenerator.ModelCodeGenerator;
 import net.bit41.blockpreprocessor.DataBlockPreprocesserManager;
 
+import javax.print.DocFlavor;
 import java.util.List;
 import java.util.Objects;
 
@@ -51,8 +53,22 @@ public class ArkManager {
 		}
 		return new ModelCode(stringBuilder.toString(), CodeLang.Keras);
 	}
+	public ModelCode getOptimizerCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException{
+		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst());
+		var optmManager = new OptmManager(modelConfig , codeLang);
+
+		List<BlockCode> codes = optmManager.createCodes(dataBlockPreprocesserManager.getPrepeocessCode());
+		BlockCode optmCode = new BlockCode();
+		optmCode.importCode = "";
+		optmCode.workCode = "";
+		for(BlockCode code : codes) {
+			optmCode.importCode += code.importCode;
+			optmCode.workCode += code.workCode;
+		}
+		return new ModelCode(optmCode.toString() , codeLang);
+	}
 	public ModelErrors getModelErrors(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
-		var errorManager = new ErrorManager(modelConfig , getClientModelCode(modelConfig , codeLang).getCode());
+		var errorManager = new ErrorManager(modelConfig, getClientModelCode(modelConfig, codeLang).getCode());
 		return errorManager.errorCheck();
 	}
 }

@@ -63,14 +63,26 @@ repositories {
             create("header", HttpHeaderAuthentication::class)
         }
     }
+    maven {
+        name = "GitLab Registry BlockOptimizer"
+        url = uri("https://gitlab.bit41.net/api/v4/projects/20/packages/maven")
+        credentials(HttpHeaderCredentials::class) {
+            name = "Deploy-Token"
+            value = env.fetchOrNull("PACKAGE_READ_TOKEN")
+        }
+        authentication {
+            create("header", HttpHeaderAuthentication::class)
+        }
+    }
 }
 
 dependencies {
     implementation("net.bit41:blockdata:0.1.0-20250717.004426-9")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
-    implementation("net.bit41:blockintellisense:0.1.0-20250717.114451-19")
+    implementation("net.bit41:blockintellisense:0.1.0-20250728.000929-21")
     implementation("net.bit41:blockpreprocessor:0.1.0-20250721.013517-12")
     implementation("net.bit41:codegenerator:0.1.0-20250718.055859-26")
+    implementation("net.bit41:blockoptimizer:0.1.0-20250728.005459-4")
 
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
 
