@@ -42,7 +42,7 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 				                if layer["id"] == layer_id and option_name in layer["options"]:
 				                    layer["options"][option_name] = value
 				        except:
-				            continue;
+				            continue
 				model_json = json.dumps(model_dict)
 				
 				optimizer_api_sender = OptimizerApiSender()
