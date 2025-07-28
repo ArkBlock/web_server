@@ -3,6 +3,7 @@ package net.bit41.apiserver.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import net.bit41.apiserver.config.props.AppProps;
+import net.bit41.apiserver.controller.websocket.WebSocketOptimizeHandler;
 import net.bit41.apiserver.controller.websocket.WebSocketTrainHandler;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
@@ -40,6 +41,19 @@ public class WebSocketConfig implements WebSocketConfigurer {
                                 datasetRepository
                         ),
                         "/v1/ws/train"
+                )
+                .setAllowedOrigins(appProps.getCors().getOrigins());
+
+        registry.addHandler(
+                        new WebSocketOptimizeHandler(
+                                appProps,
+                                arkManager,
+                                fileManager,
+                                unixSocketManager,
+                                taskExecutor,
+                                jsonMapper
+                        ),
+                        "/v1/ws/optimize"
                 )
                 .setAllowedOrigins(appProps.getCors().getOrigins());
     }

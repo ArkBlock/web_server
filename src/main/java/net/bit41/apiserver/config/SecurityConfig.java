@@ -62,8 +62,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/v1/users").permitAll()
                 // Train API
                 .requestMatchers("/v1/train/**").permitAll()
-                // FIXME: WebSocket Train
+                // WebSocket
                 .requestMatchers("/v1/ws/train").permitAll()
+                .requestMatchers("/v1/ws/optimize").permitAll()
                 // Models API
                 .requestMatchers("/v1/models/**").permitAll()
                 // Error

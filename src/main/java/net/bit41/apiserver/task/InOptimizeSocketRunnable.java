@@ -5,12 +5,12 @@ import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.dto.internal.optimize.InOptimizeEndPacket;
 import net.bit41.apiserver.dto.internal.optimize.InOptimizeInitPacket;
 import net.bit41.apiserver.dto.internal.optimize.InOptimizePacket;
-import net.bit41.apiserver.dto.sse.optimize.OptimizeEndAckPacket;
-import net.bit41.apiserver.dto.sse.optimize.OptimizeInitAckPacket;
-import net.bit41.apiserver.dto.sse.optimize.OptimizePacket;
+import net.bit41.apiserver.dto.websocket.optimize.OptimizeEndAckPacket;
+import net.bit41.apiserver.dto.websocket.optimize.OptimizeInitAckPacket;
+import net.bit41.apiserver.dto.websocket.optimize.OptimizePacket;
 import net.bit41.apiserver.manager.UnixSocketManager;
-import org.springframework.http.MediaType;
-import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketSession;
 
 import java.io.IOException;
 import java.util.UUID;
@@ -18,16 +18,12 @@ import java.util.UUID;
 @Slf4j
 public class InOptimizeSocketRunnable extends AbstractInSocketRunnable {
 
-    private final SseEmitter emitter;
+    private final WebSocketSession session;
 
-    private boolean isEmitterOpen = true;
-
-    public InOptimizeSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, SseEmitter emitter) {
+    public InOptimizeSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, WebSocketSession session) {
         super(unixSocketManager, mapper, runId);
 
-        this.emitter = emitter;
-
-        emitter.onCompletion(() -> isEmitterOpen = false);
+        this.session = session;
     }
 
     @Override
@@ -48,29 +44,28 @@ public class InOptimizeSocketRunnable extends AbstractInSocketRunnable {
     }
 
     private void handleInInitPacket(InOptimizeInitPacket packet) throws IOException {
-        var ssePacket = OptimizeInitAckPacket.builder().build();
+        var wsPacket = OptimizeInitAckPacket.builder().build();
 
-        sendEmitterPacket(ssePacket);
+        sendWebSocketPacket(wsPacket);
     }
 
     private void handleInEndPacket(InOptimizeEndPacket packet) throws IOException {
-        var ssePacket = OptimizeEndAckPacket.builder()
+        var wsPacket = OptimizeEndAckPacket.builder()
                 .project(packet.getProject())
                 .build();
 
-        sendEmitterPacket(ssePacket);
+        sendWebSocketPacket(wsPacket);
     }
 
-    private void sendEmitterPacket(OptimizePacket packet) throws IOException {
+    private void sendWebSocketPacket(OptimizePacket packet) throws IOException {
         if (!isExternalSocketOpen())
             return;
 
-        emitter.send(SseEmitter.event()
-                .data(mapper.writeValueAsString(packet), MediaType.APPLICATION_JSON));
+        session.sendMessage(new TextMessage(mapper.writeValueAsString(packet)));
     }
 
     @Override
     public boolean isExternalSocketOpen() {
-        return isEmitterOpen;
+        return session.isOpen();
     }
 }

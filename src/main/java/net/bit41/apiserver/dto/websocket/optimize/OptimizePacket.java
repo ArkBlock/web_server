@@ -1,4 +1,4 @@
-package net.bit41.apiserver.dto.sse.optimize;
+package net.bit41.apiserver.dto.websocket.optimize;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         property = "id"
 )
 @JsonSubTypes({
+        @JsonSubTypes.Type(value = OptimizeInitPacket.class, name = "Init"),
         @JsonSubTypes.Type(value = OptimizeInitAckPacket.class, name = "InitAck"),
 
         @JsonSubTypes.Type(value = OptimizeEndAckPacket.class, name = "EndAck"),

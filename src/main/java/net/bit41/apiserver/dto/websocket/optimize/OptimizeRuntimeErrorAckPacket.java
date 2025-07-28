@@ -1,4 +1,4 @@
-package net.bit41.apiserver.dto.sse.optimize;
+package net.bit41.apiserver.dto.websocket.optimize;
 
 import lombok.*;
 
