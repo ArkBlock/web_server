@@ -47,7 +47,7 @@ public class ModelBuildCodeGenerator extends OptmCodeGenerator {
 		String[] codes = blockPreprocessorCode.workCode.split("\n");
 		for(String code : codes){
 			if(code.contains("input_layer")){ preprocessingCodes[1] = code; }
-			else { preprocessingCodes[0] += code; }
+			else { preprocessingCodes[0] += code+"\n"; }
 		}
 	}
 }
