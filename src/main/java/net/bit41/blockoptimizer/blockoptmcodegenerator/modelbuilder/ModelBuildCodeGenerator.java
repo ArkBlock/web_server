@@ -32,7 +32,7 @@ public class ModelBuildCodeGenerator extends OptmCodeGenerator {
 		super.code.workCode = String.format("""
 				%s
 				def model_build(trial):
-				\t%s
+					%s
 				%s
 					model = Model(inputs=input_layer , outputs=output_layer)
 				%s
