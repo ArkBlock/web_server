@@ -20,7 +20,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 	private final List<Integer> inputIds;
 	private Map<String,ParamConfig> paramConfigs;
 
-	private void initLayerOptionConfig(){
+	private void initLayerTunningOptionConfig(){
 		try {
 			InputStream is = LayerOptmCodeGenerator
 					.class
@@ -39,7 +39,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 		this.layerConfig = layerConfig;
 		this.layerName   = layerName;
 		this.inputIds    = inputIds;
-		initLayerOptionConfig();
+		initLayerTunningOptionConfig();
 
 		createCode();
 	}
@@ -84,7 +84,6 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 		String key = String.format("%d_%s", layerConfig.id, paramName);
 
 		if (paramConfig.isCategorical() && paramConfig.choices != null) {
-			// choices: List<List<Integer>> 또는 List<Integer>
 			StringBuilder choicesStr = new StringBuilder("[");
 			for (int i = 0; i < paramConfig.choices.size(); i++) {
 				List<Integer> choice = paramConfig.choices.get(i);
@@ -97,13 +96,13 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 				if (i < paramConfig.choices.size() - 1) choicesStr.append(",");
 			}
 			choicesStr.append("]");
-			return String.format("trial.suggest_categorical(\"%s\", %s) , ", key, choicesStr);
+			return String.format("%s=trial.suggest_categorical(\"%s\", %s) , ",paramName, key, choicesStr);
 		}
 		if (paramConfig.min != null && paramConfig.max != null) {
-			return String.format("trial.suggest_int(\"%s\", %d, %d) , ", key, paramConfig.min, paramConfig.max);
+			return String.format("%s=trial.suggest_int(\"%s\", %d, %d) , ",paramName, key, paramConfig.min, paramConfig.max);
 		}
 		if (paramConfig.minFloat != null && paramConfig.maxFloat != null) {
-			return String.format("trial.suggest_float(\"%s\", %f, %f) , ", key, paramConfig.minFloat, paramConfig.maxFloat);
+			return String.format("%s=trial.suggest_float(\"%s\", %f, %f) , ",paramName, key, paramConfig.minFloat, paramConfig.maxFloat);
 		}
 		// 기타 타입은 기본값 반환
 		return "";
