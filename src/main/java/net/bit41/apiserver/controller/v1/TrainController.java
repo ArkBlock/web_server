@@ -129,6 +129,20 @@ public class TrainController {
                 emitter
         ));
 
+        var keepTask = CompletableFuture.runAsync(() -> {
+            try {
+                while (true) {
+                    Thread.sleep(20_000L);
+
+                    emitter.send(SseEmitter.event()
+                            .comment("I'm alive!")
+                            .build());
+                }
+            } catch (IOException | InterruptedException e) {
+                // no-op
+            }
+        });
+
         CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
             log.info("The SSE optimize connection({}) tasks are completed!", request.getRemoteAddr());
 
@@ -139,6 +153,7 @@ public class TrainController {
             log.info("The SSE optimize connection({}) is completed. Closing the container.", request.getRemoteAddr());
 
             runner.exit();
+            keepTask.cancel(true);
             runTask.cancel(true);
             sockTask.cancel(true);
         });
