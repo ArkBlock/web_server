@@ -63,7 +63,8 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      LayerType.AveragePooling2D,
                      LayerType.MaxPooling3D,
                      LayerType.AveragePooling3D -> poolWork(layer.options, layer.id, values);
-                default -> DefaultWork(layer.options, values);
+                default -> false;
+                //DefaultWork(layer.options, values);
             };
             if (isError) {
                 if(layer.id != layers.getLast().id) {
@@ -164,10 +165,9 @@ public class ValueErrorChecker extends ModelErrorChecker {
 
             switch (type) {
                 case LayerType.Dense:
-                    if (options.get("units") != null) {
-                        System.out.println(options.get("units"));
-                    }
-                    System.out.println(options);
+                    int id = layer.id;
+                    List<Integer> PrevDim = graph.getPrev(id);
+
                     break;
                 case LayerType.Flatten:
                     // Flatten 레이어 타입에서 가장 가까운 상위 Convolution 에서 filters 값 가져오기
@@ -175,7 +175,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      * prevId로, Conv가 존재하는 지 확인.
                      * 만약 존재하지 않는다면, layer.
                      */
-                    int id = layer.id;
+                    id = layer.id;
                     while (true) {
                         int filters = 0;
                         List<Integer> typecheck = graph.getPrev(id);
@@ -199,7 +199,8 @@ public class ValueErrorChecker extends ModelErrorChecker {
                                     break;
                             }
                         }
-                        if (filters != 0) break;
+                        if (filters != 0){ }
+                        break;
                     }
 
             }
