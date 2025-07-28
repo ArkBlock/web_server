@@ -14,10 +14,13 @@ public class ObjectiveOptmCodeGenerator extends OptmCodeGenerator {
 	protected void createCode() {
 		super.code.workCode = """
 				def objective(trial):
-					model = model_build(trial)
-					model.fit(train_data , train_label, epochs=10 , batch_size=32 , validation_split=0.2)
-					loss , acc = model.evaluate(test_data , test_label)
-					return acc
+					try:
+						model = model_build(trial)
+						model.fit(train_data , train_label, epochs=10 , batch_size=32 , validation_split=0.2)
+						loss , acc = model.evaluate(test_data , test_label)
+						return acc
+					except:
+						return 0.0
 				""";
 	}
 }
