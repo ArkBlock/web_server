@@ -24,6 +24,7 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 	@Override
 	public List<ModelError> check() {
 		List<ModelError> mes = new ArrayList<>();
+
 		for (int i = graph.getInputLayerIds().size(); i < layers.size(); i++) {
 			LayerConfig layer = layers.get(i);
 			List<Integer> prevIds = graph.getPrev(layer.id);

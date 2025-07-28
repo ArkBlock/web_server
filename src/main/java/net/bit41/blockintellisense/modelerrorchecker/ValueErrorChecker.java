@@ -16,15 +16,13 @@ public class ValueErrorChecker extends ModelErrorChecker {
     private final List<InputConfig> inputs;
     private Map<Integer, LayerType> layerTypeMap; // id -> type
     private final Map<Integer, List<Integer>> valuesMap; // id -> value
-    private final int errorCount;
 
     private final ModelGraph graph;
 
-    public ValueErrorChecker(ModelConfig modelConfig, List<String> Codelines, int errorCount) {
+    public ValueErrorChecker(ModelConfig modelConfig, List<String> Codelines) {
         this.graph = new ModelGraph(modelConfig.layers);
         this.layers = modelConfig.layers;
         this.inputs = modelConfig.inputs;
-        this.errorCount = errorCount;
         this.valuesMap = new HashMap<>();
         super.Codelines = Codelines;
         initLayerTypeMap();
@@ -63,8 +61,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      LayerType.AveragePooling2D,
                      LayerType.MaxPooling3D,
                      LayerType.AveragePooling3D -> poolWork(layer.options, layer.id, values);
-                default -> false;
-                //DefaultWork(layer.options, values);
+                default -> DefaultWork(layer.options, values);
             };
             if (isError) {
                 if(layer.id != layers.getLast().id) {
@@ -177,13 +174,12 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      */
                     id = layer.id;
                     while (true) {
-                        int filters = 0;
                         List<Integer> typecheck = graph.getPrev(id);
                         for (int i = 0; i < typecheck.size(); i++) {
-                            LayerType prevType = layerTypeMap.get(i);
+                            LayerType prevType = layerTypeMap.get(id);
                             switch (prevType) {
                                 case Conv1D, Conv2D, Conv3D:
-                                    filters = Integer.parseInt(options.get("filters").toString());
+                                    int filters = Integer.parseInt(options.get("filters").toString());
                                     int value = 1;
                                     for (int val : values) {
                                         value *= val;
@@ -198,13 +194,19 @@ public class ValueErrorChecker extends ModelErrorChecker {
                                     }
                                     break;
                             }
+                            if(typecheck.isEmpty()){
+                                int value = 1;
+                                for (int val : values) {
+                                    value *= val;
+                                }
+                                values.clear();
+                                values.add(value);
+                            }
                         }
-                        if (filters != 0){ }
                         break;
                     }
 
             }
-            return true;
         }
         return false;
     }

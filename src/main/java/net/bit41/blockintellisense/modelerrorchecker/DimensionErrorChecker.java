@@ -22,6 +22,7 @@ public class DimensionErrorChecker extends ModelErrorChecker {
     private final Map<Integer, LayerType> layerType;
     private final ModelGraph graph;
 
+
     public DimensionErrorChecker(ModelConfig modelConfig, List<String> Codelines) {
         this.layers = modelConfig.layers;
         this.inputs = modelConfig.inputs;

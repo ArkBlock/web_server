@@ -10,68 +10,62 @@ public class zTestMain {
         try {
             ObjectMapper objectMapper = new ObjectMapper();
             ModelConfig modelConfig = objectMapper.readValue("""
-{
-    "version": 1,
-    "inputs": [
-      {
-        "id": 1,
-        "type": "mnist",
-        "next_ids": [111]
-      }
-    ],
-    "layers": [
-      {
-        "id": 111,
-        "type": "flatten",
-        "options": {},
-        "next_ids": [222]
-      },
-      {
-        "id": 222,
-        "type": "dense",
-        "options": {
-          "units": 32,
-          "activation": "relu"
-        },
-        "next_ids": []
-      }
-    ],
-    "compile": {
-      "optimizer": "adam",
-      "loss": "sparse_categorical_crossentropy",
-      "metrics": [
-        "accuracy"
-      ]
-    },
-    "fit": {
-      "epochs": 5,
-      "batch_size": 128
-    }
-  }
-                    """, ModelConfig.class);
+                   {
+                     "version": 1,
+                     "inputs": [{ "id": 1, "type": "mnist", "options": {}, "next_ids": [2] }],
+                     "layers": [
+                       {
+                         "id": 2,
+                         "type": "conv_2d",
+                         "options": {
+                           "filters": 32,
+                           "kernel_size": [3, 3],
+                           "strides": [1, 1],
+                           "padding": "valid",
+                           "data_format": "channels_last",
+                           "dilation_rate": [1, 1],
+                           "groups": 1,
+                           "activation": "relu"
+                         },
+                         "next_ids": [3]
+                       },
+                       {
+                         "id": 3,
+                         "type": "dense",
+                         "options": { "units": 10, "activation": "relu" },
+                         "next_ids": []
+                       }
+                     ],
+                     "compile": {
+                       "optimizer": "adam",
+                       "loss": "sparse_categorical_crossentropy",
+                       "metrics": ["accuracy"]
+                     },
+                     "fit": { "epochs": 10, "batch_size": 128 }
+                   }
+                   """, ModelConfig.class);
             String pythonCode =
-                    """
-from keras.datasets import mnist
-from keras.models import Model
-from keras import layers
-(train_data, train_label), (test_data , test_label) = mnist.load_data()
-
-train_data = train_data.reshape(60000,28*28).astype("float32")
-test_data = test_data.reshape(10000,28*28).astype("float32")
-
-input_layer = layers.Input(shape=(784,))
-layer111 = layers.Flatten()(input_layer)
-output_layer = layers.Dense(units=32 , activation="relu")(layer111)
-
-model = Model(inputs = input_layer , outputs = output_layer)
-model.compile(
-    optimizer="adam",
-    loss="sparse_categorical_crossentropy",
-    metrics=["accuracy"]
-)
-model.fit(train_data ,train_label ,epochs=5 , batch_size=128, validation_split=0.2)
-
-                   """;
+            """
+            from keras.datasets import mnist
+            from keras.models import Model
+            from keras import layers
+            (train_data, train_label), (test_data , test_label) = mnist.load_data()
+            
+            train_data = train_data.reshape(60000,28*28).astype("float32")
+            test_data = test_data.reshape(10000,28*28).astype("float32")
+            
+            input_layer = layers.Input(shape=(784,))
+            layer2 = layers.Conv2D(filters=32 , kernel_size=(3,3) , strides=(1,1) , padding="valid" , data_format="channels_last" , dilation_rate=(1,1) , groups=1 , activation="relu")(input_layer)
+            output_layer = layers.Dense(units=10 , activation="relu")(layer2)
+            
+            model = Model(inputs = input_layer , outputs = output_layer)
+            model.compile(
+                optimizer="adam",
+                loss="sparse_categorical_crossentropy",
+                metrics=["accuracy"]
+            )
+            model.fit(train_data ,train_label ,epochs=10 , batch_size=128, validation_split=0.2)
+            """;
             ErrorManager em = new ErrorManager(modelConfig, pythonCode);
             ModelErrors msg = em.errorCheck();
             System.out.println(msg);

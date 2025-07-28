@@ -26,11 +26,14 @@ public class ErrorManager {
 		DimensionErrorChecker dimensionEC = new DimensionErrorChecker(modelConfig, codelines);
 		errors.addAll(dimensionEC.check());
 
-		ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig, codelines , errors.size());
-		errors.addAll(valueEC.check());
-
-		TensorMergeErrorChecker TensorMergerEC = new TensorMergeErrorChecker(modelConfig, codelines);
-		errors.addAll(TensorMergerEC.check());
+		if(errors.isEmpty()) {
+			ValueErrorChecker valueEC = new ValueErrorChecker(modelConfig, codelines);
+			errors.addAll(valueEC.check());
+		}
+		if(errors.isEmpty()) {
+			TensorMergeErrorChecker TensorMergerEC = new TensorMergeErrorChecker(modelConfig, codelines);
+			errors.addAll(TensorMergerEC.check());
+		}
 		return new ModelErrors(errors);
 	}
 }
