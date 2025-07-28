@@ -33,7 +33,7 @@ public class NetworkOptmCodeGenerator extends OptmCodeGenerator {
 				model_json = \"""
 				%s
 				\"""
-				model_dict = json.load(model_json)
+				model_dict = json.loads(model_json)
 				for key, value in study.best_params.items():
 				        layer_id_str, option_name = key.split("_", 1)
 				        layer_id = int(layer_id_str)
