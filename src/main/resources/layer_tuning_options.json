@@ -1,0 +1,17 @@
+{
+  "layers": {
+    "conv_2d": {
+      "filters": { "type": "int", "min": 16, "max": 256 },
+      "kernel_size": { "type": "categorical", "choices": [[3,3], [5,5]] }
+    },
+    "dense": {
+      "units": { "type": "int", "min": 16, "max": 256 }
+    },
+    "dropout": {
+      "rate": { "type": "float", "min": 0.0, "max": 0.5 }
+    },
+    "max_pooling_2d": {
+      "pool_size": { "type": "categorical", "choices": [[2,2], [4,4]] }
+    }
+  }
+}
