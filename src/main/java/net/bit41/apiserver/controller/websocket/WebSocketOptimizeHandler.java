@@ -142,6 +142,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
         ), taskExecutor);
         sessionData.setRunSockTask(sockTask);
 
+        // To prevent websocket timeout.
         var keepAliveTask = CompletableFuture.runAsync(() -> {
             while (session.isOpen()) {
                 try {
