@@ -35,7 +35,7 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 				for (int id : prevIds) {
 					int errorLine = getErrorLineIdx(layer.id);
 					if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
-						mes.add(new TensorMergeError(id, prevIds, errorLine,
+						mes.add(new TensorMergeError(layer.id, prevIds, errorLine,
 						String.format(
 						"""
 						TensorDimension Error.
@@ -43,7 +43,7 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 						PrevLayer : %s
 						CodeLine %d
 						"""
-						, id, prevIds, errorLine-1)
+						, layer.id, prevIds, errorLine-1)
 						));
 						return mes;
 					}

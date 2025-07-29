@@ -6,12 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="intellisense 수정&#10;(Error 메시지 수정,&#10;Dense, Flatten, layer.add)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -268,7 +263,15 @@
       <option name="project" value="LOCAL" />
       <updated>1753711969777</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="intellisense 수정&#10;(Error 메시지 수정,&#10;Dense, Flatten, layer.add)">
+      <option name="closed" value="true" />
+      <created>1753762347688</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1753762347688</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

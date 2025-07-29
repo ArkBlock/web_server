@@ -95,44 +95,27 @@ public class ValueErrorChecker extends ModelErrorChecker {
                 }
             }
         }
-        for (int i = graph.getInputLayerIds().size(); i < layers.size(); i++) {
-            LayerConfig layer = layers.get(i);
-            List<Integer> prevIds = graph.getPrev(layer.id);
-            /* layer.add,, 들어오는 두 값이 같은 벡터 차원인지 확인
-             * ex) A의 이미지 크기(3*3), B의 이미지 크기(3*3)라면 오류 메시지 전송 X
-             */
-            if (prevIds.size() > 1) {
-                //System.out.println(layer.id);  // layer9
-                //System.out.println(prevIds.get(layer.id)); //layer6, layer8
-                for (int id : prevIds) {
-                    int errorLine = getErrorLineIdx(id); // add 에러가 뜨는 레이어 체크 ex) layer9
-                    if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
-                        mes.add(new ValueError(layer.id, errorLine,
-                                String.format(
-                                        """
-                                        Value Error.
-                                        Layer%d : Merge is not possible because the value entering the current layer is different.
-                                        CodeLine%d
-                                        """
-                                        , layer.id, errorLine)
-                        ));
-                        return mes;
-                    }
-                }
-            }
-        }
         return mes;
     }
 
     private boolean convWork(Map<String, Object> options, int blockId, List<Integer> values) {
         List<Integer> value = (List<Integer>) options.get("kernel_size");
+        List<Integer> strides = (List<Integer>) options.get("strides");
+
+        String padding = (String)options.get("padding");
 
         boolean isError = false;
         if (values.size() != value.size()) {
             return true;
         }
         for (int i = 0; i < values.size(); i++) {
-            values.set(i, values.get(i) - value.get(i) + 1);
+            //values.set(i, values.get(i) - value.get(i) + 1);
+            if(Objects.equals(padding, "valid")) {
+                values.set(i, ((values.get(i) - value.get(i)) / strides.get(i)) + 1);
+            }
+            else if(Objects.equals(padding, "same")){
+                values.set(i, values.get(i) / strides.get(i));
+            }
         }
         for (Integer result : values) {
             isError = isError || (result <= 0);
@@ -143,12 +126,21 @@ public class ValueErrorChecker extends ModelErrorChecker {
 
     private boolean poolWork(Map<String, Object> options, int blockId, List<Integer> values) {
         List<Integer> value = (List<Integer>) options.get("pool_size");
+        List<Integer> strides = (List<Integer>) options.get("strides");
+        String padding = (String)options.get("padding");
+
         boolean isError = false;
         if (values.size() != value.size()) {
             return true;
         }
         for (int i = 0; i < value.size(); i++) {
-            values.set(i, values.get(i) / value.get(i));
+            //values.set(i, values.get(i) / value.get(i));
+            if(Objects.equals(padding, "valid")) {
+                values.set(i, ((values.get(i) - value.get(i)) / strides.get(i)) + 1);
+            }
+            else if(Objects.equals(padding, "same")){
+                values.set(i, values.get(i) / strides.get(i));
+            }
         }
         for (Integer result : values) {
             isError = isError || (result <= 0);

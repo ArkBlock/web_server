@@ -5,7 +5,7 @@ import net.bit41.blockintellisense.ModelErrorType;
 import java.util.List;
 
 public class TensorMergeError extends ModelError{
-	List<Integer> prevIds;
+	private final List<Integer> prevIds;
 
 	public TensorMergeError(int blockid, List<Integer> prevIds, int line, String msg) {
 		super(ModelErrorType.TensorMergeError, blockid, line, msg);
