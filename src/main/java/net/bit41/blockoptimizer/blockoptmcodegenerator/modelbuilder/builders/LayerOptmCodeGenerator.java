@@ -78,21 +78,35 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 	private String createOptionCode(ParamConfig paramConfig, String paramName) {
 		if (paramConfig == null) return "";
 		String key = String.format("%d_%s", layerConfig.id, paramName);
-
 		if (paramConfig.isCategorical() && paramConfig.choices != null) {
 			StringBuilder choicesStr = new StringBuilder("[");
-			for (int i = 0; i < paramConfig.choices.size(); i++) {
-				List<Object> choice = paramConfig.choices.get(i);
-				choicesStr.append("[");
-				for (int j = 0; j < choice.size(); j++) {
-					choicesStr.append(choice.get(j).toString());
-					if (j < choice.size() - 1) choicesStr.append(",");
+
+			if (paramConfig.choices instanceof List<?>) {
+				List<?> outerList = (List<?>) paramConfig.choices;
+
+				boolean isNested = !outerList.isEmpty() && outerList.get(0) instanceof List;
+
+				for (int i = 0; i < outerList.size(); i++) {
+					Object elem = outerList.get(i);
+
+					if (isNested) {
+						List<?> innerList = (List<?>) elem;
+						choicesStr.append("[");
+						for (int j = 0; j < innerList.size(); j++) {
+							choicesStr.append(innerList.get(j).toString());
+							if (j < innerList.size() - 1) choicesStr.append(",");
+						}
+						choicesStr.append("]");
+					} else {
+						choicesStr.append(elem.toString());
+					}
+
+					if (i < outerList.size() - 1) choicesStr.append(",");
 				}
-				choicesStr.append("]");
-				if (i < paramConfig.choices.size() - 1) choicesStr.append(",");
 			}
+
 			choicesStr.append("]");
-			return String.format("%s=trial.suggest_categorical(\"%s\", %s) , ",paramName, key, choicesStr);
+			return String.format("%s=trial.suggest_categorical(\"%s\", %s), ", paramName, key, choicesStr);
 		}
 		if (paramConfig.min != null && paramConfig.max != null) {
 			return String.format("%s=trial.suggest_int(\"%s\", %d, %d , step=%d) , ",paramName, key, paramConfig.min, paramConfig.max , paramConfig.min);
