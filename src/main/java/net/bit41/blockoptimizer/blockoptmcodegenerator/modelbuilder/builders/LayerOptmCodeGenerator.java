@@ -98,7 +98,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 						}
 						choicesStr.append(")");
 					} else {
-						choicesStr.append(elem.toString());
+						choicesStr.append("\""+elem.toString()+"\"");
 					}
 
 					if (i < outerList.size() - 1) choicesStr.append(",");
