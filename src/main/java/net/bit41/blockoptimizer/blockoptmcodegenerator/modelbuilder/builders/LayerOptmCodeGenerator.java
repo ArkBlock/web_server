@@ -95,7 +95,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 			return String.format("%s=trial.suggest_categorical(\"%s\", %s) , ",paramName, key, choicesStr);
 		}
 		if (paramConfig.min != null && paramConfig.max != null) {
-			return String.format("%s=trial.suggest_int(\"%s\", %d, %d) , ",paramName, key, paramConfig.min, paramConfig.max);
+			return String.format("%s=trial.suggest_int(\"%s\", %d, %d , step=%d) , ",paramName, key, paramConfig.min, paramConfig.max , paramConfig.min);
 		}
 		if (paramConfig.minFloat != null && paramConfig.maxFloat != null) {
 			return String.format("%s=trial.suggest_float(\"%s\", %f, %f , log=True) , ",paramName, key, paramConfig.minFloat, paramConfig.maxFloat);
