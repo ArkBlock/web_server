@@ -82,7 +82,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 		if (paramConfig.isCategorical() && paramConfig.choices != null) {
 			StringBuilder choicesStr = new StringBuilder("[");
 			for (int i = 0; i < paramConfig.choices.size(); i++) {
-				List<Integer> choice = paramConfig.choices.get(i);
+				List<Object> choice = paramConfig.choices.get(i);
 				choicesStr.append("[");
 				for (int j = 0; j < choice.size(); j++) {
 					choicesStr.append(choice.get(j));

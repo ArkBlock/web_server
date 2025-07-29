@@ -8,7 +8,7 @@ public class ParamConfig {
 	public Integer max;
 	public Double minFloat;
 	public Double maxFloat;
-	public List<List<Integer>> choices;
+	public List<List<Object>> choices;
 
 	// Getter for unified access
 	public boolean isCategorical() {
