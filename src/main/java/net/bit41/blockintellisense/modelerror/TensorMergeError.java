@@ -2,9 +2,13 @@ package net.bit41.blockintellisense.modelerror;
 
 import net.bit41.blockintellisense.ModelErrorType;
 
-public class TensorMergeError extends ModelError{
+import java.util.List;
 
-	public TensorMergeError(int blockid, int line, String msg) {
+public class TensorMergeError extends ModelError{
+	List<Integer> prevIds;
+
+	public TensorMergeError(int blockid, List<Integer> prevIds, int line, String msg) {
 		super(ModelErrorType.TensorMergeError, blockid, line, msg);
+		this.prevIds = prevIds;
 	}
 }

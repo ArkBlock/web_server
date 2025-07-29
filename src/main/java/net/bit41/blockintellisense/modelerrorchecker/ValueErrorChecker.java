@@ -28,6 +28,10 @@ public class ValueErrorChecker extends ModelErrorChecker {
         initLayerTypeMap();
     }
 
+    public Map<Integer, List<Integer>> getValueMap(){
+        return valuesMap;
+    }
+
     private void initLayerTypeMap() {
         layerTypeMap = new HashMap<>();
         for (var layerConfig : layers) {
@@ -101,19 +105,16 @@ public class ValueErrorChecker extends ModelErrorChecker {
                 //System.out.println(layer.id);  // layer9
                 //System.out.println(prevIds.get(layer.id)); //layer6, layer8
                 for (int id : prevIds) {
-                    values = valuesMap.get(id); // 해당 레이어에 value값 얻어옴. ??
-
                     int errorLine = getErrorLineIdx(id); // add 에러가 뜨는 레이어 체크 ex) layer9
                     if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
                         mes.add(new ValueError(layer.id, errorLine,
                                 String.format(
                                         """
                                         Value Error.
-                                        CurrentLayer%d : Different values are about to merge in the current layer.
-                                        Value = %s
-                                        CodeLine%d.
+                                        Layer%d : Merge is not possible because the value entering the current layer is different.
+                                        CodeLine%d
                                         """
-                                        , layer.id, values.toString(), errorLine)
+                                        , layer.id, errorLine)
                         ));
                         return mes;
                     }
@@ -158,13 +159,14 @@ public class ValueErrorChecker extends ModelErrorChecker {
 
     private boolean DefaultWork(Map<String, Object> options, List<Integer> values) {
         for (var layer : layers) {
+            //layer.id
+            List<Integer> units = new ArrayList<>();
             LayerType type = layerTypeMap.get(layer.id);
-
             switch (type) {
                 case LayerType.Dense:
-                    int id = layer.id;
-                    List<Integer> PrevDim = graph.getPrev(id);
-
+                    int unit = (int)layer.options.get("units");
+                    units.add(unit);
+                    valuesMap.put(layer.id, units);
                     break;
                 case LayerType.Flatten:
                     // Flatten 레이어 타입에서 가장 가까운 상위 Convolution 에서 filters 값 가져오기
@@ -172,7 +174,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      * prevId로, Conv가 존재하는 지 확인.
                      * 만약 존재하지 않는다면, layer.
                      */
-                    id = layer.id;
+                    int id = layer.id;
                     while (true) {
                         List<Integer> typecheck = graph.getPrev(id);
                         for (int i = 0; i < typecheck.size(); i++) {

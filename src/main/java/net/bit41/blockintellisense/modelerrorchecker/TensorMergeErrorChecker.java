@@ -14,11 +14,11 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 
 	private final ModelGraph graph;
 
-	public TensorMergeErrorChecker(ModelConfig modelConfig, List<String> Codelines) {
+	public TensorMergeErrorChecker(ModelConfig modelConfig, List<String> Codelines , Map<Integer, List<Integer>> valuesMap) {
 		this.graph = new ModelGraph(modelConfig.layers);
 		this.layers = modelConfig.layers;
 		super.Codelines = Codelines;
-		this.valuesMap = new HashMap<>();
+		this.valuesMap = valuesMap;
 	}
 
 	@Override
@@ -28,14 +28,14 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 		for (int i = graph.getInputLayerIds().size(); i < layers.size(); i++) {
 			LayerConfig layer = layers.get(i);
 			List<Integer> prevIds = graph.getPrev(layer.id);
-			/* layer.add,, 들어오는 두 값이 같은 벡터 차원인지 확인
+			/* layer.add, 들어오는 두 값이 같은 벡터 차원인지 확인
 			 * ex) A의 이미지 크기(3*3), B의 이미지 크기(3*3)라면 오류 메시지 전송 X
 			 */
 			if (prevIds.size() > 1) {
 				for (int id : prevIds) {
 					int errorLine = getErrorLineIdx(layer.id);
-					if (Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
-						mes.add(new TensorMergeError(id, errorLine,
+					if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
+						mes.add(new TensorMergeError(id, prevIds, errorLine,
 						String.format(
 						"""
 						TensorDimension Error.

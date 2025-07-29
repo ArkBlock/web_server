@@ -4,8 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="intellisense.">
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="intellisense 수정&#10;(Error 메시지 수정,&#10;Dense, Flatten, layer.add)">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/TensorMergeError.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/TensorMergeErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,36 +92,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.blockintellisence [:net.bit41.blockintellisense.Main.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.Main.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.blockintellisense [build].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.blockintellisense 빌드.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.소스 다운로드.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;E:/source/bit/Project/BitFinalProject/blockintellisense/images&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.keymap&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;,
-    &quot;애플리케이션.지금이니!.executor&quot;: &quot;Debug&quot;,
-    &quot;애플리케이션.지금이니.executor&quot;: &quot;Run&quot;,
-    &quot;애플리케이션.지금이닷.executor&quot;: &quot;Run&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.blockintellisence [:net.bit41.blockintellisense.Main.main()].executor": "Run",
+    "Gradle.blockintellisense [:net.bit41.blockintellisense.Main.main()].executor": "Run",
+    "Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor": "Run",
+    "Gradle.blockintellisense [build].executor": "Run",
+    "Gradle.blockintellisense 빌드.executor": "Run",
+    "Gradle.소스 다운로드.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "E:/source/bit/Project/BitFinalProject/blockintellisense/images",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "vue.rearranger.settings.migration": "true",
+    "애플리케이션.지금이니!.executor": "Debug",
+    "애플리케이션.지금이니.executor": "Run",
+    "애플리케이션.지금이닷.executor": "Run"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="E:\source\bit\Project\BitFinalProject\blockintellisense\images" />
@@ -246,7 +252,23 @@
       <option name="project" value="LOCAL" />
       <updated>1753661302570</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="intellisense. 무한루프 제거">
+      <option name="closed" value="true" />
+      <created>1753702959875</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1753702959875</updated>
+    </task>
+    <task id="LOCAL-00010" summary="intellisense 수정&#10;(Flatten, Conv2D...)">
+      <option name="closed" value="true" />
+      <created>1753711969777</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1753711969777</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -271,15 +293,14 @@
     <MESSAGE value="ModelErrors toString 추가" />
     <MESSAGE value="drop 추가 , add output dimension 0 check" />
     <MESSAGE value="intellisense." />
-    <option name="LAST_COMMIT_MESSAGE" value="intellisense." />
+    <MESSAGE value="intellisense. 무한루프 제거" />
+    <MESSAGE value="intellisense 수정&#10;(Flatten, Conv2D...)" />
+    <MESSAGE value="intellisense 수정&#10;(Error 메시지 수정,&#10;Dense, Flatten, layer.add)" />
+    <option name="LAST_COMMIT_MESSAGE" value="intellisense 수정&#10;(Error 메시지 수정,&#10;Dense, Flatten, layer.add)" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <breakpoint enabled="true" type="java-exception">
-          <properties class="java.lang.NullPointerException" package="java.lang" />
-          <option name="timeStamp" value="20" />
-        </breakpoint>
         <breakpoint enabled="true" type="java-exception">
           <properties class="java.lang.ArrayIndexOutOfBoundsException" package="java.lang" />
           <option name="timeStamp" value="37" />
@@ -305,6 +326,7 @@
     <watches-manager>
       <configuration name="GradleRunConfiguration">
         <watch expression="TensorMergerEC" />
+        <watch expression="((java.util.ImmutableCollections.ListN)this.Codelines).get(21)" custom="java.util.ImmutableCollections.ListN,net.bit41.blockintellisense.modelerrorchecker.ValueErrorChecker" />
       </configuration>
     </watches-manager>
   </component>

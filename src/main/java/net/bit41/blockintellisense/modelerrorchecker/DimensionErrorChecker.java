@@ -66,7 +66,7 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                                 input_layer outputDim[%d] : layer%d inputDim[%d] is Different.
                                 ErrorLine %d
                                 """,
-                                inputDim, recvId,recvDim, getErrorLineIdx(recvId))
+                                inputDim, recvId, recvDim, getErrorLineIdx(recvId))
                 ));
                 return mes;
             }
@@ -83,12 +83,13 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                 int recvDim = recvLayerType.input_Dim();
                 if(sendDim != recvDim && sendDim != 0 && recvDim != 0) {
                     mes.add(new DimensionError(
-                            layer.id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),
+                            recvLayer_id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),
                             String.format("""
-                                    layer%d, SendDim[%d] : layer%d receiveDim[%d] is Different.
+                                    Error : Block %d | %s
+                                    layer%d SendDim[%d], layer%d receiveDim[%d] is Different.
                                     line %d
                                     """,
-                                    layer.id, sendDim, recvLayer_id, recvDim, getErrorLineIdx(recvLayer_id))
+                                    recvLayer_id,recvLayerType,layer.id, sendDim, recvLayer_id, recvDim, getErrorLineIdx(recvLayer_id))
                     ));
                     return mes;
                 }
