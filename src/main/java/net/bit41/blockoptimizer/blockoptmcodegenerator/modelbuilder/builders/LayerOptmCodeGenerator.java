@@ -85,7 +85,7 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 				List<Object> choice = paramConfig.choices.get(i);
 				choicesStr.append("[");
 				for (int j = 0; j < choice.size(); j++) {
-					choicesStr.append(choice.get(j));
+					choicesStr.append(choice.get(j).toString());
 					if (j < choice.size() - 1) choicesStr.append(",");
 				}
 				choicesStr.append("]");
