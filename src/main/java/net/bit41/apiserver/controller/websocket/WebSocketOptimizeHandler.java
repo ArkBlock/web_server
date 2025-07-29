@@ -4,10 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
-import net.bit41.apiserver.dto.websocket.optimize.OptimizeInitPacket;
-import net.bit41.apiserver.dto.websocket.optimize.OptimizePacket;
-import net.bit41.apiserver.dto.websocket.optimize.OptimizePacketId;
-import net.bit41.apiserver.dto.websocket.optimize.OptimizeRuntimeErrorAckPacket;
+import net.bit41.apiserver.dto.websocket.optimize.*;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.task.CodeRunner;
@@ -142,12 +139,26 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
                 jsonMapper,
                 runner.getRunId(),
                 session
-        ));
+        ), taskExecutor);
         sessionData.setRunSockTask(sockTask);
+
+        var keepAliveTask = CompletableFuture.runAsync(() -> {
+            while (session.isOpen()) {
+                try {
+                    Thread.sleep(20_000L);
+
+                    session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(OptimizeProgressAckPacket.builder().build())));
+                } catch (InterruptedException | IOException ex) {
+                    // no-op
+                }
+            }
+        }, taskExecutor);
 
         // The handler to close websocket.
         CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
             log.info("The websocket optimize connection({}) tasks are completed!", session.getRemoteAddress());
+
+            keepAliveTask.cancel(true);
 
             try {
                 session.close();

@@ -4,6 +4,8 @@ public enum OptimizePacketId {
     Init,
     InitAck,
 
+    ProgressAck,
+
     EndAck,
 
     RuntimeErrorAck
