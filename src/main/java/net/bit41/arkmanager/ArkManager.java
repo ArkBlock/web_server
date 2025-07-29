@@ -12,7 +12,6 @@ import net.bit41.blockoptimizer.OptmManager;
 import net.bit41.codegenerator.ModelCodeGenerator;
 import net.bit41.blockpreprocessor.DataBlockPreprocesserManager;
 
-import javax.print.DocFlavor;
 import java.util.List;
 import java.util.Objects;
 
