@@ -2,16 +2,16 @@
   "layers": {
     "conv_2d": {
       "filters": { "type": "int", "min": 16, "max": 256 },
-      "kernel_size": { "type": "categorical", "choices": [[3,3], [5,5]] }
+      "kernel_size": { "type": "categorical", "choices": [[3,3], [5,5], [7,7], [9,9]] }
     },
     "dense": {
       "units": { "type": "int", "min": 16, "max": 256 }
     },
     "dropout": {
-      "rate": { "type": "float", "min": 0.0, "max": 0.5 }
+      "rate": { "type": "float", "min": 1e-5, "max": 1e-1}
     },
     "max_pooling_2d": {
-      "pool_size": { "type": "categorical", "choices": [[2,2], [4,4]] }
+      "pool_size": { "type": "categorical", "choices": [[2,2], [4,4], [6,6], [8,8]] }
     }
   }
 }
