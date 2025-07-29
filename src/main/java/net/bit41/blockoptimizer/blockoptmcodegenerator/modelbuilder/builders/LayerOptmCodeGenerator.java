@@ -91,12 +91,12 @@ public class LayerOptmCodeGenerator extends OptmCodeGenerator {
 
 					if (isNested) {
 						List<?> innerList = (List<?>) elem;
-						choicesStr.append("[");
+						choicesStr.append("(");
 						for (int j = 0; j < innerList.size(); j++) {
 							choicesStr.append(innerList.get(j).toString());
 							if (j < innerList.size() - 1) choicesStr.append(",");
 						}
-						choicesStr.append("]");
+						choicesStr.append(")");
 					} else {
 						choicesStr.append(elem.toString());
 					}
