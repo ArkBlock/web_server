@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
+import net.bit41.apiserver.controller.websocket.data.WebSocketOptimizeSessionData;
 import net.bit41.apiserver.dto.websocket.optimize.*;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
@@ -35,7 +36,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
     private final ObjectMapper jsonMapper;
 
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
-    private final Map<String, WebSocketSessionData> sessionDataMap = new ConcurrentHashMap<>();
+    private final Map<String, WebSocketOptimizeSessionData> sessionDataMap = new ConcurrentHashMap<>();
 
     @Override
     public void afterConnectionEstablished(@NotNull WebSocketSession session) throws Exception {
@@ -52,6 +53,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
             var sessionData = sessionDataMap.get(session.getId());
 
             sessionData.getRunner().exit();
+            sessionData.getKeepAliveTask().cancel(true);
             sessionData.getRunTask().cancel(true);
             sessionData.getRunSockTask().cancel(true);
 
@@ -111,7 +113,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
         var serverChannel = unixSocketManager.init(runner.getRunId());
 
         // Init session data
-        var sessionData = new WebSocketSessionData(System.currentTimeMillis(), runner);
+        var sessionData = new WebSocketOptimizeSessionData(System.currentTimeMillis(), runner);
         sessionDataMap.put(session.getId(), sessionData);
 
         // Run the code.
@@ -154,12 +156,11 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
                 }
             }
         }, taskExecutor);
+        sessionData.setKeepAliveTask(keepAliveTask);
 
         // The handler to close websocket.
         CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
             log.info("The websocket optimize connection({}) tasks are completed!", session.getRemoteAddress());
-
-            keepAliveTask.cancel(true);
 
             try {
                 session.close();

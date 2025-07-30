@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
+import net.bit41.apiserver.controller.websocket.data.WebSocketTrainSessionData;
 import net.bit41.apiserver.dto.websocket.train.*;
 import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
 import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
@@ -43,7 +44,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
     private final DatasetRepository datasetRepository;
 
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
-    private final Map<String, WebSocketSessionData> sessionDataMap = new ConcurrentHashMap<>();
+    private final Map<String, WebSocketTrainSessionData> sessionDataMap = new ConcurrentHashMap<>();
 
     @Override
     public void afterConnectionEstablished(@NotNull WebSocketSession session) throws Exception {
@@ -166,7 +167,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(ackPacket)));
 
         // Init session data
-        var sessionData = new WebSocketSessionData(System.currentTimeMillis(), runner);
+        var sessionData = new WebSocketTrainSessionData(System.currentTimeMillis(), runner);
         sessionDataMap.put(session.getId(), sessionData);
 
         // Run the code.

@@ -1,4 +1,4 @@
-package net.bit41.apiserver.controller.websocket;
+package net.bit41.apiserver.controller.websocket.data;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -11,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 @Getter
 @Setter
 @RequiredArgsConstructor
-public class WebSocketSessionData {
+public abstract class AbstractWebSocketSessionData {
     private final long startTime;
     private final CodeRunner runner;
 
