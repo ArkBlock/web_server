@@ -80,7 +80,7 @@ dependencies {
     implementation("net.bit41:blockdata:0.1.0-20250717.004426-9")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
     implementation("net.bit41:blockintellisense:0.1.0-20250729.132733-25")
-    implementation("net.bit41:blockpreprocessor:0.1.0-20250721.013517-12")
+    implementation("net.bit41:blockpreprocessor:0.1.0-20250730.121220-15")
     implementation("net.bit41:codegenerator:0.1.0-20250718.062412-27")
     implementation("net.bit41:blockoptimizer:0.1.0-20250729.082932-28")
 
