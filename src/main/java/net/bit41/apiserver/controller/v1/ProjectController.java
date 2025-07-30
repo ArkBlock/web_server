@@ -195,6 +195,6 @@ public class ProjectController {
             @ApiResponse(responseCode = "200", description = "성공적인 응답입니다. 삭제된 프로젝트가 없어도, 반환됩니다.", content = @Content)
     })
     public void deleteProjects(@AuthenticationPrincipal ApiUserDetails user) {
-        projectRepository.deleteAll();
+        projectRepository.deleteAllByUser(user.getUser());
     }
 }

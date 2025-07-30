@@ -13,4 +13,6 @@ public interface ProjectRepository extends JpaRepository<ProjectEntity, UUID> {
     List<ProjectEntity> findAllByUser(UserEntity user);
 
     Optional<ProjectEntity> findByIdAndUser(UUID id, UserEntity user);
+
+    void deleteAllByUser(UserEntity user);
 }
