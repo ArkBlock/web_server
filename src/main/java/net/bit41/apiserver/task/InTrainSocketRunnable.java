@@ -2,7 +2,7 @@ package net.bit41.apiserver.task;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
-import net.bit41.apiserver.controller.websocket.data.AbstractWebSocketSessionData;
+import net.bit41.apiserver.controller.websocket.data.WebSocketTrainSessionData;
 import net.bit41.apiserver.dto.internal.train.*;
 import net.bit41.apiserver.dto.websocket.train.TrainEndAckPacket;
 import net.bit41.apiserver.dto.websocket.train.TrainPacket;
@@ -19,7 +19,7 @@ import java.util.UUID;
 public class InTrainSocketRunnable extends AbstractInSocketRunnable {
 
     private final WebSocketSession session;
-    private final AbstractWebSocketSessionData sessionData;
+    private final WebSocketTrainSessionData sessionData;
     private final long progressMinInterval;
 
     private long lastProgressSendTime = -1;
@@ -35,7 +35,7 @@ public class InTrainSocketRunnable extends AbstractInSocketRunnable {
     private Float[] valLoss;
     private Float[] valAcc;
 
-    public InTrainSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, WebSocketSession session, AbstractWebSocketSessionData sessionData, long progressMinInterval) {
+    public InTrainSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, WebSocketSession session, WebSocketTrainSessionData sessionData, long progressMinInterval) {
         super(unixSocketManager, mapper, runId);
 
         this.session = session;

@@ -9,6 +9,7 @@ import net.bit41.blockdata.modeldto.ModelConfig;
 @Getter
 @ToString
 public class OptimizeEndAckPacket implements OptimizePacket {
+    private long duration;
     private ModelConfig project;
 
     @Override

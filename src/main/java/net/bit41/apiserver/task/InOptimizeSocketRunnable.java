@@ -2,6 +2,7 @@ package net.bit41.apiserver.task;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.controller.websocket.data.WebSocketOptimizeSessionData;
 import net.bit41.apiserver.dto.internal.optimize.InOptimizeEndPacket;
 import net.bit41.apiserver.dto.internal.optimize.InOptimizeInitPacket;
 import net.bit41.apiserver.dto.internal.optimize.InOptimizePacket;
@@ -19,11 +20,13 @@ import java.util.UUID;
 public class InOptimizeSocketRunnable extends AbstractInSocketRunnable {
 
     private final WebSocketSession session;
+    private final WebSocketOptimizeSessionData sessionData;
 
-    public InOptimizeSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, WebSocketSession session) {
+    public InOptimizeSocketRunnable(UnixSocketManager unixSocketManager, ObjectMapper mapper, UUID runId, WebSocketSession session, WebSocketOptimizeSessionData sessionData) {
         super(unixSocketManager, mapper, runId);
 
         this.session = session;
+        this.sessionData = sessionData;
     }
 
     @Override
@@ -51,7 +54,10 @@ public class InOptimizeSocketRunnable extends AbstractInSocketRunnable {
 
     private void handleInEndPacket(InOptimizeEndPacket packet) throws IOException {
         var wsPacket = OptimizeEndAckPacket.builder()
+                .duration(System.currentTimeMillis() - sessionData.getStartTime())
+
                 .project(packet.getProject())
+
                 .build();
 
         sendWebSocketPacket(wsPacket);

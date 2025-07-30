@@ -140,7 +140,8 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
                 unixSocketManager,
                 jsonMapper,
                 runner.getRunId(),
-                session
+                session,
+                sessionData
         ), taskExecutor);
         sessionData.setRunSockTask(sockTask);
 
