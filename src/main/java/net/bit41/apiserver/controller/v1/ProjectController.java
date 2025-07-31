@@ -16,6 +16,7 @@ import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.dto.v1.project.CopyProjectRequest;
 import net.bit41.apiserver.dto.v1.project.ProjectResponse;
 import net.bit41.apiserver.dto.v1.project.ProjectSimpleResponse;
 import net.bit41.apiserver.dto.v1.project.UpdateProjectRequest;
@@ -196,5 +197,42 @@ public class ProjectController {
     })
     public void deleteProjects(@AuthenticationPrincipal ApiUserDetails user) {
         projectRepository.deleteAllByUser(user.getUser());
+    }
+
+    @PostMapping(
+            path = "/copy",
+            produces = "application/json"
+    )
+    @Operation(
+            summary = "기존 프로젝트 기반으로 새 프로젝트를 복제합니다.",
+            description = "기존 프로젝트 기반으로 새 프로젝트를 복제합니다.",
+            tags = {"projects"},
+            security = {@SecurityRequirement(name = "securityCookie")}
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                    responseCode = "201",
+                    description = "성공적인 응답입니다.",
+                    headers = @Header(name = "Location", description = "복제된 새 프로젝트 정보를 구할 수 있는 주소입니다.", schema = @Schema(implementation = URI.class))
+            )
+    })
+    public ResponseEntity<Void> copyProject(
+            @AuthenticationPrincipal ApiUserDetails user,
+            @RequestBody CopyProjectRequest body,
+            HttpServletRequest request
+    ) throws URISyntaxException {
+        var project = projectRepository.findByIdAndUser(body.id(), user.getUser())
+                .orElseThrow(() -> new ApiProjectNotFoundException(body.id()));
+
+        var newProject = ProjectEntity.builder()
+                .user(user.getUser())
+                .name(body.name())
+                .description(project.getDescription())
+                .data(project.getData())
+                .build();
+        var copiedProject = projectRepository.save(newProject);
+
+        var userUri = new URI(String.format("%s/%s", request.getRequestURI(), copiedProject.getId()));
+        return ResponseEntity.created(userUri).build();
     }
 }
