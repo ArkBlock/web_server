@@ -48,7 +48,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         List<Integer> values = new ArrayList<>();
         switch (inputType) {
             case InputType.Mnist, InputType.FashionMnist -> values.add(28 * 28);
-            case InputType.Cifar10 -> values.addAll(List.of(32, 32, 3));
+            case InputType.Cifar10, InputType.Cifar100 -> values.addAll(List.of(32, 32, 3));
             default -> values.addAll(List.of(0, 0));
         }
 
@@ -125,8 +125,8 @@ public class ValueErrorChecker extends ModelErrorChecker {
     }
 
     private boolean poolWork(Map<String, Object> options, int blockId, List<Integer> values) {
-        List<Integer> value = (List<Integer>) options.get("pool_size");
-        List<Integer> strides = (List<Integer>) options.get("strides");
+        List<Integer> value = (List<Integer>)options.get("pool_size");
+        List<Integer> strides = (List<Integer>)options.get("strides");
         String padding = (String) options.get("padding");
 
         boolean isError = false;
@@ -194,161 +194,3 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return false;
     }
 }
-    /*private boolean DefaultWork(List<Integer> values, LayerConfig layer , int __not_use__) {
-            List<Integer> units = new ArrayList<>();
-
-        LayerType type = layerTypeMap.get(layer.id);
-        switch (type) {
-            case LayerType.Dense:
-                int unit = (int) layer.options.get("units");
-                units.add(unit);
-                valuesMap.put(layer.id, units);
-                break;
-            case LayerType.Flatten:
-                // Flatten 레이어 타입에서 가장 가까운 상위 Convolution 에서 filters 값 가져오기
-                *//*
-                 * prevId로, Conv가 존재하는 지 확인.
-                 * 만약 존재하지 않는다면, layer.id--
-                 *//*
-                List<Integer> typecheck = graph.getPrev(layer.id);
-                for (int i = 0; i < typecheck.size(); i++) {
-                    LayerType prevType = layerTypeMap.get(typecheck.get(i));
-                    List<Integer> result = new ArrayList<>();
-                    switch (prevType) {
-                        case Conv1D, Conv2D, Conv3D:
-                            int value = 1;
-                            for (int val : values) {
-                                value *= val;
-                            }
-                            result.clear();
-                            result.add(value);
-                            break;
-                        default:
-                            if (layer.id > 1) {
-                                layer.id--;
-                            }
-                            break;
-                    }
-                    if (typecheck.isEmpty()) {
-                        int value = 1;
-                        for (int val : values) {
-                            value *= val;
-                        }
-                        values.clear();
-                        values.add(value);
-                        valuesMap.put(layer.id, values);
-                    }
-                }
-        }
-        return false;
-    }
-}*/
-
-
-// Conv2D psy
-/*
- private boolean conv1dWork(Map<String, Object> options, int blockId, List<Integer> values) {
-        String v = options.get("kernel_size").toString();
-        int kernel_x = Integer.parseInt(v);
-
-        int result_x = values.getFirst() - kernel_x + 1;
-        valuesMap.put(blockId, List.of(result_x));
-        return result_x <= 0;
-    }
-
-    private boolean conv2dWork(Map<String, Object> options, int blockId, List<Integer>values) {
-        String v = options.get("kernel_size").toString();
-        String[] value;
-
-        if (v.contains("[") && v.contains("]")) {
-            String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
-            value = v1.split(",");
-        } else {
-            value = new String[]{v, v};
-        }
-
-        int kernel_x = Integer.parseInt(value[0]);
-        int kernel_y = Integer.parseInt(value[1]);
-
-        int result_x = values.getFirst() - kernel_x + 1;
-        int result_y = values.getFirst()+1 - kernel_y + 1;
-
-        valuesMap.put(blockId, List.of(result_x, result_y));
-        return result_x <= 0 || result_y <= 0;
-    }
-
-    private boolean conv3dWork(Map<String, Object> options, int blockId, List<Integer> values) {
-        String v = options.get("kernel_size").toString();
-
-        String[] value;
-        if(v.contains("[") && v.contains("]")) {
-            String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
-            value = v1.split(",");
-        } else {
-            value = new String[]{v, v, v};
-        }
-
-        int kernel_x = Integer.parseInt(value[0]);
-        int kernel_y = Integer.parseInt(value[1]);
-        int kernel_z = Integer.parseInt(value[2]);
-
-        int result_x = values.getFirst() - kernel_x + 1;
-        int result_y = values.getFirst()+1 - kernel_y + 1;
-        int result_z = values.getFirst()+2 - kernel_z + 1;
-
-        valuesMap.put(blockId, List.of(result_x, result_y, result_z));
-        return result_x <= 0 || result_y <= 0 || result_z <= 0;
-    }
- */
-
-// Pooling etc.
-/*private boolean Pool1dWork(Map<String, Object> options, int blockId, List<Integer> values) {
-    String v = options.get("pool_size").toString();
-    int pooling_x = Integer.parseInt(v);
-
-    int result_x = values.getFirst() / pooling_x;
-    valuesMap.put(blockId, List.of(result_x));
-    return result_x <= 0;
-}
-
-private boolean Pool2dWork(Map<String, Object> options, int blockId, List<Integer> values) {
-    String v = options.get("pool_size").toString();
-    String[] value;
-
-    if (v.contains("[") && v.contains("]")) {
-        String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
-        value = v1.split(",");
-    } else {
-        value = new String[]{v, v};
-    }
-    int pooling_x = Integer.parseInt(value[0]);
-    int pooling_y = Integer.parseInt(value[1]);
-
-    int result_x = values.getFirst() / pooling_x;
-    int result_y = values.getFirst()+1 / pooling_y;
-
-    valuesMap.put(blockId, List.of(result_x, result_y));
-    return result_x <= 0 || result_y <= 0;
-}
-
-private boolean Pool3dWork(Map<String, Object> options, int blockId, List<Integer> values) {
-    String v = options.get("pool_size").toString();
-
-    String[] value;
-    if (v.contains("[") && v.contains("]")) {
-        String v1 = v.replace("[", "").replace("]", "").replace(" ", "");
-        value = v1.split(",");
-    } else {
-        value = new String[]{v, v, v};
-    }
-    int pooling_x = Integer.parseInt(value[0]);
-    int pooling_y = Integer.parseInt(value[1]);
-    int pooling_z = Integer.parseInt(value[2]);
-
-    int result_x = values.getFirst() / pooling_x;
-    int result_y = values.getFirst()+1 / pooling_y;
-    int result_z = values.getFirst()+2 / pooling_z;
-
-    valuesMap.put(blockId, List.of(result_x, result_y, result_z));
-    return result_x <= 0 || result_y <= 0 || result_z <= 0;
-}*/
