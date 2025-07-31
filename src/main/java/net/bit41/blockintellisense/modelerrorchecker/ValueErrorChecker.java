@@ -164,22 +164,12 @@ public class ValueErrorChecker extends ModelErrorChecker {
                  * prevId로, Conv가 존재하는 지 확인.
                  * 만약 존재하지 않는다면, layer.id--
                  */
-                List<Integer> prevId = graph.getPrev(layer.id);
+                List<Integer> prevIds = graph.getPrev(layer.id);
                 int value = 1;
-                    LayerType prevType = layerTypeMap.get(prevId.getFirst());
-                    switch (prevType) {
-                        case Conv1D, Conv2D, Conv3D:
-                            for (int val : values) {
-                                value *= val;
-                            }
-                            break;
-                        default:
-                            if (layer.id > 1) {
-                                layer.id--;
-                            }
-                            break;
+                    for (int val : values) {
+                        value *= val;
                     }
-                    if (prevId.isEmpty()) {
+                    if (prevIds.isEmpty()) {
                         value = 1;
                         for (int val : values) {
                             value *= val;
