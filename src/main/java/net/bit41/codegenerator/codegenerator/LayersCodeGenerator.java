@@ -47,18 +47,7 @@ public class LayersCodeGenerator extends CodeGenerator {
 	//===========================================
 	private void createLayersCode(){
 		for(int id : modelGraph.getInputLayerIds()){
-			LayerCodeGenerator layerCodeGenerator;
-			if(modelGraph.getOutputLayerIds().contains(id))
-				layerCodeGenerator = new LayerCodeGenerator(
-						layerConfigMap.get(id),
-						"output_layer",
-						null);
-			else {
-				layerCodeGenerator = new LayerCodeGenerator(
-						layerConfigMap.get(id),
-						String.format("layer%d", id),
-						null);
-			}
+			LayerCodeGenerator layerCodeGenerator = LayerCodeGenerator(id);
 			layersBlockCodes.add(layerCodeGenerator.getCode());
 			isVisit.put(id , true);
 		}
@@ -78,19 +67,7 @@ public class LayersCodeGenerator extends CodeGenerator {
 		//--------------------------
 		while(!searchIds.isEmpty()){
 			int id = searchIds.poll();
-			LayerCodeGenerator layerCodeGenerator;
-			if(modelGraph.getOutputLayerIds().contains(id))
-				layerCodeGenerator = new LayerCodeGenerator(
-						layerConfigMap.get(id),
-						"output_layer",
-						modelGraph.getPrev(id));
-			else {
-				layerCodeGenerator = new LayerCodeGenerator(
-						layerConfigMap.get(id),
-						String.format("layer%d", id),
-						modelGraph.getPrev(id));
-			}
-
+			LayerCodeGenerator layerCodeGenerator = LayerCodeGenerator(id);
 			if(!isVisit.get(id) && isAllVisit(id)) {
 				layersBlockCodes.add(layerCodeGenerator.getCode());
 				isVisit.put(id,true);
@@ -116,5 +93,20 @@ public class LayersCodeGenerator extends CodeGenerator {
 			}
 		}
 		return true;
+	}
+	private LayerCodeGenerator LayerCodeGenerator(int id){
+		LayerCodeGenerator layerCodeGenerator;
+		if(modelGraph.getOutputLayerIds().contains(id))
+			layerCodeGenerator = new LayerCodeGenerator(
+					layerConfigMap.get(id),
+					"output_layer",
+					modelGraph.getPrev(id));
+		else {
+			layerCodeGenerator = new LayerCodeGenerator(
+					layerConfigMap.get(id),
+					String.format("layer%d", id),
+					modelGraph.getPrev(id));
+		}
+		return layerCodeGenerator;
 	}
 }

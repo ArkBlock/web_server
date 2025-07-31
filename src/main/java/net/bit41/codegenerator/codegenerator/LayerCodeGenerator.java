@@ -37,11 +37,11 @@ public class LayerCodeGenerator extends CodeGenerator {
 				from keras import layers
 				""";
 		String optCode = createOptionCode();
-		if(inputIds == null) {
+		if(inputIds.isEmpty()) {
 			super.code.workCode = String.format(
 					"%s = layers.%s(%s)(input_layer)", layerName , type, optCode);
 		}
-		else if(inputIds.size() <= 1) {
+		else if(inputIds.size() == 1) {
 			super.code.workCode = String.format(
 					"%s = layers.%s(%s)(layer%d)", layerName , type, optCode , inputIds.getFirst());
 		}
