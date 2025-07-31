@@ -83,10 +83,10 @@ public class ValueErrorChecker extends ModelErrorChecker {
                 else {
                     String msg = String.format(
                             """
-                                    Value Error.
-                                    Error : Probably the value of the output_layer is zero.
-                                    ErrorLine: %d,
-                                    """,
+                            Value Error.
+                            Error : Probably the value of the output_layer is zero.
+                            ErrorLine: %d,
+                            """,
                             getErrorLineIdx(layers.getLast().id));
                     mes.add(new ValueError(layers.getLast().id, getErrorLineIdx(layers.getLast().id), msg));
                     return mes;
@@ -130,9 +130,9 @@ public class ValueErrorChecker extends ModelErrorChecker {
         String padding = (String) options.get("padding");
 
         boolean isError = false;
-        if (values.size() != value.size()) {
+        /*if (values.size() != value.size()) {
             return true;
-        }
+        }*/
         for (int i = 0; i < value.size(); i++) {
             //values.set(i, values.get(i) / value.get(i));
             if (Objects.equals(padding, "valid")) {
@@ -148,7 +148,6 @@ public class ValueErrorChecker extends ModelErrorChecker {
         valuesMap.put(blockId, saveval);
         return isError;
     }
-
 
     private boolean DefaultWork(List<Integer> values, LayerConfig layer) {
         LayerType type = layerTypeMap.get(layer.id);
