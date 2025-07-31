@@ -28,7 +28,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         initLayerTypeMap();
     }
 
-    public Map<Integer, List<Integer>> getValueMap(){
+    public Map<Integer, List<Integer>> getValueMap() {
         return valuesMap;
     }
 
@@ -48,13 +48,12 @@ public class ValueErrorChecker extends ModelErrorChecker {
         List<Integer> values = new ArrayList<>();
         switch (inputType) {
             case InputType.Mnist, InputType.FashionMnist -> values.add(28 * 28);
-            case InputType.Cifar10 -> values.addAll(List.of(32, 32));
+            case InputType.Cifar10 -> values.addAll(List.of(32, 32, 3));
             default -> values.addAll(List.of(0, 0));
         }
 
         /// pooling을 과도하게 할 경우, value가 손실되는 오류에 대해 메시지 보내주기
         for (LayerConfig layer : layers) {
-
             boolean isError = switch (layer.type) {
                 case LayerType.Conv1D,
                      LayerType.Conv2D,
@@ -65,10 +64,10 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      LayerType.AveragePooling2D,
                      LayerType.MaxPooling3D,
                      LayerType.AveragePooling3D -> poolWork(layer.options, layer.id, values);
-                default -> DefaultWork(layer.options, values);
+                default -> DefaultWork(values, layer);
             };
             if (isError) {
-                if(layer.id != layers.getLast().id) {
+                if (layer.id != layers.getLast().id) {
                     String msg = String.format("""
                                     Value Error.
                                     Error : Probably the value of the layer%d is zero.
@@ -81,14 +80,13 @@ public class ValueErrorChecker extends ModelErrorChecker {
                 }
                 ///
                 /// 마지막 레이어일 경우, 레이어ID가 아닌 output_layer로 보내주기
-                else
-                {
+                else {
                     String msg = String.format(
                             """
-                            Value Error.
-                            Error : Probably the value of the output_layer is zero.
-                            ErrorLine: %d,
-                            """,
+                                    Value Error.
+                                    Error : Probably the value of the output_layer is zero.
+                                    ErrorLine: %d,
+                                    """,
                             getErrorLineIdx(layers.getLast().id));
                     mes.add(new ValueError(layers.getLast().id, getErrorLineIdx(layers.getLast().id), msg));
                     return mes;
@@ -101,33 +99,35 @@ public class ValueErrorChecker extends ModelErrorChecker {
     private boolean convWork(Map<String, Object> options, int blockId, List<Integer> values) {
         List<Integer> value = (List<Integer>) options.get("kernel_size");
         List<Integer> strides = (List<Integer>) options.get("strides");
+        Integer filters = (Integer) options.get("filters");
 
-        String padding = (String)options.get("padding");
+        String padding = (String) options.get("padding");
 
         boolean isError = false;
-        if (values.size() != value.size()) {
+/*        if (values.size() != value.size()) {
             return true;
-        }
-        for (int i = 0; i < values.size(); i++) {
+        }*/
+        for (int i = 0; i < value.size(); i++) {
             //values.set(i, values.get(i) - value.get(i) + 1);
-            if(Objects.equals(padding, "valid")) {
+            if (Objects.equals(padding, "valid")) {
                 values.set(i, ((values.get(i) - value.get(i)) / strides.get(i)) + 1);
-            }
-            else if(Objects.equals(padding, "same")){
+            } else if (Objects.equals(padding, "same")) {
                 values.set(i, values.get(i) / strides.get(i));
             }
         }
+        values.set(values.size() - 1, filters);
         for (Integer result : values) {
             isError = isError || (result <= 0);
         }
-        valuesMap.put(blockId, values);
+        List<Integer> saveval = new ArrayList<>(values);
+        valuesMap.put(blockId, saveval);
         return isError;
     }
 
     private boolean poolWork(Map<String, Object> options, int blockId, List<Integer> values) {
         List<Integer> value = (List<Integer>) options.get("pool_size");
         List<Integer> strides = (List<Integer>) options.get("strides");
-        String padding = (String)options.get("padding");
+        String padding = (String) options.get("padding");
 
         boolean isError = false;
         if (values.size() != value.size()) {
@@ -135,76 +135,114 @@ public class ValueErrorChecker extends ModelErrorChecker {
         }
         for (int i = 0; i < value.size(); i++) {
             //values.set(i, values.get(i) / value.get(i));
-            if(Objects.equals(padding, "valid")) {
+            if (Objects.equals(padding, "valid")) {
                 values.set(i, ((values.get(i) - value.get(i)) / strides.get(i)) + 1);
-            }
-            else if(Objects.equals(padding, "same")){
+            } else if (Objects.equals(padding, "same")) {
                 values.set(i, values.get(i) / strides.get(i));
             }
         }
         for (Integer result : values) {
             isError = isError || (result <= 0);
         }
-        valuesMap.put(blockId, values);
+        List<Integer> saveval = new ArrayList<>(values);
+        valuesMap.put(blockId, saveval);
         return isError;
     }
 
-    private boolean DefaultWork(Map<String, Object> options, List<Integer> values) {
-        for (var layer : layers) {
-            //layer.id
-            List<Integer> units = new ArrayList<>();
-            LayerType type = layerTypeMap.get(layer.id);
-            switch (type) {
-                case LayerType.Dense:
-                    int unit = (int)layer.options.get("units");
-                    units.add(unit);
-                    valuesMap.put(layer.id, units);
-                    break;
-                case LayerType.Flatten:
-                    // Flatten 레이어 타입에서 가장 가까운 상위 Convolution 에서 filters 값 가져오기
-                    /*
-                     * prevId로, Conv가 존재하는 지 확인.
-                     * 만약 존재하지 않는다면, layer.
-                     */
-                    int id = layer.id;
-                    while (true) {
-                        List<Integer> typecheck = graph.getPrev(id);
-                        for (int i = 0; i < typecheck.size(); i++) {
-                            LayerType prevType = layerTypeMap.get(id);
-                            switch (prevType) {
-                                case Conv1D, Conv2D, Conv3D:
-                                    int filters = Integer.parseInt(options.get("filters").toString());
-                                    int value = 1;
-                                    for (int val : values) {
-                                        value *= val;
-                                    }
-                                    value *= filters;
-                                    values.clear();
-                                    values.add(value);
-                                    break;
-                                default:
-                                    if (id > 1) {
-                                        id--;
-                                    }
-                                    break;
-                            }
-                            if(typecheck.isEmpty()){
-                                int value = 1;
-                                for (int val : values) {
-                                    value *= val;
-                                }
-                                values.clear();
-                                values.add(value);
-                            }
-                        }
-                        break;
-                    }
 
-            }
-        }
+    private boolean DefaultWork(List<Integer> values, LayerConfig layer) {
+        LayerType type = layerTypeMap.get(layer.id);
+        switch (type) {
+            case LayerType.Dense:
+                List<Integer> units = new ArrayList<>();
+                int unit = (int) layer.options.get("units");
+                units.add(unit);
+                valuesMap.put(layer.id, units);
+                break;
+            case LayerType.Flatten:
+                /* Flatten 레이어 타입에서 가장 가까운 상위 Convolution 에서 filters 값 가져오기
+                 *
+                 * prevId로, Conv가 존재하는 지 확인.
+                 * 만약 존재하지 않는다면, layer.id--
+                 */
+                List<Integer> prevId = graph.getPrev(layer.id);
+                int value = 1;
+                    LayerType prevType = layerTypeMap.get(prevId.getFirst());
+                    switch (prevType) {
+                        case Conv1D, Conv2D, Conv3D:
+                            for (int val : values) {
+                                value *= val;
+                            }
+                            break;
+                        default:
+                            if (layer.id > 1) {
+                                layer.id--;
+                            }
+                            break;
+                    }
+                    if (prevId.isEmpty()) {
+                        value = 1;
+                        for (int val : values) {
+                            value *= val;
+                        }
+                    }
+                    values.clear();
+                    values.add(value);
+                    List<Integer> saveval = new ArrayList<>(values);
+                    valuesMap.put(layer.id, saveval);
+                }
         return false;
     }
 }
+    /*private boolean DefaultWork(List<Integer> values, LayerConfig layer , int __not_use__) {
+            List<Integer> units = new ArrayList<>();
+
+        LayerType type = layerTypeMap.get(layer.id);
+        switch (type) {
+            case LayerType.Dense:
+                int unit = (int) layer.options.get("units");
+                units.add(unit);
+                valuesMap.put(layer.id, units);
+                break;
+            case LayerType.Flatten:
+                // Flatten 레이어 타입에서 가장 가까운 상위 Convolution 에서 filters 값 가져오기
+                *//*
+                 * prevId로, Conv가 존재하는 지 확인.
+                 * 만약 존재하지 않는다면, layer.id--
+                 *//*
+                List<Integer> typecheck = graph.getPrev(layer.id);
+                for (int i = 0; i < typecheck.size(); i++) {
+                    LayerType prevType = layerTypeMap.get(typecheck.get(i));
+                    List<Integer> result = new ArrayList<>();
+                    switch (prevType) {
+                        case Conv1D, Conv2D, Conv3D:
+                            int value = 1;
+                            for (int val : values) {
+                                value *= val;
+                            }
+                            result.clear();
+                            result.add(value);
+                            break;
+                        default:
+                            if (layer.id > 1) {
+                                layer.id--;
+                            }
+                            break;
+                    }
+                    if (typecheck.isEmpty()) {
+                        int value = 1;
+                        for (int val : values) {
+                            value *= val;
+                        }
+                        values.clear();
+                        values.add(value);
+                        valuesMap.put(layer.id, values);
+                    }
+                }
+        }
+        return false;
+    }
+}*/
 
 
 // Conv2D psy

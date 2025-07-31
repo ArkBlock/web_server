@@ -34,6 +34,8 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 			if (prevIds.size() > 1) {
 				for (int id : prevIds) {
 					int errorLine = getErrorLineIdx(layer.id);
+					List<Integer>curValue = valuesMap.get(id);
+					List<Integer>stdvalue = valuesMap.get(prevIds.getFirst());
 					if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
 						mes.add(new TensorMergeError(layer.id, prevIds, errorLine,
 						String.format(
