@@ -14,13 +14,13 @@ public class CustomPreprocessor extends Preprocesser {
 
 	@Override
 	void preprocessing() {
-		super.importCode = """
+		super.blockCode.importCode = """
 				from keras.utils import image_dataset_from_directory
 				import numpy as np
 				import cv2
 				import os
 				""";
-		super.workCode = String.format("""
+		super.blockCode.workCode = String.format("""
 				train_image_dir = "/app/datasets/%d/train"
 				test_image_dir = "/app/datasets/%d/test"
 				
