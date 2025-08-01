@@ -449,6 +449,18 @@
 | data_format | `channels_last` 또는 `channels_first` 문자열입니다. |
 |  keepdims   |                   불형입니다.                    |
 
+#### batch_normalization
+
+|       설정 키        |                          설정 값                           |
+|:-----------------:|:-------------------------------------------------------:|
+|       axis        |                정규화되어야 할 축을 정합니다. 정수입니다.                 |
+|     momentum      |                  이동 평균의 모멘텀입니다. 실수입니다.                  |
+|      epsilon      |     0으로 나누는 것을 피하기 위해 분산에 작은 부동 소수점을 추가합니다. 실수입니다.      |
+|      center       | `true`이면 정규화된 텐서에 베타의 오프셋을 추가합니다. `true` 또는 `false`입니다. |
+|       scale       |        `true`이면 감마를 곱합니다. `true` 또는 `false`입니다.         |
+| beta_initializer  |                     베타 가중치를 초기화합니다.                     |
+| gamma_initializer |                   감마 가중치에 대한 초기화합니다.                    |
+
 #### dropout
 
 | 설정 키 |                설정 값                |
