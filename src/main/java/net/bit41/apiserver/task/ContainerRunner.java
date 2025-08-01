@@ -20,7 +20,7 @@ import java.util.UUID;
 
 @Getter
 @Slf4j
-public class CodeRunner {
+public class ContainerRunner {
 
     private final UUID runId;
     private final DockerImageName image;
@@ -33,7 +33,7 @@ public class CodeRunner {
     private final FileManager fileManager;
     private GenericContainer<?> container;
 
-    public CodeRunner(FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths) {
+    public ContainerRunner(FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths) {
         this.fileManager = fileManager;
         this.image = image;
         this.code = code;

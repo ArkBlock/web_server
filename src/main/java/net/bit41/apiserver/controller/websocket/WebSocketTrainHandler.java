@@ -11,7 +11,7 @@ import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.repository.DatasetRepository;
-import net.bit41.apiserver.task.CodeRunner;
+import net.bit41.apiserver.task.ContainerRunner;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.InputType;
@@ -147,7 +147,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         }
 
         // Init CodeRunner
-        var runner = new CodeRunner(
+        var runner = new ContainerRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
                 code.getCode(),

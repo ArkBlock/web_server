@@ -10,7 +10,7 @@ import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.dto.test.TestRunRequest;
 import net.bit41.apiserver.dto.test.TestRunResponse;
 import net.bit41.apiserver.manager.FileManager;
-import net.bit41.apiserver.task.CodeRunner;
+import net.bit41.apiserver.task.ContainerRunner;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.modelcode.ModelCode;
 import org.springframework.web.bind.annotation.*;
@@ -60,7 +60,7 @@ public class TestController {
     public TestRunResponse run(@RequestBody TestRunRequest body) throws Exception {
         var code = arkManager.getTrainModelCode(body.project(), body.codeLang());
 
-        var runner = new CodeRunner(
+        var runner = new ContainerRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
                 code.getCode(),

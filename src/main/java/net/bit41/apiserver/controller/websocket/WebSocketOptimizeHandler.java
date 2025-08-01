@@ -8,7 +8,7 @@ import net.bit41.apiserver.controller.websocket.data.WebSocketOptimizeSessionDat
 import net.bit41.apiserver.dto.websocket.optimize.*;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
-import net.bit41.apiserver.task.CodeRunner;
+import net.bit41.apiserver.task.ContainerRunner;
 import net.bit41.apiserver.task.InOptimizeSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
 import org.jetbrains.annotations.NotNull;
@@ -101,7 +101,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
         // Init CodeRunner
-        var runner = new CodeRunner(
+        var runner = new ContainerRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiOptimizeImage(),
                 arkManager.getOptimizerCode(packet.getProject(), packet.getCodeLang()).getCode(),
