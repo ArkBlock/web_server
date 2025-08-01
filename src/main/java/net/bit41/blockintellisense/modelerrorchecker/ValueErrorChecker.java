@@ -51,20 +51,20 @@ public class ValueErrorChecker extends ModelErrorChecker {
             case InputType.Cifar10, InputType.Cifar100 -> values.addAll(List.of(32, 32, 3));
             default -> values.addAll(List.of(0, 0));
         }
-
+        valuesMap.put(1, values);
         /// pooling을 과도하게 할 경우, value가 손실되는 오류에 대해 메시지 보내주기
         for (LayerConfig layer : layers) {
             boolean isError = switch (layer.type) {
                 case LayerType.Conv1D,
                      LayerType.Conv2D,
-                     LayerType.Conv3D -> convWork(layer.options, layer.id, values);
+                     LayerType.Conv3D -> convWork(layer.options, layer.id);
                 case LayerType.MaxPooling1D,
                      LayerType.AveragePooling1D,
                      LayerType.MaxPooling2D,
                      LayerType.AveragePooling2D,
                      LayerType.MaxPooling3D,
-                     LayerType.AveragePooling3D -> poolWork(layer.options, layer.id, values);
-                default -> DefaultWork(values, layer);
+                     LayerType.AveragePooling3D -> poolWork(layer.options, layer.id);
+                default -> DefaultWork(layer);
             };
             if (isError) {
                 if (layer.id != layers.getLast().id) {
@@ -96,17 +96,24 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return mes;
     }
 
-    private boolean convWork(Map<String, Object> options, int blockId, List<Integer> values) {
+    private boolean convWork(Map<String, Object> options, int blockId ) {
         List<Integer> value = (List<Integer>) options.get("kernel_size");
         List<Integer> strides = (List<Integer>) options.get("strides");
         Integer filters = (Integer) options.get("filters");
-
         String padding = (String) options.get("padding");
 
         boolean isError = false;
-/*        if (values.size() != value.size()) {
-            return true;
-        }*/
+        int prevId;
+        if(graph.getInputLayerIds().contains(blockId))
+        {
+            prevId = 1;
+        }
+        else
+        {
+            prevId = graph.getPrev(blockId).getFirst();
+        }
+        List<Integer> prevValues = valuesMap.get(prevId);
+        List<Integer> values = new ArrayList<>(prevValues);
         for (int i = 0; i < value.size(); i++) {
             //values.set(i, values.get(i) - value.get(i) + 1);
             if (Objects.equals(padding, "valid")) {
@@ -124,15 +131,23 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return isError;
     }
 
-    private boolean poolWork(Map<String, Object> options, int blockId, List<Integer> values) {
+    private boolean poolWork(Map<String, Object> options, int blockId) {
         List<Integer> value = (List<Integer>)options.get("pool_size");
         List<Integer> strides = (List<Integer>)options.get("strides");
         String padding = (String) options.get("padding");
 
         boolean isError = false;
-        /*if (values.size() != value.size()) {
-            return true;
-        }*/
+        int prevId;
+        if(graph.getInputLayerIds().contains(blockId))
+        {
+            prevId = 1;
+        }
+        else
+        {
+            prevId = graph.getPrev(blockId).getFirst();
+        }
+        List<Integer> prevValues = valuesMap.get(prevId);
+        List<Integer> values = new ArrayList<>(prevValues);
         for (int i = 0; i < value.size(); i++) {
             //values.set(i, values.get(i) / value.get(i));
             if (Objects.equals(padding, "valid")) {
@@ -149,8 +164,19 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return isError;
     }
 
-    private boolean DefaultWork(List<Integer> values, LayerConfig layer) {
+    private boolean DefaultWork(LayerConfig layer) {
         LayerType type = layerTypeMap.get(layer.id);
+        int prevId;
+        if(graph.getInputLayerIds().contains(layer.id))
+        {
+            prevId = 1;
+        }
+        else
+        {
+            prevId = graph.getPrev(layer.id).getFirst();
+        }
+        List<Integer> prevValues = valuesMap.get(prevId);
+        List<Integer> values = new ArrayList<>(prevValues);
         switch (type) {
             case LayerType.Dense:
                 List<Integer> units = new ArrayList<>();

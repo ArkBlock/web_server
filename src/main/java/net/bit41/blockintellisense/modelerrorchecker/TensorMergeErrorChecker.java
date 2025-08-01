@@ -34,14 +34,14 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 			if (prevIds.size() > 1) {
 				for (int id : prevIds) {
 					int errorLine = getErrorLineIdx(layer.id);
-					List<Integer>curValue = valuesMap.get(id);
-					List<Integer>stdvalue = valuesMap.get(prevIds.getFirst());
+					List<Integer> curValue = valuesMap.get(id);
+					List<Integer> stdValue = valuesMap.get(prevIds.getFirst());
 					if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
 						mes.add(new TensorMergeError(layer.id, prevIds, errorLine,
 						String.format(
 						"""
-						TensorDimension Error.
-						Error layer%d : The tensor dimensions of the incoming layers are different.
+						TensorMerge Error.
+						Error layer%d : The tensor Merge of the incoming layers are different.
 						PrevLayer : %s
 						CodeLine %d
 						"""
