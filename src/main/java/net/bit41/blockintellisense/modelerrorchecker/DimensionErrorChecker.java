@@ -11,15 +11,15 @@ import net.bit41.blockintellisense.modelerror.ModelError;
 
 import net.bit41.blockdata.modeldto.LayerConfig;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.awt.*;
+import java.util.*;
 import java.util.List;
-import java.util.Map;
 
 public class DimensionErrorChecker extends ModelErrorChecker {
     private final List<LayerConfig> layers;
     private final List<InputConfig> inputs;
     private final Map<Integer, LayerType> layerType;
+    private final Map<Integer, Integer> layerDim; // id -> Dimension
     private final ModelGraph graph;
 
 
@@ -27,14 +27,23 @@ public class DimensionErrorChecker extends ModelErrorChecker {
         this.layers = modelConfig.layers;
         this.inputs = modelConfig.inputs;
         this.layerType = new HashMap<>();// id -> layerType
+        this.layerDim = new HashMap<>();// id -> Dimension
         this.graph = new ModelGraph(layers); // 연결된 레이어 id
         super.Codelines = Codelines;
+        initLayerDimension();
         initLayerType();
     }
 
     private void initLayerType(){
         for(var layer : layers){
             layerType.put(layer.id , layer.type);
+        }
+    }
+
+    private void initLayerDimension(){
+        for(var layer : layers){
+            int sendDim = LayerDimensionType.typeToDimensionType(layer.type).output_Dim();
+            layerDim.put(layer.id, sendDim);
         }
     }
 
@@ -49,7 +58,7 @@ public class DimensionErrorChecker extends ModelErrorChecker {
         int inputDim;
         switch (inputType) {
             case InputType.Mnist, InputType.FashionMnist -> inputDim = 2;
-            case InputType.Cifar10 -> inputDim = 4;
+            case InputType.Cifar10, InputType.Cifar100 -> inputDim = 4;
             default -> inputDim = 0;
         }
 
@@ -71,7 +80,6 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                 return mes;
             }
         }
-
         //----------------------- 일반레이어
         for(var layer : layers){
             //---------------------- 데이터 수집
@@ -81,6 +89,34 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                 LayerDimensionType recvLayerType = LayerDimensionType.typeToDimensionType(layerType.get(recvLayer_id));
                 int sendDim = sendLayerType.output_Dim();
                 int recvDim = recvLayerType.input_Dim();
+                /*recvLayer 중에 "Reshape" 포함 -> reshape 차원과 next_id의 차원 비교*/
+                if(layer.type == LayerType.Reshape){
+                    // reshape의 차원 저장 --> target ...
+                    List<Integer> targetShape = (List<Integer>)layer.options.get("target_shape");
+                    sendDim = 0;
+                    if(!targetShape.isEmpty()){
+                        int Dimension = (int)targetShape.size() +1;
+                        layerDim.put(layer.id, Dimension);
+                        sendDim = Dimension;
+                    }
+                    // 다음 레이어의 차원 받아와서
+                    Integer NextLayerDim = layerDim.get(recvLayer_id);
+                    // 같은 지 비교
+                    if(!Objects.equals(sendDim, NextLayerDim)){
+                        mes.add(new DimensionError(
+                                recvLayer_id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),
+                                String.format("""
+                                    Error : Block %d | %s
+                                    layer%d : dimension of reshape is [%d], next layer are different.
+                                              Recommendation to check the reshape parameter.
+                                    line %d
+                                    """,
+                                        recvLayer_id, recvLayerType, layer.id, sendDim, getErrorLineIdx(recvLayer_id))
+                        ));
+                        return mes;
+                    }
+                }
+
                 if(sendDim != recvDim && sendDim != 0 && recvDim != 0) {
                     mes.add(new DimensionError(
                             recvLayer_id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),

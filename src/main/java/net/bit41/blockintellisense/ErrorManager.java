@@ -23,9 +23,11 @@ public class ErrorManager {
 	}
 
 	public ModelErrors errorCheck() throws JsonProcessingException {
-		DimensionErrorChecker dimensionEC 		= null;
-		ValueErrorChecker valueEC 		  		= null;
-		TensorMergeErrorChecker TensorMergerEC 	= null;
+		//ParameterErrorChecker ParameterEC			= null;
+		DimensionErrorChecker dimensionEC 			= null;
+		ValueErrorChecker valueEC 		  			= null;
+		TensorMergeErrorChecker TensorMergerEC 		= null;
+		OutputDimensionErrorChecker OutputDimensionEC = null;
 
 		dimensionEC = new DimensionErrorChecker(modelConfig, codelines);
 		errors.addAll(dimensionEC.check());
@@ -34,10 +36,17 @@ public class ErrorManager {
 			valueEC = new ValueErrorChecker(modelConfig, codelines);
 			errors.addAll(valueEC.check());
 		}
+
 		if(errors.isEmpty()) {
 			TensorMergerEC = new TensorMergeErrorChecker(modelConfig, codelines , valueEC.getValueMap());
 			errors.addAll(TensorMergerEC.check());
 		}
+
+		if(errors.isEmpty()) {
+			OutputDimensionEC = new OutputDimensionErrorChecker(modelConfig, codelines);
+			errors.addAll(OutputDimensionEC.check());
+		}
+
 		return new ModelErrors(errors);
 	}
 }

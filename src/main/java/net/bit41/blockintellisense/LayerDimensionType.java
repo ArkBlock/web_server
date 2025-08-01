@@ -51,7 +51,7 @@ public enum LayerDimensionType{
 
 	// 차원 변환 계열
 	@JsonProperty("flatten") Flatten(0, 2),
-	@JsonProperty("reshape") Reshape(),   // TODO: 임의의 차원 변환
+	@JsonProperty("reshape") Reshape(0,0),   // TODO: 임의의 차원 변환
 	@JsonProperty("repeat_vector") RepeatVector(2, 3),
 	@JsonProperty("permute") Permute(),   // 차원 순서만 변경
 	@JsonProperty("cropping_1d") Cropping1D(3, 3),

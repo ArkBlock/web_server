@@ -4,9 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="mergerError 수정">
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="TensorError 수정">
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/OutputDimensionError.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ParameterError.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/OutputDimensionErrorChecker.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ParameterErrorChecker.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/LayerDimensionType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/LayerDimensionType.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -91,7 +99,7 @@
   "keyToString": {
     "Gradle.blockintellisence [:net.bit41.blockintellisense.Main.main()].executor": "Run",
     "Gradle.blockintellisense [:net.bit41.blockintellisense.Main.main()].executor": "Run",
-    "Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor": "Debug",
+    "Gradle.blockintellisense [:net.bit41.blockintellisense.zTestMain.main()].executor": "Run",
     "Gradle.blockintellisense [build].executor": "Run",
     "Gradle.blockintellisense 빌드.executor": "Run",
     "Gradle.소스 다운로드.executor": "Run",
@@ -287,7 +295,39 @@
       <option name="project" value="LOCAL" />
       <updated>1753920231434</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="cifar100 추가">
+      <option name="closed" value="true" />
+      <created>1753923786678</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1753923786678</updated>
+    </task>
+    <task id="LOCAL-00015" summary="pooling valueError 수정">
+      <option name="closed" value="true" />
+      <created>1753938935488</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1753938935488</updated>
+    </task>
+    <task id="LOCAL-00016" summary="0731, 수정v1">
+      <option name="closed" value="true" />
+      <created>1753949959952</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1753949959952</updated>
+    </task>
+    <task id="LOCAL-00017" summary="TensorError 수정">
+      <option name="closed" value="true" />
+      <created>1754011385519</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1754011385519</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -317,7 +357,11 @@
     <MESSAGE value="intellisense 수정&#10;(Error 메시지 수정,&#10;Dense, Flatten, layer.add)" />
     <MESSAGE value="intellisense&#10;(stride, padding 추가 된 conv&amp;pooling 공식 수정)" />
     <MESSAGE value="mergerError 수정" />
-    <option name="LAST_COMMIT_MESSAGE" value="mergerError 수정" />
+    <MESSAGE value="cifar100 추가" />
+    <MESSAGE value="pooling valueError 수정" />
+    <MESSAGE value="0731, 수정v1" />
+    <MESSAGE value="TensorError 수정" />
+    <option name="LAST_COMMIT_MESSAGE" value="TensorError 수정" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -339,19 +383,14 @@
     <pin-to-top-manager>
       <pinned-members>
         <PinnedItemInfo parentTag="java.lang.ArrayIndexOutOfBoundsException" memberName="backtrace" />
+        <PinnedItemInfo parentTag="net.bit41.blockdata.LayerType" memberName="ordinal" />
+        <PinnedItemInfo parentTag="java.lang.Integer" memberName="value" />
         <PinnedItemInfo parentTag="net.bit41.blockdata.modeldto.LayerConfig" memberName="id" />
         <PinnedItemInfo parentTag="java.lang.String" memberName="value" />
         <PinnedItemInfo parentTag="net.bit41.blockintellisense.modelerrorchecker.ValueErrorChecker" memberName="graph" />
+        <PinnedItemInfo parentTag="net.bit41.blockdata.LayerType" memberName="hash" />
         <PinnedItemInfo parentTag="net.bit41.blockintellisense.modelerrorchecker.ValueErrorChecker" memberName="message" />
       </pinned-members>
     </pin-to-top-manager>
-    <watches-manager>
-      <configuration name="GradleRunConfiguration">
-        <watch expression="TensorMergerEC" />
-        <watch expression="((java.util.ImmutableCollections.ListN)this.Codelines).get(21)" custom="java.util.ImmutableCollections.ListN,net.bit41.blockintellisense.modelerrorchecker.ValueErrorChecker" />
-        <watch expression="((ArrayIndexOutOfBoundsException)((java.util.ImmutableCollections.ListN)this.Codelines).get(21)).cause" custom="java.lang.ArrayIndexOutOfBoundsException" />
-        <watch expression="this" />
-      </configuration>
-    </watches-manager>
   </component>
 </project>
