@@ -13,6 +13,8 @@ import software.amazon.awssdk.services.s3.model.GetObjectRequest;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -63,6 +65,11 @@ public class FileManager {
 
     public String getS3DatasetKey(UUID id) {
         return String.format("%s.zip", id);
+    }
+
+    public String getInitialDatabaseModels() throws IOException {
+        return resourceLoader.getResource("classpath:assets/database/models.json")
+                .getContentAsString(StandardCharsets.UTF_8);
     }
 
     @PostConstruct

@@ -1,16 +1,20 @@
 package net.bit41.apiserver.config;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.bit41.apiserver.dto.database.ModelEntityDto;
 import net.bit41.apiserver.entity.ModelEntity;
 import net.bit41.apiserver.entity.UserEntity;
+import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.repository.ModelRepository;
 import net.bit41.apiserver.repository.UserRepository;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.Arrays;
@@ -25,10 +29,17 @@ public class DatabaseConfig {
     private final PasswordEncoder passwordEncoder;
     private final UserRepository userRepository;
     private final ModelRepository modelRepository;
+    private final ObjectMapper jsonMapper;
+    private final FileManager fileManager;
 
     @PostConstruct
     public void initData() {
-        initModelData();
+        try {
+            initModelData();
+        } catch (IOException ex) {
+            log.error("Cannot initialize the models database.", ex);
+            throw new RuntimeException(ex);
+        }
 
         if (Arrays.stream(environment.getActiveProfiles()).toList().contains("dev")) {
             log.warn("The dev profile is enabled.");
@@ -37,19 +48,21 @@ public class DatabaseConfig {
         }
     }
 
-    private void initModelData() {
-        var model = ModelEntity.builder()
-                .id(UUID.fromString("707d8647-7613-46f3-b93c-869244de94e0"))
-                .name("MNIST 예시")
-                .description("MNIST 예시 모델입니다.")
-                .data("""
-                        {"inputs":[{"id":1,"type":"mnist","options":{},"next_ids":[2]}],"layers":[{"id":2,"type":"dense","options":{"units":100,"activation":"relu"},"next_ids":[3]},{"id":3,"type":"dense","options":{"units":10,"activation":"softmax"},"next_ids":[]}],"metadata":{"name":"MNIST 예시","description":"MNIST 예시 모델입니다.","block_pos":[{"id":1,"pos":[406,146]},{"id":2,"pos":[406,235]},{"id":3,"pos":[406,419]}]}}
-                        """.trim())
-                .createdAt(OffsetDateTime.of(2025, 7, 17, 10, 33, 0, 0, ZoneOffset.ofHours(9)))
-                .build();
-        modelRepository.save(model);
+    private void initModelData() throws IOException {
+        var models = jsonMapper.readValue(fileManager.getInitialDatabaseModels(), ModelEntityDto[].class);
 
-        log.info("Default models is created.");
+        for (var model : models) {
+            var entity = ModelEntity.builder()
+                    .id(model.id())
+                    .name(model.name())
+                    .description(model.description())
+                    .data(jsonMapper.writeValueAsString(model.data()))
+                    .createdAt(model.createdAt())
+                    .build();
+            modelRepository.save(entity);
+        }
+
+        log.info("Default models are created.");
     }
 
     private void initDebugUserData() {
