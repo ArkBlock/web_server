@@ -8,5 +8,6 @@ public enum OptimizePacketId {
 
     EndAck,
 
-    RuntimeErrorAck
+    RuntimeErrorAck,
+    BlockErrorAck
 }

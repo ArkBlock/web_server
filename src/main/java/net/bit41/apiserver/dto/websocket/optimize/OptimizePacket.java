@@ -14,7 +14,8 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
         @JsonSubTypes.Type(value = OptimizeEndAckPacket.class, name = "EndAck"),
 
-        @JsonSubTypes.Type(value = OptimizeRuntimeErrorAckPacket.class, name = "RuntimeErrorAck")
+        @JsonSubTypes.Type(value = OptimizeRuntimeErrorAckPacket.class, name = "RuntimeErrorAck"),
+        @JsonSubTypes.Type(value = OptimizeBlockErrorAckPacket.class, name = "BlockErrorAck")
 })
 public interface OptimizePacket {
     OptimizePacketId getId();

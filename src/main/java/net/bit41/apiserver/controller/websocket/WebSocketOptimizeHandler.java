@@ -100,6 +100,16 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
         if (sessionDataMap.containsKey(session.getId()))
             throw new RuntimeException("Cannot send train Init packet more than once.");
 
+        // Check error with BlockIntelliSense.
+        var errors = arkManager.getModelErrors(packet.getProject(), packet.getCodeLang());
+        if (!errors.modelErrorList.isEmpty()) {
+            var blockErrAck = OptimizeBlockErrorAckPacket.fromModelErrors(errors);
+            session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(blockErrAck)));
+
+            session.close();
+            return;
+        }
+
         // Init CodeRunner
         var runner = new ContainerRunner(
                 fileManager,
