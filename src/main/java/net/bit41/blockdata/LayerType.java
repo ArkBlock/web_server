@@ -53,5 +53,8 @@ public enum LayerType {
 	@JsonProperty("up_sampling_3d") UpSampling3D,
 	@JsonProperty("zero_padding_1d") ZeroPadding1D,
 	@JsonProperty("zero_padding_2d") ZeroPadding2D,
-	@JsonProperty("zero_padding_3d") ZeroPadding3D
+	@JsonProperty("zero_padding_3d") ZeroPadding3D,
+
+	@JsonProperty("lstm") LSTM,
+	@JsonProperty("simple_rnn") SimpleRNN
 }
