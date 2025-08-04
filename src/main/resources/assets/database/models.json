@@ -4,28 +4,36 @@
     "name": "MNIST 예시",
     "description": "간단한 MNIST 예시 모델입니다.",
     "data": {
-      "inputs": [{ "id": 1, "type": "mnist", "options": {}, "next_ids": [2] }],
+      "version": 1,
+      "inputs": [{ "id": 2, "type": "mnist", "options": {}, "next_ids": [3] }],
       "layers": [
+        { "id": 3, "type": "flatten", "options": {}, "next_ids": [4] },
         {
-          "id": 2,
+          "id": 4,
           "type": "dense",
-          "options": { "units": 100, "activation": "relu" },
-          "next_ids": [3]
+          "options": { "units": 128, "activation": "relu" },
+          "next_ids": [5]
         },
         {
-          "id": 3,
+          "id": 5,
           "type": "dense",
           "options": { "units": 10, "activation": "softmax" },
           "next_ids": []
         }
       ],
+      "compile": {
+        "optimizer": "adam",
+        "loss": "sparse_categorical_crossentropy",
+        "metrics": ["accuracy"]
+      },
       "metadata": {
         "name": "MNIST 예시",
-        "description": "MNIST 예시 모델입니다.",
+        "description": "간단한 MNIST 예시 모델입니다.",
         "block_pos": [
-          { "id": 1, "pos": [406, 146] },
-          { "id": 2, "pos": [406, 235] },
-          { "id": 3, "pos": [406, 419] }
+          { "id": 2, "pos": [295.65618055462124, -431.9215098772345] },
+          { "id": 3, "pos": [296.18854038652717, -311.7202673057263] },
+          { "id": 4, "pos": [296.99276918803594, -192.46484657189313] },
+          { "id": 5, "pos": [296.9927691880359, -78.90649152571035] }
         ]
       }
     },
