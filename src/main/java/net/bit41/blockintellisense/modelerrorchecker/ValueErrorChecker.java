@@ -8,6 +8,7 @@ import net.bit41.blockdata.modeldto.LayerConfig;
 import net.bit41.blockdata.LayerType;
 import net.bit41.blockdata.modelgraph.ModelGraph;
 
+import java.net.Inet4Address;
 import java.util.*;
 
 public class ValueErrorChecker extends ModelErrorChecker {
@@ -47,7 +48,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         /// 내장된 데이터의 초기 데이터 값을 저장
         List<Integer> values = new ArrayList<>();
         switch (inputType) {
-            case InputType.Mnist, InputType.FashionMnist -> values.add(28 * 28);
+            case InputType.Mnist, InputType.FashionMnist -> values.addAll(List.of(28, 28, 1));
             case InputType.Cifar10, InputType.Cifar100 -> values.addAll(List.of(32, 32, 3));
             default -> values.addAll(List.of(0, 0));
         }
@@ -64,18 +65,39 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      LayerType.AveragePooling2D,
                      LayerType.MaxPooling3D,
                      LayerType.AveragePooling3D -> poolWork(layer.options, layer.id);
+                case LayerType.ZeroPadding1D,
+                     LayerType.ZeroPadding2D,
+                     LayerType.ZeroPadding3D -> zeroPaddingWork(layer.options, layer.id);
+                case LayerType.UpSampling1D,
+                     LayerType.UpSampling2D,
+                     LayerType.UpSampling3D -> upSamplingWork(layer.options, layer.id);
                 case LayerType.Reshape -> reshapeWork(layer.options, layer.id);
+                case LayerType.Activation,
+                     LayerType.Dropout,
+                     LayerType.BatchNormalization -> equalValueWork(layer.id);
                 default -> DefaultWork(layer);
             };
 
             if (isError) {
-                if(layer.type == LayerType.Reshape){
+                if(layer.type == LayerType.Activation || layer.type == LayerType.Dropout || layer.type == LayerType.BatchNormalization){
                     String msg = String.format("""
-                                  Value Error.
-                                  Error : layer%d | Reshape's value is different from the next layer's value.
-                                                    Recommendation to check the reshape parameter.
-                                  ErrorLine: %d,
-                                  """,
+                                    Value Error.
+                                    Error : layer%d | %s Layer value is different from the next layer's value.
+                                                      Recommendation to check the %s Layer.
+                                    ErrorLine: %d,
+                                    """,
+                            layer.id, layer.type, layer.type, getErrorLineIdx(layer.id));
+
+                    mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));
+                    return mes;
+                }
+                if (layer.type == LayerType.Reshape) {
+                    String msg = String.format("""
+                                    Value Error.
+                                    Error : layer%d | Reshape's value is different from the next layer's value.
+                                                      Recommendation to check the reshape parameter.
+                                    ErrorLine: %d,
+                                    """,
                             layer.id, getErrorLineIdx(layer.id));
 
                     mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));
@@ -111,6 +133,44 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return mes;
     }
 
+    private boolean zeroPaddingWork(Map<String, Object> options, int blockId) {
+        List<Integer> value = (List<Integer>) options.get("padding");
+
+        boolean isError = false;
+        List<Integer> prevValues = getprevValues(blockId);
+        if (prevValues == null) {
+            isError = true;
+        } else {
+            List<Integer> values = new ArrayList<>(prevValues);
+            for (int i = 0; i < value.size(); i++) {
+                values.set(i, values.get(i) + value.get(i));
+            }
+            for (Integer result : values) {
+                isError = isError || (result <= 0);
+            }
+            List<Integer> saveval = new ArrayList<>(values);
+            valuesMap.put(blockId, saveval);
+        }
+        return isError;
+    }
+
+    private boolean equalValueWork(int blockId){
+        List<Integer> prevIds = graph.getPrev(blockId);
+        List<Integer> nextIds = graph.getNext(blockId);
+
+        valuesMap.get(prevIds);
+        while(true) {
+            if (prevIds == null) {
+                blockId--;
+            }
+            break;
+        }
+        if(!(valuesMap.get(prevIds) == valuesMap.get(nextIds))){
+            return false;
+        }
+        return false;
+    }
+
     private boolean reshapeWork(Map<String, Object> options, int blockId) {
         List<Integer> curValues = (List<Integer>) options.get("target_shape");
         valuesMap.put(blockId, curValues);
@@ -136,6 +196,27 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return false;
     }
 
+    private boolean upSamplingWork(Map<String, Object> options, int blockId){
+        List<Integer> value = (List<Integer>) options.get("size");
+
+        boolean isError = false;
+        List<Integer> prevValues = getprevValues(blockId);
+        if (prevValues == null) {
+            isError = true;
+        } else {
+            List<Integer> values = new ArrayList<>(prevValues);
+            for (int i = 0; i < value.size(); i++) {
+                    values.set(i,  values.get(i) * value.get(i));
+                }
+            for (Integer result : values) {
+                isError = isError || (result <= 0);
+            }
+            List<Integer> saveval = new ArrayList<>(values);
+            valuesMap.put(blockId, saveval);
+        }
+        return isError;
+    }
+
     private boolean convWork(Map<String, Object> options, int blockId) {
         List<Integer> value = (List<Integer>) options.get("kernel_size");
         List<Integer> strides = (List<Integer>) options.get("strides");
@@ -143,17 +224,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         String padding = (String) options.get("padding");
 
         boolean isError = false;
-        int prevId;
-        if (graph.getInputLayerIds().contains(blockId)) {
-            prevId = 1;
-        } else {
-            prevId = graph.getPrev(blockId).getFirst();
-        }
-
-        while (valuesMap.get(prevId) == null && prevId > 0) {
-            prevId--;
-        }
-        List<Integer> prevValues = valuesMap.get(prevId);
+        List<Integer> prevValues = getprevValues(blockId);
         if (prevValues == null) {
             isError = true;
         } else {
@@ -181,16 +252,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         String padding = (String) options.get("padding");
 
         boolean isError = false;
-        int prevId;
-        if (graph.getInputLayerIds().contains(blockId)) {
-            prevId = 1;
-        } else {
-            prevId = graph.getPrev(blockId).getFirst();
-        }
-        while (valuesMap.get(prevId) == null && prevId > 0) {
-            prevId--;
-        }
-        List<Integer> prevValues = valuesMap.get(prevId);
+        List<Integer> prevValues = getprevValues(blockId);
         if (prevValues == null) {
             isError = true;
         } else {
@@ -215,17 +277,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
     private boolean DefaultWork(LayerConfig layer) {
         LayerType type = layerTypeMap.get(layer.id);
 
-        int prevId;
-        if (graph.getInputLayerIds().contains(layer.id)) {
-            prevId = 1;
-        } else {
-            prevId = graph.getPrev(layer.id).getFirst();
-        }
-        while (valuesMap.get(prevId) == null && prevId > 0) {
-            prevId--;
-        }
-
-        List<Integer> prevValues = valuesMap.get(prevId);
+        List<Integer> prevValues = getprevValues(layer.id);
         if (prevValues == null) {
             return true;
         } else {
@@ -263,5 +315,11 @@ public class ValueErrorChecker extends ModelErrorChecker {
             }
             return false;
         }
+    }
+
+    private List<Integer> getprevValues(int id) {
+        int prevId = graph.getInputLayerIds()
+                .contains(id) ? 1 : graph.getPrev(id).getFirst();
+        return valuesMap.get(prevId);
     }
 }

@@ -4,15 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="TensorError 수정">
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/OutputDimensionError.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/ParameterError.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/OutputDimensionErrorChecker.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ParameterErrorChecker.java" afterDir="false" />
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="2025.08.01 오류들 해결!!">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/ErrorManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/BACKUP/DimensionErrorChecker.java" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/LayerDimensionType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/LayerDimensionType.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/OutputDimensionErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/OutputDimensionErrorChecker.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
     </list>
@@ -327,7 +325,15 @@
       <option name="project" value="LOCAL" />
       <updated>1754011385519</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="2025.08.01 오류들 해결!!">
+      <option name="closed" value="true" />
+      <created>1754057026061</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1754057026061</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -361,7 +367,8 @@
     <MESSAGE value="pooling valueError 수정" />
     <MESSAGE value="0731, 수정v1" />
     <MESSAGE value="TensorError 수정" />
-    <option name="LAST_COMMIT_MESSAGE" value="TensorError 수정" />
+    <MESSAGE value="2025.08.01 오류들 해결!!" />
+    <option name="LAST_COMMIT_MESSAGE" value="2025.08.01 오류들 해결!!" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

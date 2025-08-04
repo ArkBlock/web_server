@@ -12,25 +12,10 @@ public class zTestMain {
             ModelConfig modelConfig = objectMapper.readValue("""
                    {
                      "version": 1,
-                     "inputs": [
-                       {
-                         "id": 1,
-                         "type": "fashion_mnist",
-                         "options": {},
-                         "next_ids": [2]
-                       }
-                     ],
+                     "inputs": [{ "id": 1, "type": "cifar10", "options": {}, "next_ids": [2, 3] }],
                      "layers": [
                        {
                          "id": 2,
-                         "type": "reshape",
-                         "options": {
-                           "target_shape": [28, 28, 1]
-                         },
-                         "next_ids": [3]
-                       },
-                       {
-                         "id": 3,
                          "type": "conv_2d",
                          "options": {
                            "filters": 32,
@@ -45,18 +30,7 @@ public class zTestMain {
                          "next_ids": [4]
                        },
                        {
-                         "id": 4,
-                         "type": "max_pooling_2d",
-                         "options": {
-                           "pool_size": [2, 2],
-                           "strides": [2, 2],
-                           "padding": "valid",
-                           "data_format": "channels_last"
-                         },
-                         "next_ids": [5]
-                       },
-                       {
-                         "id": 5,
+                         "id": 3,
                          "type": "conv_2d",
                          "options": {
                            "filters": 32,
@@ -68,10 +42,10 @@ public class zTestMain {
                            "groups": 1,
                            "activation": "relu"
                          },
-                         "next_ids": [6]
+                         "next_ids": [5]
                        },
                        {
-                         "id": 6,
+                         "id": 4,
                          "type": "max_pooling_2d",
                          "options": {
                            "pool_size": [2, 2],
@@ -79,39 +53,68 @@ public class zTestMain {
                            "padding": "valid",
                            "data_format": "channels_last"
                          },
+                         "next_ids": [6]
+                       },
+                       {
+                         "id": 5,
+                         "type": "activation",
+                         "options": { "activation": "relu" },
                          "next_ids": [7]
                        },
                        {
-                         "id": 7,
-                         "type": "flatten",
-                         "options": {},
+                         "id": 6,
+                         "type": "dropout",
+                         "options": { "rate": 0.5, "seed": 0 },
                          "next_ids": [8]
                        },
                        {
-                         "id": 8,
-                         "type": "dense",
+                         "id": 7,
+                         "type": "max_pooling_2d",
                          "options": {
-                           "units": 128,
-                           "activation": "relu"
+                           "pool_size": [1, 1],
+                           "strides": [2, 2],
+                           "padding": "valid",
+                           "data_format": "channels_last"
                          },
                          "next_ids": [9]
                        },
                        {
-                         "id": 9,
-                         "type": "dropout",
+                         "id": 8,
+                         "type": "batch_normalization",
                          "options": {
-                           "rate": 0.4,
-                           "seed": 0
+                           "axis": 1,
+                           "momentum": 0.99,
+                           "epsilon": 0.001,
+                           "center": true,
+                           "scale": true,
+                           "beta_initializer": "zeros",
+                           "gamma_initializer": "ones"
                          },
                          "next_ids": [10]
                        },
+                       { "id": 9, "type": "flatten", "options": {}, "next_ids": [11] },
                        {
                          "id": 10,
                          "type": "dense",
-                         "options": {
-                           "units": 10,
-                           "activation": "softmax"
-                         },
+                         "options": { "units": 10, "activation": "relu" },
+                         "next_ids": [13]
+                       },
+                       {
+                         "id": 11,
+                         "type": "dense",
+                         "options": { "units": 10, "activation": "relu" },
+                         "next_ids": [12]
+                       },
+                       {
+                         "id": 12,
+                         "type": "dense",
+                         "options": { "units": 10, "activation": "relu" },
+                         "next_ids": [13]
+                       },
+                       {
+                         "id": 13,
+                         "type": "dense",
+                         "options": { "units": 10, "activation": "relu" },
                          "next_ids": []
                        }
                      ],
@@ -120,32 +123,26 @@ public class zTestMain {
                        "loss": "sparse_categorical_crossentropy",
                        "metrics": ["accuracy"]
                      },
-                     "fit": {
-                       "epochs": 10,
-                       "batch_size": 128
-                     }
+                     "fit": { "epochs": 5, "batch_size": 128 }
                    }
                    """, ModelConfig.class);
             String pythonCode =
             """
-            from keras.datasets import fashion_mnist
             from keras.models import Model
             from keras import layers
-            (train_data, train_label), (test_data , test_label) = fashion_mnist.load_data()
-            
-            train_data = train_data.reshape(60000,28*28).astype("float32")
-            test_data = test_data.reshape(10000,28*28).astype("float32")
-            
-            input_layer = layers.Input(shape=(784,))
-            layer2 = layers.Reshape(target_shape=(28,28))(input_layer)
-            layer3 = layers.Conv2D(filters=32 , kernel_size=(3,3) , strides=(1,1) , padding="valid" , data_format="channels_last" , dilation_rate=(1,1) , groups=1 , activation="relu")(layer2)
-            layer4 = layers.MaxPooling2D(pool_size=(2,2) , strides=(2,2) , padding="valid" , data_format="channels_last")(layer4)
-            layer5 = layers.Conv2D(filters=32 , kernel_size=(3,3) , strides=(1,1) , padding="valid" , data_format="channels_last" , dilation_rate=(1,1) , groups=1 , activation="relu")(layer5)
-            layer6 = layers.MaxPooling2D(pool_size=(2,2) , strides=(2,2) , padding="valid" , data_format="channels_last")(layer6)
-            layer7 = layers.Flatten()(layer7)
-            layer8 = layers.Dense(units=128 , activation="relu")(layer8)
-            layer9 = layers.Dropout(rate=0.400000 , seed=0)(layer9)
-            output_layer = layers.Dense(units=10 , activation="softmax")(layer10)
+            layer2 = layers.Conv2D(filters=32 , kernel_size=(3,3) , strides=(1,1) , padding="valid" , data_format="channels_last" , dilation_rate=(1,1) , groups=1 , activation="relu")(input_layer)
+            layer3 = layers.Conv2D(filters=32 , kernel_size=(3,3) , strides=(1,1) , padding="valid" , data_format="channels_last" , dilation_rate=(1,1) , groups=1 , activation="relu")(input_layer)
+            layer4 = layers.MaxPooling2D(pool_size=(2,2) , strides=(2,2) , padding="valid" , data_format="channels_last")(layer2)
+            layer5 = layers.Activation(activation="relu")(layer3)
+            layer6 = layers.Dropout(rate=0.500000 , seed=0)(layer4)
+            layer7 = layers.MaxPooling2D(pool_size=(1,1) , strides=(2,2) , padding="valid" , data_format="channels_last")(layer5)
+            layer8 = layers.BatchNormalization(axis=1 , momentum=0.990000 , epsilon=0.001000 , center=True , scale=True , beta_initializer="zeros" , gamma_initializer="ones")(layer6)
+            layer9 = layers.Flatten()(layer7)
+            layer10 = layers.Dense(units=10 , activation="relu")(layer8)
+            layer11 = layers.Dense(units=10 , activation="relu")(layer9)
+            layer12 = layers.Dense(units=10 , activation="relu")(layer11)
+            layer_add = layers.add([layer10,layer12])
+            output_layer = layers.Dense(units=10 , activation="relu")(layer_add)
             
             model = Model(inputs = input_layer , outputs = output_layer)
             model.compile(
@@ -153,7 +150,7 @@ public class zTestMain {
                 loss="sparse_categorical_crossentropy",
                 metrics=["accuracy"]
             )
-            model.fit(train_data ,train_label ,epochs=10 , batch_size=128, validation_split=0.2)
+            model.fit(train_data ,train_label ,epochs=5 , batch_size=128, validation_split=0.2)
             """;
             ErrorManager em = new ErrorManager(modelConfig, pythonCode);
             ModelErrors msg = em.errorCheck();

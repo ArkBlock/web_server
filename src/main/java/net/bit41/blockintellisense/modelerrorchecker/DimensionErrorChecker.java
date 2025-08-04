@@ -11,7 +11,6 @@ import net.bit41.blockintellisense.modelerror.ModelError;
 
 import net.bit41.blockdata.modeldto.LayerConfig;
 
-import java.awt.*;
 import java.util.*;
 import java.util.List;
 

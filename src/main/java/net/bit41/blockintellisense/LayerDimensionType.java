@@ -10,10 +10,11 @@ public enum LayerDimensionType{
 	@JsonProperty("einsum_dense") EinsumDense(2, 2),
 
 	// 차원 변경 없는 Point-wise 연산: 가변 차원 유지
-	@JsonProperty("activation") Activation(),
+	@JsonProperty("activation") Activation(0,0),
 	@JsonProperty("dropout") Dropout(0,0),
-	@JsonProperty("masking") Masking(),
-	@JsonProperty("identity") Identity(),
+	@JsonProperty("masking") Masking(0,0),
+	@JsonProperty("identity") Identity(0,0),
+	@JsonProperty("batch_normalization") BatchNormalization(0,0),
 
 	// Embedding: 2차원 입력 -> 3차원 출력
 	@JsonProperty("embedding") Embedding(2, 3),

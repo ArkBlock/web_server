@@ -32,11 +32,12 @@ public class OutputDimensionErrorChecker extends ModelErrorChecker {
         if(!(lastLayer.type == LayerType.Dense || lastLayer.type == LayerType.Flatten)){
             mes.add(new OutputDimensionError(
                     lastLayer.id, getErrorLineIdx(lastLayer.id),
-                    String.format("""
-                                Value Error.
-                                Error : The last layer must have a one-dimensional end dimension.
-                                ErrorLine: %d,
-                                """,
+                    String.format(
+                            """
+                            Value Error.
+                            Error : The last layer must have a one-dimensional end dimension.
+                            ErrorLine: %d,
+                            """,
                             lastLayer.id, getErrorLineIdx(lastLayer.id))
             ));
         }
