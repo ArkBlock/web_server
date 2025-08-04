@@ -552,6 +552,59 @@
 |   padding   | 정수 또는 3개의 정수가 포함된 배열 또는 정수 2개가 포함된 배열을 3개 포함한 배열입니다. |
 | data_format |     `channels_last` 또는 `channels_first` 문자열입니다.      |
 
+#### lstm
+
+|         설정 키          |                                                                    설정 값                                                                    |
+|:---------------------:|:------------------------------------------------------------------------------------------------------------------------------------------:|
+|         units         |                                                          출력 공간의 차원입니다. 양의 정수입니다.                                                           |
+|      activation       |                                    사용할 활성화 함수입니다. 기본적으로 `tanh`입니다. `none` 문자열을 사용하면, 활성 함수가 적용되지 않습니다.                                     |
+| recurrent_activation  |                               재귀 단계에 사용할 활성화 함수입니다. 기본적으로 `sigmoid`입니다. `none` 문자열을 사용하면, 활성 함수가 적용되지 않습니다.                                |
+|       use_bias        |                                    레이어가 바이어스 벡터를 사용해야 하는지 여부입니다. `true` 또는 `false`입니다. 기본값은 `true`입니다.                                     |
+|  kernel_initializer   |                                      입력의 선형 변환에 사용되는 커널 가중치 행렬의 초기화 방식입니다. 기본값은 `glorot_uniform`입니다.                                       |
+| recurrent_initializer |                                     순환 상태의 선형 변환에 사용되는 순환 커널 가중치 행렬의 초기화 방식입니다. 기본값은 `orthogonal`입니다.                                      |
+|   bias_initializer    |                                                    바이어스 벡터의 초기화 방식입니다. 기본값은 `zeros`입니다.                                                    |
+|   unit_forget_bias    |             `true`이면 초기화 시 망각 게이트의 바이어스에 1을 더합니다. 또한, `bias_initializer` `0`이 강제로 적용됩니다. `true` 또는 `false`입니다. 기본값은 `true`입니다.             |
+|  kernel_regularizer   |                                              `kernel` 가중치 행렬에 적용할 정규화 함수입니다. 기본값은 `none`입니다.                                               |
+| recurrent_regularizer |                                         `recurrent_kernel` 가중치 행렬에 적용할 정규화 함수입니다. 기본값은 `none`입니다.                                          |
+|   bias_regularizer    |                                                  바이어스 벡터에 적용할 정규화 함수입니다. 기본값은 `none`입니다.                                                   |
+| activity_regularizer  |                                              레이어 출력(활성화 함수)에 적용되는 정규화 함수입니다. 기본값은 `none`입니다.                                               |
+|   kernel_constraint   |                                               `kernel` 가중치 행렬에 적용할 제약 함수입니다. 기본값은 `none`입니다.                                               |
+| recurrent_constraint  |                                          `recurrent_kernel` 가중치 행렬에 적용할 제약 함수입니다. 기본값은 `none`입니다.                                          |
+|    bias_constraint    |                                                   바이어스 벡터에 적용할 제약 함수입니다. 기본값은 `none`입니다.                                                   |
+|        dropout        |                                       입력에 대한 선형 변환 단계에서 드롭아웃 비율입니다. `0`과 `1` 사이의 실수입니다. 기본값은 `0`입니다.                                       |
+|   recurrent_dropout   |                                     순환 상태에 대한 선형 변환 단계에서 드롭아웃 비율입니다. `0`과 `1` 사이의 실수입니다. 기본값은 `0`입니다.                                      |
+|         seed          |                                                    드롭아웃 시드로 사용되는 정수입니다. 기본값은 `none`입니다.                                                    |
+|   return_sequences    | 시퀀스 전체 출력(각 타임스텝별 출력)을 반환할지 여부입니다. `true`이면 (batch, timesteps, units) 형태로, `false`이면 마지막 출력만 반환합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다. |
+|     return_state      |                               	마지막 은닉 상태와 캐리 상태를 출력에 추가로 반환할지 여부입니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                                |
+|     go_backwards      |                 입력 시퀀스를 역순으로 처리할지 여부입니다. `true`이면 입력 시퀀스를 역순으로 처리하여 역순 시퀀스를 반환합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                  |
+|       stateful        |                 배치 간에 상태를 유지할지 여부입니다. `true`이면 이전 배치의 마지막 상태를 다음 배치의 초기 상태로 사용합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                  |
+|        unroll         |                순환 unroll 여부입니다. `true`이면 계산 그래프가 언롤되어 성능이 향상될 수 있으나, 메모리 사용량이 증가합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                |
+
+#### simple_rnn
+
+|         설정 키          |                                                                    설정 값                                                                    |
+|:---------------------:|:------------------------------------------------------------------------------------------------------------------------------------------:|
+|         units         |                                                          출력 공간의 차원입니다. 양의 정수입니다.                                                           |
+|      activation       |                                    사용할 활성화 함수입니다. 기본적으로 `tanh`입니다. `none` 문자열을 사용하면, 활성 함수가 적용되지 않습니다.                                     |
+|       use_bias        |                                    레이어가 바이어스 벡터를 사용해야 하는지 여부입니다. `true` 또는 `false`입니다. 기본값은 `true`입니다.                                     |
+|  kernel_initializer   |                                      입력의 선형 변환에 사용되는 커널 가중치 행렬의 초기화 방식입니다. 기본값은 `glorot_uniform`입니다.                                       |
+| recurrent_initializer |                                     순환 상태의 선형 변환에 사용되는 순환 커널 가중치 행렬의 초기화 방식입니다. 기본값은 `orthogonal`입니다.                                      |
+|   bias_initializer    |                                                    바이어스 벡터의 초기화 방식입니다. 기본값은 `zeros`입니다.                                                    |
+|  kernel_regularizer   |                                              `kernel` 가중치 행렬에 적용할 정규화 함수입니다. 기본값은 `none`입니다.                                               |
+| recurrent_regularizer |                                         `recurrent_kernel` 가중치 행렬에 적용할 정규화 함수입니다. 기본값은 `none`입니다.                                          |
+|   bias_regularizer    |                                                  바이어스 벡터에 적용할 정규화 함수입니다. 기본값은 `none`입니다.                                                   |
+| activity_regularizer  |                                              레이어 출력(활성화 함수)에 적용되는 정규화 함수입니다. 기본값은 `none`입니다.                                               |
+|   kernel_constraint   |                                               `kernel` 가중치 행렬에 적용할 제약 함수입니다. 기본값은 `none`입니다.                                               |
+| recurrent_constraint  |                                          `recurrent_kernel` 가중치 행렬에 적용할 제약 함수입니다. 기본값은 `none`입니다.                                          |
+|    bias_constraint    |                                                   바이어스 벡터에 적용할 제약 함수입니다. 기본값은 `none`입니다.                                                   |
+|        dropout        |                                       입력에 대한 선형 변환 단계에서 드롭아웃 비율입니다. `0`과 `1` 사이의 실수입니다. 기본값은 `0`입니다.                                       |
+|   recurrent_dropout   |                                     순환 상태에 대한 선형 변환 단계에서 드롭아웃 비율입니다. `0`과 `1` 사이의 실수입니다. 기본값은 `0`입니다.                                      |
+|   return_sequences    | 시퀀스 전체 출력(각 타임스텝별 출력)을 반환할지 여부입니다. `true`이면 (batch, timesteps, units) 형태로, `false`이면 마지막 출력만 반환합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다. |
+|     return_state      |                               	마지막 은닉 상태와 캐리 상태를 출력에 추가로 반환할지 여부입니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                                |
+|     go_backwards      |                 입력 시퀀스를 역순으로 처리할지 여부입니다. `true`이면 입력 시퀀스를 역순으로 처리하여 역순 시퀀스를 반환합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                  |
+|       stateful        |                 배치 간에 상태를 유지할지 여부입니다. `true`이면 이전 배치의 마지막 상태를 다음 배치의 초기 상태로 사용합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                  |
+|        unroll         |                순환 unroll 여부입니다. `true`이면 계산 그래프가 언롤되어 성능이 향상될 수 있으나, 메모리 사용량이 증가합니다. `true` 또는 `false`입니다. 기본값은 `false`입니다.                |
+
 #### 활성 함수 종류
 
 - `celu`
