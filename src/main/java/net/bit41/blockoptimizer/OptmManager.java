@@ -23,7 +23,7 @@ public class OptmManager {
 	public List<BlockCode> createCodes(BlockCode preprocessorCode){
 		optmCodeGeneratorList = new ArrayList<>();
 		optmCodeGeneratorList.add(new ModelBuildCodeGenerator(modelConfig , preprocessorCode));
-		optmCodeGeneratorList.add(new ObjectiveOptmCodeGenerator());
+		optmCodeGeneratorList.add(new ObjectiveOptmCodeGenerator(modelConfig));
 		optmCodeGeneratorList.add(new StudyOptmCodeGenerator());
 		optmCodeGeneratorList.add(new NetworkOptmCodeGenerator(modelConfig));
 		List<BlockCode> blockCodes = new ArrayList<>();
