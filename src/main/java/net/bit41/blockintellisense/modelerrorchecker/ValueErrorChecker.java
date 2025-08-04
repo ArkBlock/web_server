@@ -154,20 +154,11 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return isError;
     }
 
-    private boolean equalValueWork(int blockId){
+    private boolean equalValueWork(int blockId) {
         List<Integer> prevIds = graph.getPrev(blockId);
-        List<Integer> nextIds = graph.getNext(blockId);
+        List<Integer> value = valuesMap.get(prevIds.getFirst());
 
-        valuesMap.get(prevIds);
-        while(true) {
-            if (prevIds == null) {
-                blockId--;
-            }
-            break;
-        }
-        if(!(valuesMap.get(prevIds) == valuesMap.get(nextIds))){
-            return false;
-        }
+        valuesMap.put(blockId, value);
         return false;
     }
 

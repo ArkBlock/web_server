@@ -14,10 +14,10 @@ public abstract class ModelErrorChecker {
 	public int getErrorLineIdx(int blockid){
 		for(int i = 0; i < Codelines.size(); i++){
 			if (Codelines.get(i).contains(String.format("layer%d", blockid))) {
-				return i;
+				return i+1;
 			}
 			else if (Codelines.get(i).contains(String.format("output_layer", blockid))) {
-				return i;
+				return i+1;
 			}
 		}
 		return -1;

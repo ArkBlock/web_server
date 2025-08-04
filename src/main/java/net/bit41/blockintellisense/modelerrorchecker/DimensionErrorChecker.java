@@ -56,8 +56,10 @@ public class DimensionErrorChecker extends ModelErrorChecker {
         // 내장되어 있는 데이터의 차원을 명시해서 가지고 있음
         int inputDim;
         switch (inputType) {
-            case InputType.Mnist, InputType.FashionMnist -> inputDim = 2;
-            case InputType.Cifar10, InputType.Cifar100 -> inputDim = 4;
+            case InputType.Mnist,
+                 InputType.FashionMnist,
+                 InputType.Cifar10,
+                 InputType.Cifar100 -> inputDim = 4;
             default -> inputDim = 0;
         }
 
