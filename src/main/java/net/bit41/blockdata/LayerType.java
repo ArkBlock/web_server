@@ -39,6 +39,7 @@ public enum LayerType {
 	@JsonProperty("global_average_pooling_3d") GlobalAveragePooling3D,
 
 	@JsonProperty("dropout") Dropout,
+	@JsonProperty("batch_normalization") BatchNormalization,
 
 	@JsonProperty("reshape") Reshape,
 	@JsonProperty("flatten") Flatten,
