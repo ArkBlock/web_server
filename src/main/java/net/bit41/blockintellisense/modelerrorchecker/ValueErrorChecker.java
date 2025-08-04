@@ -58,7 +58,9 @@ public class ValueErrorChecker extends ModelErrorChecker {
             boolean isError = switch (layer.type) {
                 case LayerType.Conv1D,
                      LayerType.Conv2D,
-                     LayerType.Conv3D -> convWork(layer.options, layer.id);
+                     LayerType.Conv3D,
+                     LayerType.SeparableConv1D,
+                     LayerType.SeparableConv2D -> convWork(layer.options, layer.id);
                 case LayerType.MaxPooling1D,
                      LayerType.AveragePooling1D,
                      LayerType.MaxPooling2D,
@@ -274,7 +276,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         } else {
             List<Integer> values = new ArrayList<>(prevValues);
             switch (type) {
-                case LayerType.Dense:
+                case LayerType.Dense, LayerType.LSTM, LayerType.SimpleRNN:
                     List<Integer> units = new ArrayList<>();
 
                     int unit = (int) layer.options.get("units");

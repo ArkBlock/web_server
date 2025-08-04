@@ -7,6 +7,8 @@ import net.bit41.blockdata.LayerType;
 public enum LayerDimensionType{
 	// Dense 계열: 2차원 입력, 2차원 출력
 	@JsonProperty("dense") Dense(2, 2),
+	@JsonProperty("lstm") LSTM(2, 2),
+	@JsonProperty("simple_rnn") SimpleRNN(2, 2),
 	@JsonProperty("einsum_dense") EinsumDense(2, 2),
 
 	// 차원 변경 없는 Point-wise 연산: 가변 차원 유지
