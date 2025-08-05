@@ -1,10 +1,7 @@
 package net.bit41.apiserver.dto.global;
 
 import net.bit41.blockintellisense.ModelErrorType;
-import net.bit41.blockintellisense.modelerror.DimensionError;
-import net.bit41.blockintellisense.modelerror.ModelError;
-import net.bit41.blockintellisense.modelerror.TensorMergeError;
-import net.bit41.blockintellisense.modelerror.ValueError;
+import net.bit41.blockintellisense.modelerror.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,6 +24,8 @@ public record BlockErrorResponse(
             case TensorMergeError e:
                 break;
             case ValueError e:
+                break;
+            case OutputDimensionError e:
                 break;
             default:
                 throw new IllegalStateException("Unexpected ModelError type: " + error);
