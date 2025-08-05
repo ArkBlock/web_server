@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="activation, dropOut, BatchNormalization 수정">
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="줄 수 잡아주기, --">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/LayerDimensionType.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/LayerDimensionType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,7 +124,7 @@
       <recent name="BACKUP" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.blockintellisense [build]">
+  <component name="RunManager" selected="애플리케이션.지금이니!">
     <configuration name="지금이니!" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="net.bit41.blockintellisense.zTestMain" />
       <module name="blockintellisense.main" />
@@ -345,7 +342,23 @@
       <option name="project" value="LOCAL" />
       <updated>1754303089892</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="LSTM, SimpleRNN&#10;추가">
+      <option name="closed" value="true" />
+      <created>1754314023918</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1754314023918</updated>
+    </task>
+    <task id="LOCAL-00022" summary="줄 수 잡아주기, --">
+      <option name="closed" value="true" />
+      <created>1754358141322</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1754358141323</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -382,7 +395,9 @@
     <MESSAGE value="2025.08.01 오류들 해결!!" />
     <MESSAGE value="BatchNormalization 추가" />
     <MESSAGE value="activation, dropOut, BatchNormalization 수정" />
-    <option name="LAST_COMMIT_MESSAGE" value="activation, dropOut, BatchNormalization 수정" />
+    <MESSAGE value="LSTM, SimpleRNN&#10;추가" />
+    <MESSAGE value="줄 수 잡아주기, --" />
+    <option name="LAST_COMMIT_MESSAGE" value="줄 수 잡아주기, --" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -8,6 +8,6 @@ import java.util.List;
 public class OutputDimensionError extends ModelError{
 
     public OutputDimensionError(int blockid, int line, String msg) {
-        super(ModelErrorType.TensorMergeError, blockid, line, msg);
+        super(ModelErrorType.OutputDimensionError, blockid, line, msg);
     }
 }
