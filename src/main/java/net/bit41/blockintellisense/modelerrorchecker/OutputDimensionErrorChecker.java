@@ -17,20 +17,18 @@ import java.util.Map;
 public class OutputDimensionErrorChecker extends ModelErrorChecker {
     private final List<LayerConfig> layers;
     private final Map<Integer, LayerType> layerType;
-    private OutputDimensionErrorChecker self;
 
 
     public OutputDimensionErrorChecker(ModelConfig modelConfig, List<String> Codelines) {
         this.layers = modelConfig.layers;
         this.layerType = new HashMap<>();// id -> layerType
         super.Codelines = Codelines;
-        self = this;
     }
 
     @Override
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
-        ErrorMessageManager message = new ErrorMessageManager((ModelErrorChecker) self);
+        ErrorMessageManager message = new ErrorMessageManager(this);
 
         LayerConfig lastLayer= layers.getLast();
         if(!(lastLayer.type == LayerType.Dense || lastLayer.type == LayerType.Flatten)){
