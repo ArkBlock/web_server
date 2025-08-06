@@ -33,7 +33,7 @@ public class ModelCodeGenerator {
 		NetCodeGenerator netCode
 				= new NetCodeGenerator(isShowClient);
 		CompileCodeGenerator compileCode
-				= new CompileCodeGenerator(compileConfig.optimizer, compileConfig.loss, compileConfig.metrics);
+				= new CompileCodeGenerator(compileConfig);
 		TrainCodeGenerator fitCode
 				= new TrainCodeGenerator(trainConfig.epochs, trainConfig.batch_size, isShowClient);
 		LayersCodeGenerator layersCode
