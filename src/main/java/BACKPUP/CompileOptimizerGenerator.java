@@ -1,13 +1,15 @@
 package BACKPUP;
 
 import net.bit41.blockdata.blockdata.BlockCode;
+import net.bit41.blockdata.modeldto.CompileOptimizer;
+
 import java.util.List;
 
 public class CompileOptimizerGenerator extends CodeOptimizerGenerator {
     private final List<String> metrics;
 
     //----------------------------------------
-    public CompileOptimizerGenerator(List<String> metrics, String OptimizerType) {
+    public CompileOptimizerGenerator(List<String> metrics, CompileOptimizer OptimizerType) {
         super.code = new BlockCode();
         this.metrics = metrics;
         createCompileCode(OptimizerType);
@@ -16,7 +18,7 @@ public class CompileOptimizerGenerator extends CodeOptimizerGenerator {
     //----------------------------------------
 
     //----------------------------------------
-    private void createCompileCode(String OptimizerType) {
+    private void createCompileCode(CompileOptimizer OptimizerType) {
         super.code.importCode = """
                 import keras
                 from keras import Model
@@ -33,7 +35,7 @@ public class CompileOptimizerGenerator extends CodeOptimizerGenerator {
                                 metrics=['%s'])
                 
                     return model
-                """, OptimizerType, metrics);
+                """, OptimizerType.type, metrics);
 
 
     }
