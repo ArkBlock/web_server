@@ -38,7 +38,7 @@ dependencies {
 	compileOnly("org.projectlombok:lombok")
 	annotationProcessor("org.projectlombok:lombok")
 
-	implementation("net.bit41:arkmanager:0.1.0-20250806.001724-73")
+	implementation("net.bit41:arkmanager:0.1.0-20250806.082333-74")
 
 	implementation("org.zalando:logbook-spring-boot-starter:3.12.1")
 	implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9")
