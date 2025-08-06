@@ -23,6 +23,10 @@ BLOCKINTELLISENSE_DEPLOY_TOKEN=ExampleToken5678
 
 ![Diagram](./docs/Diagram.png)
 
+## ERD
+
+![ERD](./docs/ERD.png)
+
 ## 실행
 
 기본적으로 Docker 이미지로 배포되어 있기 때문에, 일반적인 Docker 실행 방식으로 실행할 수 있습니다.
