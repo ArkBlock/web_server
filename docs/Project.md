@@ -84,7 +84,10 @@
   ],
   // 학습 모델 컴파일 인자입니다.
   "compile": {
-    "optimizer": "adam",
+    "optimizer": {
+      "type": "adam",
+      "learning_rate": 0.001
+    },
     "loss": "sparse_categorical_crossentropy",
     "metrics": [
       "accuracy"
@@ -643,11 +646,20 @@
 
 |     키     |                      값                      |
 |:---------:|:-------------------------------------------:|
-| optimizer |          Optimizer 종류에 한정된 문자열입니다.          |
+| optimizer |    최적화 관련 설정입니다. Optimizer 타입을 참고해 주세요.     |
 |   loss    |       손실 함수입니다. Loss 종류에 한정된 문자열입니다.        |
 |  metrics  | 평가 함수입니다. Metrics 종류에 한정된 문자열 요소가 있는 배열입니다. |
 
-#### Optimizer 종류
+#### Optimizer
+
+최적화 관련 설정입니다.
+
+|       키       |             값             |
+|:-------------:|:-------------------------:|
+|   optimizer   | Optimizer 종류에 한정된 문자열입니다. |
+| learning_rate |     학습률입니다. 양의 실수입니다.     |
+
+##### Optimizer 종류
 
 - `sgd`
 - `rmsprop`
