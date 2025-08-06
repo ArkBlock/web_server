@@ -22,7 +22,7 @@ repositories {
 
 dependencies {
     implementation("com.fasterxml.jackson.core:jackson-databind:2.17.1")
-    implementation("net.bit41:blockdata:0.1.0-20250717.004426-9")
+    implementation("net.bit41:blockdata:0.1.0-20250806.022603-13")
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
