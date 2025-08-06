@@ -30,7 +30,7 @@ public class OutputDimensionErrorChecker extends ModelErrorChecker {
     @Override
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
-        ErrorMessageManager message = new ErrorMessageManager(self);
+        ErrorMessageManager message = new ErrorMessageManager((ModelErrorChecker) self);
 
         LayerConfig lastLayer= layers.getLast();
         if(!(lastLayer.type == LayerType.Dense || lastLayer.type == LayerType.Flatten)){
