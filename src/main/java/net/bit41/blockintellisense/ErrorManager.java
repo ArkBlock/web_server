@@ -16,7 +16,6 @@ public class ErrorManager {
 
 	public ErrorManager(ModelConfig modelConfig, String pythonCode){
 		this.modelConfig = modelConfig;
-
 		this.codelines = new ArrayList<>();
 		codelines = Arrays.stream(pythonCode.split("\n")).toList();
 		errors = new ArrayList<>();
@@ -34,7 +33,8 @@ public class ErrorManager {
 
 		if(errors.isEmpty()) {
 			valueEC = new ValueErrorChecker(modelConfig, codelines);
-			errors.addAll(valueEC.check());
+			List<ModelError>modelErrors = valueEC.check();
+			errors.addAll(modelErrors);
 		}
 
 		if(errors.isEmpty()) {

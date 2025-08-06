@@ -4,7 +4,6 @@ import net.bit41.blockdata.modeldto.LayerConfig;
 import net.bit41.blockdata.modeldto.ModelConfig;
 import net.bit41.blockdata.modelgraph.ModelGraph;
 import net.bit41.blockintellisense.modelerror.ModelError;
-import net.bit41.blockintellisense.modelerror.TensorMergeError;
 
 import java.util.*;
 
@@ -24,6 +23,7 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 	@Override
 	public List<ModelError> check() {
 		List<ModelError> mes = new ArrayList<>();
+		ErrorMessageManager message = new ErrorMessageManager(this);
 
 		for (int i = graph.getInputLayerIds().size(); i < layers.size(); i++) {
 			LayerConfig layer = layers.get(i);
@@ -34,10 +34,8 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 			if (prevIds.size() > 1) {
 				for (int id : prevIds) {
 					int errorLine = getErrorLineIdx(layer.id);
-					List<Integer> curValue = valuesMap.get(id);
-					List<Integer> stdValue = valuesMap.get(prevIds.getFirst());
 					if (!Objects.equals(valuesMap.get(id), valuesMap.get(prevIds.getFirst()))) {
-						mes.add(new TensorMergeError(layer.id, prevIds, errorLine,
+						/*mes.add(new TensorMergeError(layer.id, prevIds, errorLine,
 						String.format(
 						"""
 						TensorMerge Error.
@@ -45,9 +43,9 @@ public class TensorMergeErrorChecker extends ModelErrorChecker {
 						PrevLayer : %s
 						CodeLine %d
 						"""
-						, layer.id, prevIds, errorLine-1)
-						));
-						return mes;
+						, layer.id, prevIds, errorLine-1)));
+						*/
+						mes.addAll(message.TensorMergeLayerError(layer, prevIds, errorLine));
 					}
 				}
 			}

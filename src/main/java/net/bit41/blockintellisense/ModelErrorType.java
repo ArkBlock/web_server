@@ -5,4 +5,5 @@ public enum ModelErrorType {
 	ValueError,
 	TensorMergeError,
 	OutputDimensionError,
+	ReshapeError
 }

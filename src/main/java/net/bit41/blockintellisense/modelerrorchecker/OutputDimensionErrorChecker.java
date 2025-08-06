@@ -28,9 +28,11 @@ public class OutputDimensionErrorChecker extends ModelErrorChecker {
     @Override
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
+        ErrorMessageManager message = new ErrorMessageManager(this);
+
         LayerConfig lastLayer= layers.getLast();
         if(!(lastLayer.type == LayerType.Dense || lastLayer.type == LayerType.Flatten)){
-            mes.add(new OutputDimensionError(
+            /*mes.add(new OutputDimensionError(
                     lastLayer.id, getErrorLineIdx(lastLayer.id),
                     String.format(
                             """
@@ -39,7 +41,9 @@ public class OutputDimensionErrorChecker extends ModelErrorChecker {
                             ErrorLine: %d,
                             """,
                             lastLayer.id, getErrorLineIdx(lastLayer.id))
-            ));
+            ));*/
+            mes.addAll(message.OutputDimensionError(lastLayer));
+            return mes;
         }
         return mes;
     }

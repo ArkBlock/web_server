@@ -3,12 +3,12 @@ package net.bit41.blockintellisense.modelerrorchecker;
 import net.bit41.blockdata.InputType;
 import net.bit41.blockdata.modeldto.InputConfig;
 import net.bit41.blockdata.modeldto.ModelConfig;
+import net.bit41.blockintellisense.ErrorManager;
 import net.bit41.blockintellisense.modelerror.*;
 import net.bit41.blockdata.modeldto.LayerConfig;
 import net.bit41.blockdata.LayerType;
 import net.bit41.blockdata.modelgraph.ModelGraph;
 
-import java.net.Inet4Address;
 import java.util.*;
 
 public class ValueErrorChecker extends ModelErrorChecker {
@@ -44,6 +44,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
         InputType inputType = inputs.getFirst().type;
+        LayerManager layermanager = new LayerManager(layers, valuesMap, layerTypeMap);
 
         /// 내장된 데이터의 초기 데이터 값을 저장
         List<Integer> values = new ArrayList<>();
@@ -60,74 +61,76 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      LayerType.Conv2D,
                      LayerType.Conv3D,
                      LayerType.SeparableConv1D,
-                     LayerType.SeparableConv2D -> convWork(layer.options, layer.id);
+                     LayerType.SeparableConv2D -> layermanager.convWork(layer.options, layer.id);
                 case LayerType.MaxPooling1D,
                      LayerType.AveragePooling1D,
                      LayerType.MaxPooling2D,
                      LayerType.AveragePooling2D,
                      LayerType.MaxPooling3D,
-                     LayerType.AveragePooling3D -> poolWork(layer.options, layer.id);
+                     LayerType.AveragePooling3D -> layermanager.poolWork(layer.options, layer.id);
                 case LayerType.ZeroPadding1D,
                      LayerType.ZeroPadding2D,
-                     LayerType.ZeroPadding3D -> zeroPaddingWork(layer.options, layer.id);
+                     LayerType.ZeroPadding3D -> layermanager.zeroPaddingWork(layer.options, layer.id);
                 case LayerType.UpSampling1D,
                      LayerType.UpSampling2D,
-                     LayerType.UpSampling3D -> upSamplingWork(layer.options, layer.id);
-                case LayerType.Reshape -> reshapeWork(layer.options, layer.id);
+                     LayerType.UpSampling3D -> layermanager.upSamplingWork(layer.options, layer.id);
+                case LayerType.Reshape -> layermanager.reshapeWork(layer.options, layer.id);
                 case LayerType.Activation,
                      LayerType.Dropout,
-                     LayerType.BatchNormalization -> equalValueWork(layer.id);
-                default -> DefaultWork(layer);
+                     LayerType.BatchNormalization -> layermanager.equalValueWork(layer.id);
+                case LayerType.SimpleRNN, LayerType.LSTM -> layermanager.rnnWork(layer);
+                default -> layermanager.DefaultWork(layer);
             };
-
             if (isError) {
+                ErrorMessageManager message = new ErrorMessageManager(this);
                 if(layer.type == LayerType.Activation || layer.type == LayerType.Dropout || layer.type == LayerType.BatchNormalization){
-                    String msg = String.format("""
+                    /*String msg = String.format("""
                                     Value Error.
                                     Error : layer%d | %s Layer value is different from the next layer's value.
                                                       Recommendation to check the %s Layer.
                                     ErrorLine: %d,
                                     """,
                             layer.id, layer.type, layer.type, getErrorLineIdx(layer.id));
-
-                    mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));
+                    mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));*/
+                    mes.addAll(message.valueEqualError(layer));
                     return mes;
                 }
                 if (layer.type == LayerType.Reshape) {
-                    String msg = String.format("""
+                    /*String msg = String.format("""
                                     Value Error.
                                     Error : layer%d | Reshape's value is different from the next layer's value.
                                                       Recommendation to check the reshape parameter.
                                     ErrorLine: %d,
                                     """,
                             layer.id, getErrorLineIdx(layer.id));
-
                     mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));
+                    */
+                    mes.addAll(message.valueReshapeError(layer));
                     return mes;
                 }
-
                 if (layer.id != layers.getLast().id) {
-                    String msg = String.format("""
+                    /*String msg = String.format("""
                                     Value Error.
                                     Error : Probably the value of the layer%d is zero.
                                     ErrorLine: %d,
                                     """,
                             layer.id, getErrorLineIdx(layer.id));
-
-                    mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));
+                    mes.add(new ValueError(layer.id, getErrorLineIdx(layer.id), msg));*/
+                    mes.addAll(message.valueZeroError(layer));
                     return mes;
                 }
                 ///
                 /// 마지막 레이어일 경우, 레이어ID가 아닌 output_layer로 보내주기
                 else {
-                    String msg = String.format(
+                    /*String msg = String.format(
                             """
                                     Value Error.
                                     Error : Probably the value of the output_layer is zero.
                                     ErrorLine: %d,
                                     """,
                             getErrorLineIdx(layers.getLast().id));
-                    mes.add(new ValueError(layers.getLast().id, getErrorLineIdx(layers.getLast().id), msg));
+                    mes.add(new ValueError(layers.getLast().id, getErrorLineIdx(layers.getLast().id), msg));*/
+                    mes.addAll(message.valueLastLayerError(layers));
                     return mes;
                 }
             }
@@ -135,6 +138,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
         return mes;
     }
 
+    /*
     private boolean zeroPaddingWork(Map<String, Object> options, int blockId) {
         List<Integer> value = (List<Integer>) options.get("padding");
 
@@ -289,7 +293,7 @@ public class ValueErrorChecker extends ModelErrorChecker {
                      *
                      * prevId로, Conv가 존재하는 지 확인.
                      * 만약 존재하지 않는다면, layer.id--
-                     */
+                     *
                     List<Integer> prevIds = graph.getPrev(layer.id);
                     int value = 1;
                     for (int val : values) {
@@ -315,4 +319,5 @@ public class ValueErrorChecker extends ModelErrorChecker {
                 .contains(id) ? 1 : graph.getPrev(id).getFirst();
         return valuesMap.get(prevId);
     }
+    */
 }

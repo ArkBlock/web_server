@@ -6,7 +6,6 @@ import net.bit41.blockdata.modeldto.InputConfig;
 import net.bit41.blockdata.modeldto.ModelConfig;
 import net.bit41.blockdata.modelgraph.ModelGraph;
 import net.bit41.blockintellisense.LayerDimensionType;
-import net.bit41.blockintellisense.modelerror.DimensionError;
 import net.bit41.blockintellisense.modelerror.ModelError;
 
 import net.bit41.blockdata.modeldto.LayerConfig;
@@ -49,6 +48,7 @@ public class DimensionErrorChecker extends ModelErrorChecker {
     @Override
     public List<ModelError> check() {
         List<ModelError> mes = new ArrayList<>();
+        ErrorMessageManager message = new ErrorMessageManager(this);
 
         //------------------------ 시작레이어
         InputType inputType = inputs.getFirst().type; // 데이터 불러오기 ex) cifar10 or mnist
@@ -62,7 +62,6 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                  InputType.Cifar100 -> inputDim = 4;
             default -> inputDim = 0;
         }
-
         /* cur 레이어의 차원이, 이전 레이어에서 내려오는 차원과 같은 지 비교.
         *   같지 않다면, 오류 메시지 출력
         */
@@ -70,14 +69,15 @@ public class DimensionErrorChecker extends ModelErrorChecker {
         for(int recvId : recvInputLayerIds){
             int recvDim = LayerDimensionType.typeToDimensionType(layerType.get(recvId)).input_Dim();
             if(inputDim != recvDim && recvDim != 0 && inputDim != 0){
-                mes.add(new DimensionError(
+                /*mes.add(new DimensionError(
                         1, inputDim, recvDim, getErrorLineIdx(recvId),
                         String.format("""
                                 input_layer outputDim[%d] : layer%d inputDim[%d] is Different.
                                 ErrorLine %d
                                 """,
                                 inputDim, recvId, recvDim, getErrorLineIdx(recvId))
-                ));
+                ));*/
+                mes.addAll(message.dimensionInputError(inputDim, recvDim, recvId));
                 return mes;
             }
         }
@@ -96,15 +96,33 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                     List<Integer> targetShape = (List<Integer>)layer.options.get("target_shape");
                     sendDim = 0;
                     if(!targetShape.isEmpty()){
-                        int Dimension = (int)targetShape.size() +1;
+                        int Dimension = (int)targetShape.size() + 1;
                         layerDim.put(layer.id, Dimension);
                         sendDim = Dimension;
                     }
-                    // 다음 레이어의 차원 받아와서
+                    if(recvLayerType == LayerDimensionType.SimpleRNN || recvLayerType == LayerDimensionType.LSTM){
+                        if((sendDim == 2 && recvDim == 3)) {
+                            continue;
+                    /*mes.add(new DimensionError(
+                            recvLayer_id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),
+                            String.format("""
+                                    Error : Block %d | %s
+                                    layer%d SendDim[%d], layer%d receiveDim[%d] is Different.
+                                    line %d
+                                    """,
+                                    recvLayer_id,recvLayerType,layer.id, sendDim, recvLayer_id, recvDim, getErrorLineIdx(recvLayer_id))
+                    ));*/
+                        }
+                        else{
+                            mes.addAll(message.dimensionDifferentError(recvLayer_id, recvLayerType, layer, sendDim, recvDim));
+                            return mes;
+                        }
+                    }
+                    /*// 다음 레이어의 차원 받아와서
                     Integer NextLayerDim = layerDim.get(recvLayer_id);
                     // 같은 지 비교
-                    if(!Objects.equals(sendDim, NextLayerDim)){
-                        mes.add(new DimensionError(
+                    if(!Objects.equals(sendDim, NextLayerDim)) {
+                        /*mes.add(new DimensionError(
                                 recvLayer_id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),
                                 String.format("""
                                     Error : Block %d | %s
@@ -113,13 +131,15 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                                     line %d
                                     """,
                                         recvLayer_id, recvLayerType, layer.id, sendDim, getErrorLineIdx(recvLayer_id))
-                        ));
+                        ));*
+                        mes.addAll(message.dimensionReshapeError(recvLayer_id, recvLayerType, layer, sendDim, recvDim));
                         return mes;
-                    }
+                    }*/
                 }
-
-                if(sendDim != recvDim && sendDim != 0 && recvDim != 0) {
-                    mes.add(new DimensionError(
+                // ------------- 일반 레이어 끼리의 차원이 다를 때 ---------------
+                else{
+                    if (sendDim != recvDim && sendDim != 0 && recvDim != 0) {
+                    /*mes.add(new DimensionError(
                             recvLayer_id, sendDim, recvDim, getErrorLineIdx(recvLayer_id),
                             String.format("""
                                     Error : Block %d | %s
@@ -127,8 +147,10 @@ public class DimensionErrorChecker extends ModelErrorChecker {
                                     line %d
                                     """,
                                     recvLayer_id,recvLayerType,layer.id, sendDim, recvLayer_id, recvDim, getErrorLineIdx(recvLayer_id))
-                    ));
-                    return mes;
+                    ));*/
+                        mes.addAll(message.dimensionDifferentError(recvLayer_id, recvLayerType, layer, sendDim, recvDim));
+                        return mes;
+                    }
                 }
             }
         }
