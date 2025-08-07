@@ -10,6 +10,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -33,6 +34,9 @@ public class DatasetEntity {
 
     @Column(nullable = false)
     private boolean isUploaded;
+
+    @Column(nullable = false)
+    private List<Integer> imageSize;
 
     @Size(max = 100)
     private String uploadId;

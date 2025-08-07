@@ -171,6 +171,7 @@ public class DatasetController {
                 .user(user.getUser())
                 .name(body.name())
                 .isUploaded(false)
+                .imageSize(body.imageSize())
                 .createdAt(OffsetDateTime.now())
                 .updatedAt(OffsetDateTime.now())
                 .build();
