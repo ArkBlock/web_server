@@ -13,11 +13,16 @@ import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.task.ContainerRunner;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.modelcode.ModelCode;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
 
+/**
+ * Only for the debug mode.
+ */
 @RestController
+@ConditionalOnProperty("app.debug")
 @RequestMapping("/test")
 @Tag(name = "test", description = "테스트용 API입니다.")
 @Slf4j
