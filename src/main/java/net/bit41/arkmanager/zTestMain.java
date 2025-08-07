@@ -21,7 +21,7 @@ public class zTestMain {
 //            System.out.println("Client Code");
 //            ModelCode modelCodeClient = arkManager.getClientModelCode(modelConfig , CodeLang.Keras);
 //            System.out.println(modelCodeClient.getCode());
-            ModelCode modelCodeTrain = arkManager.getClientModelCode(modelConfig , CodeLang.Keras);
+            ModelCode modelCodeTrain = arkManager.getOptimizerCode(modelConfig , CodeLang.Keras);
             System.out.println(modelCodeTrain.getCode());
         }catch (Exception e){
             System.out.println(e.getMessage());
