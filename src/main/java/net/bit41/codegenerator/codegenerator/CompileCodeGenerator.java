@@ -25,7 +25,7 @@ public class CompileCodeGenerator extends CodeGenerator {
 
     //----------------------------------------
     private void createCompileCode() {
-        String optimizerName = compileConfig.optimizer.type;
+        String optimizerName = compileConfig.optimizer.type.name();
         optimizerName = optimizerName.substring(0,1).toUpperCase() + optimizerName.substring(1,optimizerName.length());
         super.code.importCode = String.format("""
                 from keras.models import Model
