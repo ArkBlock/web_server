@@ -32,6 +32,34 @@
     "max_pooling_3d": {
       "pool_size": { "type": "categorical", "choices": [[2,2,2], [4,4,4], [6,6,6]] },
       "stride": {"type": "categorical", "choices": [[2,2,2], [4,4,4], [6,6,6]] }
+    },
+    "average_pooling_1d": {
+      "pool_size": { "type": "categorical", "choices": [2, 4, 6] },
+      "stride": {"type": "categorical", "choices": [2, 4, 6] }
+    },
+    "average_pooling_2d": {
+      "pool_size": { "type": "categorical", "choices": [[2,2], [4,4], [6,6]] },
+      "stride": {"type": "categorical", "choices": [[2,2], [4,4], [6,6]] }
+    },
+    "average_pooling_3d": {
+      "pool_size": { "type": "categorical", "choices": [[2,2,2], [4,4,4], [6,6,6]] },
+      "stride": {"type": "categorical", "choices": [[2,2,2], [4,4,4], [6,6,6]] }
+    },
+    "lstm": {
+      "units": { "type": "int", "min": 64, "max": 512 }
+    },
+    "simple_rnn": {
+      "units": { "type": "int", "min": 64, "max": 512 }
+    },
+    "separable_conv_1d": {
+      "filters": { "type": "int", "min": 16, "max": 256 },
+      "kernel_size": { "type": "categorical", "choices": [1 ,3, 5, 7] },
+      "padding": {"type": "categorical", "choices": ["valid", "same"]}
+    },
+    "separable_conv_2d": {
+      "filters": { "type": "int", "min": 16, "max": 256 },
+      "kernel_size": { "type": "categorical", "choices": [[1,1] ,[3,3], [5,5], [7,7]] },
+      "padding": {"type": "categorical", "choices": ["valid", "same"]}
     }
   }
 }

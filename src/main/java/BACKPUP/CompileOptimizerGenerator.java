@@ -20,9 +20,9 @@ public class CompileOptimizerGenerator extends CodeOptimizerGenerator {
     //----------------------------------------
     private void createCompileCode(CompileOptimizer OptimizerType) {
         super.code.importCode = """
-                import keras
-                from keras import Model
-                """;
+               import keras
+               from keras import Model
+               """;
         StringBuilder metrics = new StringBuilder();
         for (var met : this.metrics) {
             metrics.append(met);
