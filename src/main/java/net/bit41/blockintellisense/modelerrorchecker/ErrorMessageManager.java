@@ -90,12 +90,13 @@ public class ErrorMessageManager {
 
     public List<ModelError> dimensionInputError(int inputDim, int recvDim, int recvId){
         mes.add(new DimensionError(
-                1, inputDim, recvDim, ErrorChecker.getErrorLineIdx(recvId),
+                recvId, inputDim, recvDim, ErrorChecker.getErrorLineIdx(recvId),
                 String.format("""
+                                Layer%d
                                 input_layer outputDim[%d] : layer%d inputDim[%d] is Different.
                                 ErrorLine %d
                                 """,
-                        inputDim, recvId, recvDim, ErrorChecker.getErrorLineIdx(recvId))
+                        recvId, inputDim, recvId, recvDim, ErrorChecker.getErrorLineIdx(recvId))
         ));
         return mes;
     }
