@@ -77,9 +77,9 @@ repositories {
 }
 
 dependencies {
-    implementation("net.bit41:blockdata:0.1.0-20250807.101150-15")
+    implementation("net.bit41:blockdata:0.1.0-20250807.114149-16")
     implementation("net.bit41:blockgenerator:0.1.0-20250707.142945-2")
-    implementation("net.bit41:blockintellisense:0.1.0-20250807.021942-40")
+    implementation("net.bit41:blockintellisense:0.1.0-20250807.123051-43")
     implementation("net.bit41:blockpreprocessor:0.1.0-20250801.094924-17")
     implementation("net.bit41:codegenerator:0.1.0-20250807.000922-31")
     implementation("net.bit41:blockoptimizer:0.1.0-20250806.082136-31")
