@@ -62,7 +62,7 @@ app:
 
   docker:
     images:
-      ai-train: "gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.5.0"
+      ai-train: "gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.6.0"
       ai-optimize: "gitlab-registry.bit41.net/bit41/apiserver/ai-optimize:0.2.0"
 
   s3:
