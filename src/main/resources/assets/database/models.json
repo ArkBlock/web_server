@@ -39,11 +39,11 @@
     "data": {
       "version": 1,
       "inputs": [
-        { "id": 30, "type": "cifar10", "options": {}, "next_ids": [31] }
+        { "id": 1, "type": "cifar10", "options": {}, "next_ids": [2] }
       ],
       "layers": [
         {
-          "id": 31,
+          "id": 2,
           "type": "conv_2d",
           "options": {
             "filters": 64,
@@ -52,10 +52,10 @@
             "padding": "same",
             "activation": "relu"
           },
-          "next_ids": [32]
+          "next_ids": [3]
         },
         {
-          "id": 32,
+          "id": 3,
           "type": "batch_normalization",
           "options": {
             "axis": 1,
@@ -66,16 +66,16 @@
             "beta_initializer": "zeros",
             "gamma_initializer": "ones"
           },
-          "next_ids": [33]
+          "next_ids": [4]
         },
         {
-          "id": 33,
+          "id": 4,
           "type": "activation",
           "options": { "activation": "relu" },
-          "next_ids": [34]
+          "next_ids": [5]
         },
         {
-          "id": 34,
+          "id": 5,
           "type": "conv_2d",
           "options": {
             "filters": 64,
@@ -84,10 +84,10 @@
             "padding": "same",
             "activation": "relu"
           },
-          "next_ids": [35]
+          "next_ids": [6]
         },
         {
-          "id": 35,
+          "id": 6,
           "type": "batch_normalization",
           "options": {
             "axis": 1,
@@ -98,32 +98,32 @@
             "beta_initializer": "zeros",
             "gamma_initializer": "ones"
           },
-          "next_ids": [36]
+          "next_ids": [7]
         },
         {
-          "id": 36,
+          "id": 7,
           "type": "activation",
           "options": { "activation": "relu" },
-          "next_ids": [38]
+          "next_ids": [8]
         },
         {
-          "id": 38,
+          "id": 8,
           "type": "max_pooling_2d",
           "options": {
             "pool_size": [2, 2],
             "strides": [2, 2],
             "padding": "valid"
           },
-          "next_ids": [39]
+          "next_ids": [9]
         },
         {
-          "id": 39,
+          "id": 9,
           "type": "dropout",
           "options": { "rate": 0.25, "seed": 0 },
-          "next_ids": [40]
+          "next_ids": [10]
         },
         {
-          "id": 40,
+          "id": 10,
           "type": "conv_2d",
           "options": {
             "filters": 128,
@@ -132,10 +132,10 @@
             "padding": "same",
             "activation": "relu"
           },
-          "next_ids": [41]
+          "next_ids": [11]
         },
         {
-          "id": 41,
+          "id": 11,
           "type": "batch_normalization",
           "options": {
             "axis": 1,
@@ -146,39 +146,39 @@
             "beta_initializer": "zeros",
             "gamma_initializer": "ones"
           },
-          "next_ids": [42]
+          "next_ids": [12]
         },
         {
-          "id": 42,
+          "id": 12,
           "type": "activation",
           "options": { "activation": "relu" },
-          "next_ids": [53]
+          "next_ids": [13]
         },
         {
-          "id": 43,
+          "id": 13,
           "type": "max_pooling_2d",
           "options": {
             "pool_size": [2, 2],
             "strides": [2, 2],
             "padding": "valid"
           },
-          "next_ids": [44]
+          "next_ids": [14]
         },
         {
-          "id": 44,
+          "id": 14,
           "type": "dropout",
           "options": { "rate": 0.25, "seed": 0 },
-          "next_ids": [46]
+          "next_ids": [15]
         },
-        { "id": 46, "type": "flatten", "options": {}, "next_ids": [47] },
+        { "id": 15, "type": "flatten", "options": {}, "next_ids": [16] },
         {
-          "id": 47,
+          "id": 16,
           "type": "dense",
           "options": { "units": 512, "activation": "relu" },
-          "next_ids": [56]
+          "next_ids": [17]
         },
         {
-          "id": 53,
+          "id": 17,
           "type": "conv_2d",
           "options": {
             "filters": 128,
@@ -187,10 +187,10 @@
             "padding": "same",
             "activation": "relu"
           },
-          "next_ids": [54]
+          "next_ids": [18]
         },
         {
-          "id": 54,
+          "id": 18,
           "type": "batch_normalization",
           "options": {
             "axis": 1,
@@ -201,16 +201,16 @@
             "beta_initializer": "zeros",
             "gamma_initializer": "ones"
           },
-          "next_ids": [55]
+          "next_ids": [19]
         },
         {
-          "id": 55,
+          "id": 19,
           "type": "activation",
           "options": { "activation": "relu" },
-          "next_ids": [43]
+          "next_ids": [20]
         },
         {
-          "id": 56,
+          "id": 20,
           "type": "batch_normalization",
           "options": {
             "axis": 1,
@@ -221,52 +221,52 @@
             "beta_initializer": "zeros",
             "gamma_initializer": "ones"
           },
-          "next_ids": [57]
+          "next_ids": [21]
         },
         {
-          "id": 57,
+          "id": 21,
           "type": "activation",
           "options": { "activation": "relu" },
-          "next_ids": [59]
+          "next_ids": [22]
         },
         {
-          "id": 58,
+          "id": 22,
+          "type": "dropout",
+          "options": { "rate": 0.5, "seed": 0 },
+          "next_ids": [23]
+        },
+        {
+          "id": 23,
           "type": "dense",
           "options": { "units": 10, "activation": "softmax" },
           "next_ids": []
-        },
-        {
-          "id": 59,
-          "type": "dropout",
-          "options": { "rate": 0.5, "seed": 0 },
-          "next_ids": [58]
         }
       ],
       "metadata": {
         "block_pos": [
-          { "id": 30, "pos": [1219.4807817030596, 1135.9319916739669] },
-          { "id": 31, "pos": [1072.7115347748536, 1227.183968120768] },
-          { "id": 32, "pos": [1072.7115347748536, 1327.1839768635996] },
-          { "id": 33, "pos": [1072.7115347748536, 1427.1839856064312] },
-          { "id": 34, "pos": [1364.5630257930104, 1225.2104863015747] },
-          { "id": 35, "pos": [1364.5629743097695, 1325.2104950444063] },
-          { "id": 36, "pos": [1364.5630257930104, 1425.210503787238] },
-          { "id": 38, "pos": [1212.7327703500387, 1515.088495500538] },
-          { "id": 39, "pos": [1212.7327703500387, 1615.0885042433697] },
-          { "id": 40, "pos": [1071.0245319365984, 1703.2793901519328] },
-          { "id": 41, "pos": [1071.0245319365984, 1803.2792959282826] },
-          { "id": 42, "pos": [1071.0245319365984, 1903.2792017046324] },
-          { "id": 43, "pos": [1216.1067760265491, 1994.557511342286] },
-          { "id": 44, "pos": [1216.1067760265491, 2094.5576230515994] },
-          { "id": 46, "pos": [1060.902514907067, 2214.801768819976] },
-          { "id": 47, "pos": [1060.902514907067, 2314.8018805292895] },
-          { "id": 53, "pos": [1374.6850428225418, 1694.5575880802733] },
-          { "id": 54, "pos": [1374.6850428225418, 1794.557493856623] },
-          { "id": 55, "pos": [1374.6850428225418, 1894.5573996329729] },
-          { "id": 56, "pos": [1060.902514907067, 2414.801992238603] },
-          { "id": 57, "pos": [1362.876022954755, 2214.5155987384837] },
-          { "id": 58, "pos": [1362.876022954755, 2414.5154102911833] },
-          { "id": 59, "pos": [1362.876022954755, 2314.5155045148335] }
+          { "id": 1, "pos": [1219.4807817030596, 1135.9319916739669] },
+          { "id": 2, "pos": [1072.7115347748536, 1227.183968120768] },
+          { "id": 3, "pos": [1072.7115347748536, 1327.1839768635996] },
+          { "id": 4, "pos": [1072.7115347748536, 1427.1839856064312] },
+          { "id": 5, "pos": [1364.5630257930104, 1225.2104863015747] },
+          { "id": 6, "pos": [1364.5629743097695, 1325.2104950444063] },
+          { "id": 7, "pos": [1364.5630257930104, 1425.210503787238] },
+          { "id": 8, "pos": [1212.7327703500387, 1515.088495500538] },
+          { "id": 9, "pos": [1212.7327703500387, 1615.0885042433697] },
+          { "id": 10, "pos": [1071.0245319365984, 1703.2793901519328] },
+          { "id": 11, "pos": [1071.0245319365984, 1803.2792959282826] },
+          { "id": 12, "pos": [1071.0245319365984, 1903.2792017046324] },
+          { "id": 13, "pos": [1216.1067760265491, 1994.557511342286] },
+          { "id": 14, "pos": [1216.1067760265491, 2094.5576230515994] },
+          { "id": 15, "pos": [1060.902514907067, 2214.801768819976] },
+          { "id": 16, "pos": [1060.902514907067, 2314.8018805292895] },
+          { "id": 17, "pos": [1374.6850428225418, 1694.5575880802733] },
+          { "id": 18, "pos": [1374.6850428225418, 1794.557493856623] },
+          { "id": 19, "pos": [1374.6850428225418, 1894.5573996329729] },
+          { "id": 20, "pos": [1060.902514907067, 2414.801992238603] },
+          { "id": 21, "pos": [1362.876022954755, 2214.5155987384837] },
+          { "id": 22, "pos": [1362.876022954755, 2414.5154102911833] },
+          { "id": 23, "pos": [1362.876022954755, 2314.5155045148335] }
         ]
       }
     },
