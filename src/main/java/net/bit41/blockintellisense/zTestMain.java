@@ -18,7 +18,7 @@ public class zTestMain {
                          "type": "custom",
                          "options": { "custom_id": "5c75fe0b-3f54-4edf-b0ac-1e13cb17a6bd" },
                          "next_ids": [2],
-                         "imageSize": [300, 300, 3]
+                         "image_size": [300, 300, 3]
                        }
                      ],
                      "layers": [

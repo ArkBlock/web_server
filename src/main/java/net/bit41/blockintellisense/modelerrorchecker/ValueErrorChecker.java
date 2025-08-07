@@ -52,10 +52,10 @@ public class ValueErrorChecker extends ModelErrorChecker {
             case InputType.Mnist, InputType.FashionMnist -> values.addAll(List.of(28, 28, 1));
             case InputType.Cifar10, InputType.Cifar100 -> values.addAll(List.of(32, 32, 3));
             case InputType.Custom -> {
-                if(modelConfig.inputs.getFirst().imageSize != null){
-                    int width = modelConfig.inputs.getFirst().imageSize.get(0);
-                    int height = modelConfig.inputs.getFirst().imageSize.get(1);
-                    int channel = modelConfig.inputs.getFirst().imageSize.get(2);
+                if(modelConfig.inputs.getFirst().image_size != null){
+                    int width = modelConfig.inputs.getFirst().image_size.get(0);
+                    int height = modelConfig.inputs.getFirst().image_size.get(1);
+                    int channel = modelConfig.inputs.getFirst().image_size.get(2);
 
                     values.addAll(List.of(width, height, channel));
                 }

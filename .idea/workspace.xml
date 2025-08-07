@@ -4,13 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="update">
+    <list default="true" id="f81e8bae-dcfa-4f65-8005-9f8a0973b362" name="Changes" comment="custom 추가">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/OutputDimensionError.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerror/OutputDimensionError.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/LayerManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/LayerManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ModelErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/ValueErrorChecker.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/zTestMain.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -130,7 +126,7 @@
       <recent name="BACKUP" />
     </key>
   </component>
-  <component name="RunManager" selected="애플리케이션.지금이니!">
+  <component name="RunManager" selected="Gradle.blockintellisense [buildDependents]">
     <configuration name="지금이니!" type="Application" factoryName="Application" temporary="true">
       <option name="MAIN_CLASS_NAME" value="net.bit41.blockintellisense.zTestMain" />
       <module name="blockintellisense.main" />
@@ -460,7 +456,31 @@
       <option name="project" value="LOCAL" />
       <updated>1754533074263</updated>
     </task>
-    <option name="localTasksCounter" value="32" />
+    <task id="LOCAL-00032" summary="update">
+      <option name="closed" value="true" />
+      <created>1754552391918</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1754552391918</updated>
+    </task>
+    <task id="LOCAL-00033" summary="custom 추가">
+      <option name="closed" value="true" />
+      <created>1754569431207</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1754569431207</updated>
+    </task>
+    <task id="LOCAL-00034" summary="custom 추가">
+      <option name="closed" value="true" />
+      <created>1754569608681</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1754569608681</updated>
+    </task>
+    <option name="localTasksCounter" value="35" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -478,7 +498,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="정리용 커밋" />
     <MESSAGE value="전체적인 캡슐화 수정 및 정리" />
     <MESSAGE value="구조도 수정" />
     <MESSAGE value="구조도 수정2" />
@@ -503,7 +522,8 @@
     <MESSAGE value="enum, outputDimensionError 추가" />
     <MESSAGE value="intellisense&#10;reshape, simpleRNN, LSTM" />
     <MESSAGE value="update" />
-    <option name="LAST_COMMIT_MESSAGE" value="update" />
+    <MESSAGE value="custom 추가" />
+    <option name="LAST_COMMIT_MESSAGE" value="custom 추가" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -522,7 +542,7 @@
         </breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/net/bit41/blockintellisense/modelerrorchecker/DimensionErrorChecker.java</url>
-          <line>104</line>
+          <line>109</line>
           <option name="timeStamp" value="105" />
         </line-breakpoint>
       </breakpoints>
