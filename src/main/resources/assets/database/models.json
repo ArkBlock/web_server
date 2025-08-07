@@ -46,7 +46,7 @@
           "id": 31,
           "type": "conv_2d",
           "options": {
-            "filters": "64",
+            "filters": 64,
             "kernel_size": [3, 3],
             "strides": [1, 1],
             "padding": "same",
@@ -78,7 +78,7 @@
           "id": 34,
           "type": "conv_2d",
           "options": {
-            "filters": "64",
+            "filters": 64,
             "kernel_size": [3, 3],
             "strides": [1, 1],
             "padding": "same",
@@ -126,7 +126,7 @@
           "id": 40,
           "type": "conv_2d",
           "options": {
-            "filters": "128",
+            "filters": 128,
             "kernel_size": [3, 3],
             "strides": [1, 1],
             "padding": "same",
@@ -181,7 +181,7 @@
           "id": 53,
           "type": "conv_2d",
           "options": {
-            "filters": "128",
+            "filters": 128,
             "kernel_size": [3, 3],
             "strides": [1, 1],
             "padding": "same",
