@@ -16,7 +16,7 @@ public abstract class ModelErrorChecker {
 			if (Codelines.get(i).contains(String.format("layer%d", blockid))) {
 				return i;
 			}
-			else if (Codelines.get(i).contains(String.format("output_layer", blockid))) {
+			else if (Codelines.get(i).contains("output_layer")) {
 				return i;
 			}
 		}

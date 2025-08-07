@@ -39,10 +39,8 @@ public class LayerManager {
     }
 
     public boolean equalValueWork(int blockId) {
-        List<Integer> prevIds = graph.getPrev(blockId);
-        List<Integer> value = valuesMap.get(prevIds.getFirst());
-
-        valuesMap.put(blockId, value);
+        List<Integer> prevValues = getprevValues(blockId);
+        valuesMap.put(blockId ,prevValues);
         return false;
     }
 

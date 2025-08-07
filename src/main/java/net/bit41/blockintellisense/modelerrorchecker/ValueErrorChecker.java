@@ -17,11 +17,10 @@ public class ValueErrorChecker extends ModelErrorChecker {
     private final List<InputConfig> inputs;
     private Map<Integer, LayerType> layerTypeMap; // id -> type
     private final Map<Integer, List<Integer>> valuesMap; // id -> value
-
-    private final ModelGraph graph;
+    private final ModelConfig modelConfig;
 
     public ValueErrorChecker(ModelConfig modelConfig, List<String> Codelines) {
-        this.graph = new ModelGraph(modelConfig.layers);
+        this.modelConfig = modelConfig;
         this.layers = modelConfig.layers;
         this.inputs = modelConfig.inputs;
         this.valuesMap = new HashMap<>();
