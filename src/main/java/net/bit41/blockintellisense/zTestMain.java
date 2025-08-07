@@ -12,37 +12,26 @@ public class zTestMain {
             ModelConfig modelConfig = objectMapper.readValue("""
                    {
                      "version": 1,
-                     "inputs": [{ "id": 1, "type": "cifar10", "options": {}, "next_ids": [2] }],
+                     "inputs": [
+                       {
+                         "id": 1,
+                         "type": "custom",
+                         "options": { "custom_id": "5c75fe0b-3f54-4edf-b0ac-1e13cb17a6bd" },
+                         "next_ids": [2],
+                         "imageSize": [300, 300, 3]
+                       }
+                     ],
                      "layers": [
                        {
                          "id": 2,
-                         "type": "activation",
-                         "options": { "activation": "relu" },
-                         "next_ids": [3]
-                       },
-                       {
-                         "id": 3,
-                         "type": "conv_2d",
+                         "type": "conv_3d",
                          "options": {
                            "filters": 32,
-                           "kernel_size": [3, 3],
-                           "strides": [1, 1],
+                           "kernel_size": [3, 3, 3],
+                           "strides": [1, 1, 1],
                            "padding": "valid",
                            "activation": "relu"
                          },
-                         "next_ids": [4]
-                       },
-                       {
-                         "id": 4,
-                         "type": "max_pooling_2d",
-                         "options": { "pool_size": [2, 2], "strides": [2, 2], "padding": "valid" },
-                         "next_ids": [5]
-                       },
-                       { "id": 5, "type": "flatten", "options": {}, "next_ids": [6] },
-                       {
-                         "id": 6,
-                         "type": "dense",
-                         "options": { "units": 10, "activation": "relu" },
                          "next_ids": []
                        }
                      ],
@@ -56,18 +45,54 @@ public class zTestMain {
                    """, ModelConfig.class);
             String pythonCode =
             """
-            from keras.datasets import cifar10
+            from keras.utils import image_dataset_from_directory
+            import numpy as np
+            import cv2
+            import os
             from keras.models import Model
             from keras.optimizers import Adam
             from keras import layers
-            (train_data, train_label), (test_data , test_label) = cifar10.load_data()
+            train_image_dir = "/app/datasets/1/train"
+            test_image_dir = "/app/datasets/1/test"
             
-            input_layer = layers.Input(shape=(32,32,3))
-            layer2 = layers.Activation(activation="relu")(input_layer)
-            layer3 = layers.Conv2D(filters=32 , kernel_size=(3,3) , strides=(1,1) , padding="valid" , activation="relu")(layer2)
-            layer4 = layers.MaxPooling2D(pool_size=(2,2) , strides=(2,2) , padding="valid")(layer3)
-            layer5 = layers.Flatten()(layer4)
-            output_layer = layers.Dense(units=10 , activation="relu")(layer5)
+            filenames = os.listdir(train_image_dir)
+            filename = filenames[0]
+            imagenames = os.listdir(train_image_dir +'/'+ filename)
+            imagename = imagenames[0]
+            image_path = os.path.join(train_image_dir, filename , imagename)
+            image = cv2.imread(image_path)
+            height, width, channels = image.shape
+            
+            train_ds = image_dataset_from_directory(
+                "/app/datasets/1/train",
+                image_size=(height, width),
+                batch_size=64,
+                labels="inferred")
+            test_ds = image_dataset_from_directory(
+                "/app/datasets/1/test",
+                image_size=(height, width),
+                labels="inferred")
+            
+            X_train = []
+            y_train = []
+            X_test = []
+            y_test = []
+            
+            for images, labels in train_ds:
+                X_train.append(images.numpy())
+                y_train.append(labels.numpy())
+            for images, labels in test_ds:
+                X_test.append(images.numpy())
+                y_test.append(labels.numpy())
+            
+            train_data = np.concatenate(X_train, axis=0)
+            train_label = np.concatenate(y_train, axis=0)
+            
+            test_data = np.concatenate(X_test, axis=0)
+            test_label = np.concatenate(y_test, axis=0)
+            
+            input_layer = layers.Input(shape=(height, width, channels))
+            output_layer = layers.AveragePooling3D(pool_size=(3000,3000,3000) , strides=(2,2,2) , padding="valid")(input_layer)
             optimizer = Adam(learning_rate=0.001000)
             model = Model(inputs = input_layer , outputs = output_layer)
             model.compile(

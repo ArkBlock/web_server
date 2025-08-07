@@ -54,12 +54,17 @@ public class DimensionErrorChecker extends ModelErrorChecker {
         InputType inputType = inputs.getFirst().type; // 데이터 불러오기 ex) cifar10 or mnist
 
         // 내장되어 있는 데이터의 차원을 명시해서 가지고 있음
-        int inputDim;
+        int inputDim = 0;
         switch (inputType) {
             case InputType.Mnist,
                  InputType.FashionMnist,
                  InputType.Cifar10,
                  InputType.Cifar100 -> inputDim = 4;
+            case InputType.Custom -> {
+                if(inputs.getFirst().imageSize != null) {
+                    inputDim = inputs.getFirst().imageSize.size() + 1;
+                }
+            }
             default -> inputDim = 0;
         }
         /* cur 레이어의 차원이, 이전 레이어에서 내려오는 차원과 같은 지 비교.
