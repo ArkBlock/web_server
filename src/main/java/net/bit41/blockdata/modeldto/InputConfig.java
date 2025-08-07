@@ -12,5 +12,5 @@ public class InputConfig {
 	 * TODO: 개선 필요
 	 * width, height, channel 순서입니다. type이 Custom일 때만 존재합니다.
 	 */
-	public List<Integer> imageSize;
+	public List<Integer> image_size;
 }
