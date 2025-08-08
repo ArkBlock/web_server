@@ -24,7 +24,6 @@ public class CustomPreprocessor extends Preprocesser {
 		super.blockCode.workCode = String.format("""
 				train_image_dir = "/app/datasets/%d/train"
 				test_image_dir = "/app/datasets/%d/test"
-				
 				valid_exts = [".jpg", ".jpeg", ".png", ".bmp", ".jpeg", ".jpg", ".JPEG", ".JPG"]
 				
 				filenames = [f for f in os.listdir(train_image_dir) if os.path.isdir(os.path.join(train_image_dir, f))]
@@ -51,27 +50,27 @@ public class CustomPreprocessor extends Preprocesser {
 				train_ds_split = train_ds.take(train_size)
 				val_ds = train_ds.skip(train_size)
 				
-				X_train = []
-				y_train = []
-				X_val = []
-				y_val = []
+				train_data = []
+				train_label = []
+				test_data = []
+				test_label = []
 				
 				for images, labels in train_ds_split:
-				\tX_train.append(images.numpy())
-				\ty_train.append(labels.numpy())
+				\ttrain_data.append(images.numpy())
+				\ttrain_label.append(labels.numpy())
 				
 				for images, labels in val_ds:
-				\tX_val.append(images.numpy())
-				\ty_val.append(labels.numpy())
+				\ttest_data.append(images.numpy())
+				\ttest_label.append(labels.numpy())
 				
-				X_train = np.concatenate(X_train, axis=0)
-				y_train = np.concatenate(y_train, axis=0)
+				train_data = np.concatenate(train_data, axis=0)
+				train_label = np.concatenate(train_label, axis=0)
 				
-				X_val = np.concatenate(X_val, axis=0)
-				y_val = np.concatenate(y_val, axis=0)
+				test_data = np.concatenate(test_data, axis=0)
+				test_label = np.concatenate(test_label, axis=0)
 				
-				X_train = X_train / 255.0
-				X_val = X_val / 255.0
+				train_data = train_data / 255.0
+				test_data = test_data / 255.0
 				
 				input_layer = layers.Input(shape=(height, width, channels))
 				""" , inputId, inputId);
