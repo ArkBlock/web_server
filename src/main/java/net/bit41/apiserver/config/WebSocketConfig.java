@@ -51,7 +51,8 @@ public class WebSocketConfig implements WebSocketConfigurer {
                                 fileManager,
                                 unixSocketManager,
                                 taskExecutor,
-                                jsonMapper
+                                jsonMapper,
+                                datasetRepository
                         ),
                         "/v1/ws/optimize"
                 )
