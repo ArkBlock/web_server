@@ -35,5 +35,6 @@ BLOCKINTELLISENSE_DEPLOY_TOKEN=ExampleToken5678
 
 Docker Daemon에 직접적으로 연결하여 수행하는 기능 및 유닉스 도메인 소켓을 호스트 서버와 공유하고 있기 때문에, 아래 주소를 볼륨 바인딩 작업해야 합니다.
 
-- `/var/run/docker.sock`: Docker Daemon 소켓 경로
+- `/var/run/docker.sock`: Docker Daemon에 접근하기 위한 소켓 경로입니다.
 - `/tmp/arkblock-apiserver/`: API 서버에서 만든 컨테이너와 UNIX 소켓으로 통신하기 위한 공유 디렉터리입니다.
+- `/app/run/`: API 서버와 학습 및 최적화 서버 임시 파일 공유를 위한 경로입니다.
