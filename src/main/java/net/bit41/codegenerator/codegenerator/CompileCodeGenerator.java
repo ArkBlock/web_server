@@ -36,6 +36,7 @@ public class CompileCodeGenerator extends CodeGenerator {
             metrics.append(met);
         }
         super.code.workCode = String.format("""
+                
                 optimizer = %s(learning_rate=%f)
                 model = Model(inputs = input_layer , outputs = output_layer)
                 model.compile(
