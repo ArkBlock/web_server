@@ -6,11 +6,15 @@ import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.config.props.AppProps;
 import net.bit41.apiserver.controller.websocket.data.WebSocketOptimizeSessionData;
 import net.bit41.apiserver.dto.websocket.optimize.*;
+import net.bit41.apiserver.exception.ApiDatasetNotFoundException;
+import net.bit41.apiserver.exception.ApiDatasetNotUploadedException;
 import net.bit41.apiserver.manager.FileManager;
 import net.bit41.apiserver.manager.UnixSocketManager;
+import net.bit41.apiserver.repository.DatasetRepository;
 import net.bit41.apiserver.task.ContainerRunner;
 import net.bit41.apiserver.task.InOptimizeSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
+import net.bit41.blockdata.InputType;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.CloseStatus;
@@ -19,8 +23,11 @@ import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -34,6 +41,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
     private final UnixSocketManager unixSocketManager;
     private final TaskExecutor taskExecutor;
     private final ObjectMapper jsonMapper;
+    private final DatasetRepository datasetRepository;
 
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
     private final Map<String, WebSocketOptimizeSessionData> sessionDataMap = new ConcurrentHashMap<>();
@@ -110,12 +118,31 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
             return;
         }
 
+        // Init custom dataset
+        var datasetPaths = new HashMap<Integer, Path>();
+        for (var input : packet.getProject()
+                .inputs
+                .stream()
+                .filter(i -> i.type == InputType.Custom)
+                .toList()
+        ) {
+            var inputId = UUID.fromString(input.options.custom_id);
+            var dataset = datasetRepository.findById(inputId)
+                    .orElseThrow(() -> new ApiDatasetNotFoundException(inputId));
+
+            if (!dataset.isUploaded()) {
+                throw new ApiDatasetNotUploadedException(inputId);
+            }
+
+            datasetPaths.put(input.id, fileManager.loadDataset(inputId));
+        }
+
         // Init CodeRunner
         var runner = new ContainerRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiOptimizeImage(),
                 arkManager.getOptimizerCode(packet.getProject(), packet.getCodeLang()).getCode(),
-                Map.of()
+                datasetPaths
         );
         runner.init();
 
