@@ -1,8 +1,8 @@
 [
   {
     "id": "707d8647-7613-46f3-b93c-869244de94e0",
-    "name": "MNIST 예시",
-    "description": "간단한 MNIST 예시 모델입니다.",
+    "name": "MNIST 예제",
+    "description": "간단한 MNIST 예제 모델입니다.",
     "data": {
       "version": 1,
       "inputs": [{ "id": 2, "type": "mnist", "options": {}, "next_ids": [3] }],
@@ -34,8 +34,8 @@
   },
   {
     "id": "8d598f33-7994-4b10-ad2e-30565fccd76a",
-    "name": "CIFAR10 예시",
-    "description": "CIFAR10 예시 모델입니다.",
+    "name": "CIFAR10 예제",
+    "description": "CIFAR10 예제 모델입니다.",
     "data": {
       "version": 1,
       "inputs": [
