@@ -25,6 +25,10 @@ logbook:
           - GET
 
 server:
+  servlet:
+    session:
+      timeout: 7d
+
   tomcat:
     remoteip:
       remote-ip-header: X-Forwarded-For
