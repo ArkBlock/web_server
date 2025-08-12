@@ -324,5 +324,90 @@
       }
     },
     "created_at": "2025-08-01T17:50:00+09:00"
+  },
+  {
+    "id": "",
+    "name": "CNN 예제",
+    "description": "CNN 예제 모델입니다.",
+    "data": {
+      "version": 1,
+      "inputs": [],
+      "layers": [
+        {
+          "id": 239,
+          "type": "conv_2d",
+          "options": {
+            "filters": 32,
+            "kernel_size": [3, 3],
+            "strides": [1, 1],
+            "padding": "valid",
+            "activation": "relu"
+          },
+          "next_ids": [241]
+        },
+        {
+          "id": 240,
+          "type": "conv_2d",
+          "options": {
+            "filters": 32,
+            "kernel_size": [3, 3],
+            "strides": [1, 1],
+            "padding": "valid",
+            "activation": "relu"
+          },
+          "next_ids": [242]
+        },
+        {
+          "id": 241,
+          "type": "max_pooling_2d",
+          "options": {
+            "pool_size": [2, 2],
+            "strides": [2, 2],
+            "padding": "valid"
+          },
+          "next_ids": [240]
+        },
+        {
+          "id": 242,
+          "type": "max_pooling_2d",
+          "options": {
+            "pool_size": [2, 2],
+            "strides": [2, 2],
+            "padding": "valid"
+          },
+          "next_ids": [244]
+        },
+        { "id": 244, "type": "flatten", "options": {}, "next_ids": [245] },
+        {
+          "id": 245,
+          "type": "dense",
+          "options": { "units": 10, "activation": "relu" },
+          "next_ids": [246]
+        },
+        {
+          "id": 246,
+          "type": "dense",
+          "options": { "units": 10, "activation": "softmax" },
+          "next_ids": []
+        }
+      ],
+      "compile": {
+        "optimizer": { "type": "adam", "learning_rate": 0.001 },
+        "loss": "sparse_categorical_crossentropy",
+        "metrics": ["accuracy"]
+      },
+      "metadata": {
+        "block_pos": [
+          { "id": 239, "pos": [735.2292793391194, 443.9118998639535] },
+          { "id": 240, "pos": [1035.2292793391193, 443.9118998639535] },
+          { "id": 241, "pos": [735.2292793391194, 543.9118998639535] },
+          { "id": 242, "pos": [1035.2292793391193, 543.9118998639535] },
+          { "id": 244, "pos": [878.2292793391194, 641.9118998639535] },
+          { "id": 245, "pos": [877.2292793391194, 745.9118998639535] },
+          { "id": 246, "pos": [877.2292793391194, 854.5421655067917] }
+        ]
+      }
+    },
+    "created_at": "2025-08-12T21:50:00+09:00"
   }
 ]
