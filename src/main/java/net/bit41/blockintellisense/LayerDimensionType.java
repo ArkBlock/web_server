@@ -75,8 +75,8 @@ public enum LayerDimensionType{
 		this.output_dim = 0;
 	}
 	LayerDimensionType(int input_dim , int output_dim) {
-		this.input_dim = input_dim;
-		this.output_dim = output_dim;
+		this.input_dim = input_dim !=0 ? input_dim - 1 : 0;
+		this.output_dim = output_dim!=0 ? output_dim - 1 : 0;
 	}
 	public static LayerDimensionType typeToDimensionType(LayerType layerType){
 		return LayerDimensionType.valueOf(layerType.name());

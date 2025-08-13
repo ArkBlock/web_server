@@ -59,10 +59,10 @@ public class DimensionErrorChecker extends ModelErrorChecker {
             case InputType.Mnist,
                  InputType.FashionMnist,
                  InputType.Cifar10,
-                 InputType.Cifar100 -> inputDim = 4;
+                 InputType.Cifar100 -> inputDim = 3;
             case InputType.Custom -> {
                 if(inputs.getFirst().image_size != null) {
-                    inputDim = inputs.getFirst().image_size.size() + 1;
+                    inputDim = inputs.getFirst().image_size.size();
                 }
             }
             default -> inputDim = 0;
