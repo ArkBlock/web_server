@@ -4,4 +4,4 @@
 
 ## 구성도
 
-![구성도](Images/diagram.png)
+![구성도](images/diagram.png)
