@@ -1,0 +1,64 @@
+{
+  "CORSRules": [
+    {
+      "AllowedOrigins": ["http://dev.bit41.net:3000"],
+      "AllowedHeaders": ["*"],
+      "AllowedMethods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "MaxAgeSeconds": 300,
+      "ExposeHeaders": ["*"]
+    },
+    {
+      "AllowedOrigins": ["http://dev.bit41.net"],
+      "AllowedHeaders": ["*"],
+      "AllowedMethods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "MaxAgeSeconds": 300,
+      "ExposeHeaders": ["*"]
+    },
+    {
+      "AllowedOrigins": ["https://www-dev.bit41.net"],
+      "AllowedHeaders": ["*"],
+      "AllowedMethods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "MaxAgeSeconds": 300,
+      "ExposeHeaders": ["*"]
+    },
+    {
+      "AllowedOrigins": ["https://www.bit41.net"],
+      "AllowedHeaders": ["*"],
+      "AllowedMethods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "MaxAgeSeconds": 300,
+      "ExposeHeaders": ["*"]
+    }
+  ]
+}

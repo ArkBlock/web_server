@@ -6,7 +6,9 @@ ENV CI=true
 
 WORKDIR /app
 
-COPY build.gradle.kts settings.gradle.kts ./
+COPY build.gradle.kts settings.gradle.kts apiserver/build.gradle.kts arkmanager/build.gradle.kts blockdata/build.gradle.kts \
+  blockgenerator/build.gradle.kts blockintellisense/build.gradle.kts blockoptimizer/build.gradle.kts blockpreprocessor/build.gradle.kts \
+  codegenerator/build.gradle.kts ./
 
 RUN gradle dependencies --no-daemon
 
