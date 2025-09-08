@@ -192,6 +192,7 @@ ArkBlock 프론트엔드 ⇄ ArkBlock API 서버 통신 API 문서입니다.
 
 ```json5
 {
+  "id": "ProgressAck",
   // 현재 학습 중인 에포크가 몇 번째인지 알립니다.
   "epoch": 3,
   // 총 에포크 수입니다.
