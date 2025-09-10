@@ -7,6 +7,7 @@ public class MetadataConfig {
     public String description;
     public Camera camera;
     public List<BlockPos> block_pos;
+    public List<Integer> optimized_blocks;
 
     public static class Camera {
         public List<Float> pos;
