@@ -221,7 +221,7 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
 
         // Generate train test code.
         var code = """
-print("Hello!")
+                print("Hello!")
                 """;
 
         // Init ContainerRunner.
