@@ -13,6 +13,7 @@ import net.bit41.apiserver.manager.UnixSocketManager;
 import net.bit41.apiserver.repository.DatasetRepository;
 import net.bit41.apiserver.task.ContainerRunner;
 import net.bit41.apiserver.task.InTrainSocketRunnable;
+import net.bit41.apiserver.task.InTrainTestSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.InputType;
 import org.jetbrains.annotations.NotNull;
@@ -24,10 +25,7 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -83,8 +81,20 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
                 return;
             }
 
+            // Check the session is train completed.
+            if (packet.getId() == TrainPacketId.TestInit
+                    && sessionDataMap.containsKey(session.getId())
+                    && !sessionDataMap.get(session.getId()).isTrainCompleted()
+            ) {
+                log.error("Cannot send TestInit packet before the train is completed.");
+                session.close();
+                return;
+            }
+
             switch (packet.getId()) {
                 case Init -> handleInitPacket(session, (TrainInitPacket) packet);
+
+                case TestInit -> handleTestInitPacket(session, (TrainTestInitPacket) packet);
 
                 default -> {
                     log.error("Invalid train packet(id = {}) is received.", packet.getId());
@@ -146,29 +156,24 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
             datasetPaths.put(input.id, fileManager.loadDataset(inputId));
         }
 
-        // Init CodeRunner
+        // Init ContainerRunner.
         var runner = new ContainerRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
                 code.getCode(),
-                datasetPaths
+                datasetPaths,
+                true
         );
         runner.init();
 
         // Init the UNIX socket for container communication.
         var serverChannel = unixSocketManager.init(runner.getRunId());
 
-        // Init Ack Packet
-        var ackPacket = TrainInitAckPacket.builder()
-                .runId(runner.getRunId())
-                .codeLang(clientCode.getCodeLang())
-                .code(clientCode.getCode())
-                .build();
-        session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(ackPacket)));
-
         // Init session data
         var sessionData = new WebSocketTrainSessionData(System.currentTimeMillis(), runner);
         sessionDataMap.put(session.getId(), sessionData);
+
+        sessionData.setClientCode(clientCode);
 
         // Run the code.
         var runTask = CompletableFuture.supplyAsync(() -> {
@@ -200,17 +205,72 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         ));
         sessionData.setRunSockTask(sockTask);
 
-        // The handler to close websocket.
+        // The handler to check the train is completed.
         CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
             log.info("The websocket train connection({}) tasks are completed!", session.getRemoteAddress());
 
-            try {
-                session.close();
-            } catch (IOException e) {
-                log.error("Cannot close the websocket train connection: {}", e.getMessage());
-            }
+            sessionData.setTrainCompleted(true);
         });
 
         log.info("The client({}) websocket train connection is initialized.", session.getRemoteAddress());
+    }
+
+    private void handleTestInitPacket(WebSocketSession session, TrainTestInitPacket packet) throws IOException {
+        if (!sessionDataMap.containsKey(session.getId()))
+            throw new RuntimeException("Cannot send TestInit packet before the session initialized.");
+
+        // Generate train test code.
+        var code = """
+print("Hello!")
+                """;
+
+        // Init ContainerRunner.
+        var runner = new ContainerRunner(
+                fileManager,
+                appProps.getDocker().getImages().getAiTrainTestImage(),
+                code,
+                Collections.emptyMap(),
+                true
+        );
+        runner.init();
+
+        var sessionData = new WebSocketTrainSessionData(System.currentTimeMillis(), runner);
+        sessionDataMap.put(session.getId(), sessionData);
+
+        // Run the code.
+        var runTask = CompletableFuture.supplyAsync(() -> {
+            try {
+                return runner.run();
+            } catch (Exception ex) {
+                var errAck = TrainRuntimeErrorAckPacket.builder()
+                        .message(ex.getLocalizedMessage())
+                        .build();
+                try {
+                    session.sendMessage(new TextMessage(jsonMapper.writeValueAsString(errAck)));
+                } catch (IOException ignored) {
+                    // no-op
+                }
+
+                return null;
+            }
+        }, taskExecutor);
+        sessionData.setRunTask(runTask);
+
+        // The handler for internal socket.
+        var sockTask = CompletableFuture.runAsync(new InTrainTestSocketRunnable(
+                unixSocketManager,
+                jsonMapper,
+                runner.getRunId(),
+                session,
+                sessionData
+        ));
+        sessionData.setRunSockTask(sockTask);
+
+        // The handler to check the train test is completed.
+        CompletableFuture.allOf(runTask, sockTask).thenAccept((result) -> {
+            log.info("The websocket train test connection({}) tasks are completed!", session.getRemoteAddress());
+        });
+
+        log.info("The client({}) websocket train test connection is initialized.", session.getRemoteAddress());
     }
 }

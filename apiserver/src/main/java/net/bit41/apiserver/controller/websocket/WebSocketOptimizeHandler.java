@@ -137,12 +137,13 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
             datasetPaths.put(input.id, fileManager.loadDataset(inputId));
         }
 
-        // Init CodeRunner
+        // Init ContainerRunner.
         var runner = new ContainerRunner(
                 fileManager,
                 appProps.getDocker().getImages().getAiOptimizeImage(),
                 arkManager.getOptimizerCode(packet.getProject(), packet.getCodeLang()).getCode(),
-                datasetPaths
+                datasetPaths,
+                false
         );
         runner.init();
 

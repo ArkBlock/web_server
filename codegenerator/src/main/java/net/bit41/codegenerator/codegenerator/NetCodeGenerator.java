@@ -24,6 +24,8 @@ public class NetCodeGenerator extends CodeGenerator{
 					
 					""";
 			super.code.workCode = """
+					model.save("/app/shared/model.h5")
+					
 					sender.send_end(loss , acc , val_loss , val_acc)
 					sender.close()
 					""";

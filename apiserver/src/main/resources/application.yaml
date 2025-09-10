@@ -66,8 +66,9 @@ app:
 
   docker:
     images:
-      ai-train: "gitlab-registry.bit41.net/bit41/apiserver/ai-train:0.6.0"
-      ai-optimize: "gitlab-registry.bit41.net/bit41/apiserver/ai-optimize:0.2.0"
+      ai-train: "arkblock/apiserver/ai-train:0.6.0"
+      ai-train-test: "arkblock/apiserver/ai-train-test:0.1.0"
+      ai-optimize: "arkblock/apiserver/ai-optimize:0.2.0"
 
   s3:
     endpoint: https://file.bit41.net

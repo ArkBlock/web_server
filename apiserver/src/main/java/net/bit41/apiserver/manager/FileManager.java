@@ -57,6 +57,11 @@ public class FileManager {
                 .resolve("python_modules");
     }
 
+    public Path getTmpSharedPath(UUID runId) {
+        return APP_RUN_TMP_DIR.resolve("shared")
+                .resolve(runId.toString());
+    }
+
     public Path getTmpDatasetPath(UUID datasetId) {
         return APP_RUN_TMP_DIR.resolve("dataset")
                 .resolve(datasetId.toString());

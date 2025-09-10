@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.bit41.apiserver.controller.websocket.data.WebSocketTrainSessionData;
 import net.bit41.apiserver.dto.internal.train.*;
 import net.bit41.apiserver.dto.websocket.train.TrainEndAckPacket;
+import net.bit41.apiserver.dto.websocket.train.TrainInitAckPacket;
 import net.bit41.apiserver.dto.websocket.train.TrainPacket;
 import net.bit41.apiserver.dto.websocket.train.TrainProgressAckPacket;
 import net.bit41.apiserver.manager.UnixSocketManager;
@@ -49,6 +50,7 @@ public class InTrainSocketRunnable extends AbstractInSocketRunnable {
         log.debug("The internal train packet is received: {}", inPacket);
 
         switch (inPacket.getId()) {
+            case Init -> handleInInitPacket((InTrainInitPacket) inPacket);
             case ProgressInit -> handleInProgressInitPacket((InTrainProgressInitPacket) inPacket);
             case ProgressBatch -> handleInProgressBatchPacket((InTrainProgressBatchPacket) inPacket);
             case ProgressEpoch -> handleInProgressEpochPacket((InTrainProgressEpochPacket) inPacket);
@@ -60,6 +62,19 @@ public class InTrainSocketRunnable extends AbstractInSocketRunnable {
         }
 
         return true;
+    }
+
+    private void handleInInitPacket(InTrainInitPacket packet) throws IOException {
+        var wsPacket = TrainInitAckPacket.builder()
+                .runId(runId)
+                .codeLang(sessionData.getClientCode().getCodeLang())
+                .code(sessionData.getClientCode().getCode())
+                .summary(packet.getSummary())
+                .detailedSummary(packet.getDetailedSummary())
+
+                .build();
+
+        sendWebSocketPacket(wsPacket);
     }
 
     private void handleInProgressInitPacket(InTrainProgressInitPacket packet) throws IOException {

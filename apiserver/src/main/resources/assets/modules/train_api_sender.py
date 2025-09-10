@@ -3,6 +3,17 @@ from modules.api_sender import ApiSender
 
 
 class TrainApiSender(ApiSender):
+    def send_init(self, summary: str, detailed_summary: str):
+        self.send_packet(
+            json.dumps(
+                {
+                    "id": "INIT",
+                    "summary": summary,
+                    "detailed_summary": detailed_summary,
+                }
+            )
+        )
+
     def send_progress_init(self, total_batches: int, total_epochs: int):
         self.send_packet(
             json.dumps(
@@ -74,3 +85,38 @@ class TrainApiSender(ApiSender):
                 }
             )
         )
+
+    def send_test_init(self):
+            self.send_packet(
+                json.dumps(
+                    {
+                        "id": "TEST_INIT"
+                    }
+                )
+            )
+
+    def send_test_progress(
+            self,
+            images: list[str]
+        ):
+            self.send_packet(
+                json.dumps(
+                    {
+                        "id": "TEST_PROGRESS",
+                        "images": images
+                    }
+                )
+            )
+
+    def send_test_end(
+            self,
+            result: list[float]
+        ):
+            self.send_packet(
+                json.dumps(
+                    {
+                        "id": "TEST_END",
+                        "result": result
+                    }
+                )
+            )

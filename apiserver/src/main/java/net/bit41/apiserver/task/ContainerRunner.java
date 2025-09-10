@@ -26,6 +26,7 @@ public class ContainerRunner {
     private final DockerImageName image;
     private final String code;
     private final Map<Integer, Path> datasetPaths;
+    private final boolean enableSharedVolume;
 
     private final Path codePath;
     private final Path sockPath;
@@ -33,11 +34,12 @@ public class ContainerRunner {
     private final FileManager fileManager;
     private GenericContainer<?> container;
 
-    public ContainerRunner(FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths) {
+    public ContainerRunner(FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths, boolean enableSharedVolume) {
         this.fileManager = fileManager;
         this.image = image;
         this.code = code;
         this.datasetPaths = datasetPaths;
+        this.enableSharedVolume = enableSharedVolume;
 
         this.runId = UUID.randomUUID();
         this.codePath = fileManager.getTmpCodePath(runId);
@@ -107,6 +109,15 @@ public class ContainerRunner {
                         dataset.getValue().toString(),
                         String.format("/app/datasets/%d/", dataset.getKey()),
                         BindMode.READ_ONLY
+                );
+            }
+
+            // Shared volume (for train test)
+            if (enableSharedVolume) {
+                container.withFileSystemBind(
+                        fileManager.getTmpSharedPath(runId).toAbsolutePath().toString(),
+                        "/app/shared/",
+                        BindMode.READ_WRITE
                 );
             }
 

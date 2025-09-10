@@ -14,6 +14,8 @@ public class TrainInitAckPacket implements TrainPacket {
     private UUID runId;
     private CodeLang codeLang;
     private String code;
+    private String summary;
+    private String detailedSummary;
 
     @Override
     public TrainPacketId getId() {

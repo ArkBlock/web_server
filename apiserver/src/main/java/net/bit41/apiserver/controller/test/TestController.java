@@ -69,7 +69,8 @@ public class TestController {
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
                 code.getCode(),
-                Collections.emptyMap()
+                Collections.emptyMap(),
+                true
         );
         runner.init();
 

@@ -9,10 +9,15 @@ import org.testcontainers.utility.DockerImageName;
 public class AppDockerImagesProps {
 
     private String aiTrain;
+    private String aiTrainTest;
     private String aiOptimize;
 
     public DockerImageName getAiTrainImage() {
         return DockerImageName.parse(aiTrain);
+    }
+
+    public DockerImageName getAiTrainTestImage() {
+        return DockerImageName.parse(aiTrainTest);
     }
 
     public DockerImageName getAiOptimizeImage() {
