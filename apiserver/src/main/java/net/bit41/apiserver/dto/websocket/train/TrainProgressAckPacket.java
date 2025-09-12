@@ -12,6 +12,7 @@ import java.util.List;
 public class TrainProgressAckPacket implements TrainPacket {
     private int epoch;
     private int totalEpochs;
+    private int batch;
     private List<Integer> batches;
     private int totalBatches;
     private List<Integer> epochTotalDurations;
