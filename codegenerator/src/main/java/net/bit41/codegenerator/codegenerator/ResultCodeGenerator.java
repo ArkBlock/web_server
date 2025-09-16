@@ -48,6 +48,8 @@ public class ResultCodeGenerator extends  CodeGenerator {
                 
                     if isinstance(layer, layers.InputLayer):
                         plt.imshow(test_image.squeeze())
+                        plt.title(f"{layer.name}")
+                        plt.subplots_adjust(top=0.85)
                         plt.axis("off")
                         plt.savefig(buf, format="png")
                         plt.close()
@@ -55,6 +57,8 @@ public class ResultCodeGenerator extends  CodeGenerator {
                     elif isinstance(layer, (layers.Conv2D, layers.MaxPooling2D)):
                         feature_map = np.mean(activation[0], axis=-1)
                         plt.imshow(feature_map, cmap="viridis")
+                        plt.title(f"{layer.name}")
+                        plt.subplots_adjust(top=0.85)
                         plt.axis("off")
                         plt.savefig(buf, format="png")
                         plt.close()
@@ -63,23 +67,31 @@ public class ResultCodeGenerator extends  CodeGenerator {
                         vec = activation[0]
                         if vec.shape[0] <= 20:
                             plt.bar(range(len(vec)), vec)
+                            plt.title(f"{layer.name}")
+                            plt.subplots_adjust(top=0.85)
                             plt.savefig(buf, format="png")
                         else:
                             side = int(np.ceil(np.sqrt(len(vec))))
                             padded = np.zeros(side*side)
                             padded[:len(vec)] = vec
                             plt.imshow(padded.reshape(side, side), cmap="viridis", aspect="auto")
+                            plt.title(f"{layer.name}")
+                            plt.subplots_adjust(top=0.85)
                             plt.colorbar()
                             plt.savefig(buf, format="png")
                         plt.close()
                 
                     elif isinstance(layer, layers.Flatten):
                         plt.hist(activation[0], bins=30, color="skyblue")
+                        plt.title(f"{layer.name}")
+                        plt.subplots_adjust(top=0.85)
                         plt.savefig(buf, format="png")
                         plt.close()
                 
                     else:
                         plt.hist(activation.flatten(), bins=30, color="gray")
+                        plt.title(f"{layer.name}")
+                        plt.subplots_adjust(top=0.85)
                         plt.savefig(buf, format="png")
                         plt.close()
                 
