@@ -68,8 +68,6 @@ public class InTrainTestSocketRunnable extends AbstractInSocketRunnable {
         var wsPacket = TrainTestEndAckPacket.builder()
                 .duration(System.currentTimeMillis() - sessionData.getStartTime())
 
-                .result(packet.getResult())
-
                 .build();
 
         sendWebSocketPacket(wsPacket);

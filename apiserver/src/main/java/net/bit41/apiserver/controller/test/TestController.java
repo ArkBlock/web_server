@@ -17,6 +17,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
+import java.util.UUID;
 
 /**
  * Only for the debug mode.
@@ -66,6 +67,7 @@ public class TestController {
         var code = arkManager.getTrainModelCode(body.project(), body.codeLang());
 
         var runner = new ContainerRunner(
+                UUID.randomUUID(),
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
                 code.getCode(),

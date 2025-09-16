@@ -25,7 +25,7 @@ public class ArkManager {
 		BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
 		List<String> codes = modelCodeGenerator.modelCreateCodes(true);
 
-        return createModelCode(preprocessCode,codes);
+        return createModelCode(preprocessCode, codes, 4);
 	}
 	public ModelCode getTrainModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
@@ -35,7 +35,7 @@ public class ArkManager {
 		BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
 		List<String> codes = modelCodeGenerator.modelCreateCodes(false);
 
-        return createModelCode(preprocessCode,codes);
+        return createModelCode(preprocessCode, codes, 4);
 	}
 	public ModelCode getOptimizerCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException{
 		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst());
@@ -49,7 +49,7 @@ public class ArkManager {
 			optmCode.importCode += code.importCode;
 			optmCode.workCode += code.workCode;
 		}
-		return new ModelCode(optmCode.toString() , codeLang);
+		return new ModelCode(optmCode.toString(), codeLang);
 	}
     public ModelCode getModelResultCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
@@ -59,18 +59,18 @@ public class ArkManager {
         BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
         List<String> codes = modelCodeGenerator.resultCodeGenerator();
 
-        return createModelCode(preprocessCode,codes);
+        return createModelCode(preprocessCode,codes, 1);
     }
 	public ModelErrors getModelErrors(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 		var errorManager = new ErrorManager(modelConfig, getClientModelCode(modelConfig, codeLang).getCode());
 		return errorManager.errorCheck();
 	}
 
-    private ModelCode createModelCode(BlockCode preprocessCode, List<String> codes) throws JsonProcessingException {
+    private ModelCode createModelCode(BlockCode preprocessCode, List<String> codes, int preprocessWorkCodeIdx) throws JsonProcessingException {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(preprocessCode.importCode);
         for(String code : codes){
-            if(Objects.equals(code, codes.get(4))){
+            if(Objects.equals(code, codes.get(preprocessWorkCodeIdx))){
                 stringBuilder.append(preprocessCode.workCode);
             }
             stringBuilder.append(code);

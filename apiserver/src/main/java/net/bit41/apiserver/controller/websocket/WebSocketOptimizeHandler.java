@@ -139,6 +139,7 @@ public class WebSocketOptimizeHandler extends TextWebSocketHandler {
 
         // Init ContainerRunner.
         var runner = new ContainerRunner(
+                UUID.randomUUID(),
                 fileManager,
                 appProps.getDocker().getImages().getAiOptimizeImage(),
                 arkManager.getOptimizerCode(packet.getProject(), packet.getCodeLang()).getCode(),

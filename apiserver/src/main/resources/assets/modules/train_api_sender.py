@@ -109,14 +109,12 @@ class TrainApiSender(ApiSender):
             )
 
     def send_test_end(
-            self,
-            result: list[float]
+            self
         ):
             self.send_packet(
                 json.dumps(
                     {
-                        "id": "TEST_END",
-                        "result": result
+                        "id": "TEST_END"
                     }
                 )
             )

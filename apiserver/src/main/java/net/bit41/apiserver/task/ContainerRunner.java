@@ -34,14 +34,14 @@ public class ContainerRunner {
     private final FileManager fileManager;
     private GenericContainer<?> container;
 
-    public ContainerRunner(FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths, boolean enableSharedVolume) {
+    public ContainerRunner(UUID runId, FileManager fileManager, DockerImageName image, String code, Map<Integer, Path> datasetPaths, boolean enableSharedVolume) {
+        this.runId = runId;
         this.fileManager = fileManager;
         this.image = image;
         this.code = code;
         this.datasetPaths = datasetPaths;
         this.enableSharedVolume = enableSharedVolume;
 
-        this.runId = UUID.randomUUID();
         this.codePath = fileManager.getTmpCodePath(runId);
         this.sockPath = fileManager.getTmpCodeSockPath(runId);
     }

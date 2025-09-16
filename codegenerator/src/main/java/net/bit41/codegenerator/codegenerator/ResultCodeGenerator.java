@@ -17,6 +17,7 @@ public class ResultCodeGenerator extends  CodeGenerator {
     private void createResultCode(){
         super.code.importCode = """
                 from modules.train_api_sender import TrainApiSender
+                from keras import layers, Model
                 from keras.saving import load_model
                 from io import BytesIO
                 import matplotlib.pyplot as plt
@@ -25,21 +26,24 @@ public class ResultCodeGenerator extends  CodeGenerator {
                 import base64
                 
                 sender = TrainApiSender()
-                sender.send_test_init()
                 """;
         super.code.workCode = """
+                print("Loading Keras model...")
                 model = load_model("/app/shared/model.keras")
+                print("The model is loaded.")
+                
+                sender.send_test_init()
                 
                 layer_outputs = [layer.output for layer in model.layers]
                 activation_model = Model(inputs=model.input, outputs=layer_outputs)
-                chioce = rd.randint(0,len(x_test)-1)
-                test_image = x_test[chioce:chioce+1]
+                chioce = rd.randint(0,len(test_data)-1)
+                test_image = test_data[chioce:chioce+1]
                 activations = activation_model.predict(test_image)
                 
                 images_base64 = []
                 
                 for layer_idx, (layer, activation) in enumerate(zip(model.layers, activations)):
-                
+                    print(f"Processing the layer {layer_idx} ...")
                     buf = BytesIO()
                 
                     if isinstance(layer, layers.InputLayer):
@@ -57,7 +61,7 @@ public class ResultCodeGenerator extends  CodeGenerator {
                 
                     elif isinstance(layer, layers.Dense):
                         vec = activation[0]
-                        if vec.shape[0] <= 20: \s
+                        if vec.shape[0] <= 20:
                             plt.bar(range(len(vec)), vec)
                             plt.savefig(buf, format="png")
                         else:
@@ -84,6 +88,7 @@ public class ResultCodeGenerator extends  CodeGenerator {
                     buf.close()
                 
                 sender.send_test_progress(images_base64)
+                
                 sender.send_test_end()
                 sender.close()
                 """;

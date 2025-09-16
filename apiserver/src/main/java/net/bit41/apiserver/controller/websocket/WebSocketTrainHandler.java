@@ -16,6 +16,7 @@ import net.bit41.apiserver.task.InTrainSocketRunnable;
 import net.bit41.apiserver.task.InTrainTestSocketRunnable;
 import net.bit41.arkmanager.ArkManager;
 import net.bit41.blockdata.InputType;
+import net.bit41.blockdata.modeldto.ModelConfig;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.core.task.TaskExecutor;
 import org.springframework.web.socket.CloseStatus;
@@ -25,7 +26,10 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -137,31 +141,13 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         if (clientCode == null)
             throw new RuntimeException("The client code cannot be generated from the data.");
 
-        // Init custom dataset
-        var datasetPaths = new HashMap<Integer, Path>();
-        for (var input : packet.getProject()
-                .inputs
-                .stream()
-                .filter(i -> i.type == InputType.Custom)
-                .toList()
-        ) {
-            var inputId = UUID.fromString(input.options.custom_id);
-            var dataset = datasetRepository.findById(inputId)
-                    .orElseThrow(() -> new ApiDatasetNotFoundException(inputId));
-
-            if (!dataset.isUploaded()) {
-                throw new ApiDatasetNotUploadedException(inputId);
-            }
-
-            datasetPaths.put(input.id, fileManager.loadDataset(inputId));
-        }
-
         // Init ContainerRunner.
         var runner = new ContainerRunner(
+                UUID.randomUUID(),
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainImage(),
                 code.getCode(),
-                datasetPaths,
+                getDatasetPaths(packet.getProject()),
                 true
         );
         runner.init();
@@ -174,6 +160,8 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         sessionDataMap.put(session.getId(), sessionData);
 
         sessionData.setClientCode(clientCode);
+        sessionData.setCode(packet.getProject());
+        sessionData.setCodeLang(packet.getCodeLang());
 
         // Run the code.
         var runTask = CompletableFuture.supplyAsync(() -> {
@@ -216,24 +204,28 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
     }
 
     private void handleTestInitPacket(WebSocketSession session, TrainTestInitPacket packet) throws IOException {
-        if (!sessionDataMap.containsKey(session.getId()))
+        var prevSessionData = sessionDataMap.get(session.getId());
+        if (prevSessionData == null)
             throw new RuntimeException("Cannot send TestInit packet before the session initialized.");
 
         // Generate train test code.
-        var code = """
-                print("Hello!")
-                """;
+        var code = arkManager.getModelResultCode(prevSessionData.getCode(), prevSessionData.getCodeLang());
 
         // Init ContainerRunner.
         var runner = new ContainerRunner(
+                prevSessionData.getRunner().getRunId(),
                 fileManager,
                 appProps.getDocker().getImages().getAiTrainTestImage(),
-                code,
-                Collections.emptyMap(),
+                code.getCode(),
+                getDatasetPaths(prevSessionData.getCode()),
                 true
         );
         runner.init();
 
+        // Init new UNIX socket for container communication.
+        var serverChannel = unixSocketManager.init(runner.getRunId());
+
+        // Init new session data
         var sessionData = new WebSocketTrainSessionData(System.currentTimeMillis(), runner);
         sessionDataMap.put(session.getId(), sessionData);
 
@@ -272,5 +264,26 @@ public class WebSocketTrainHandler extends TextWebSocketHandler {
         });
 
         log.info("The client({}) websocket train test connection is initialized.", session.getRemoteAddress());
+    }
+
+    private Map<Integer, Path> getDatasetPaths(ModelConfig model) {
+        var datasetPaths = new HashMap<Integer, Path>();
+        for (var input : model
+                .inputs
+                .stream()
+                .filter(i -> i.type == InputType.Custom)
+                .toList()
+        ) {
+            var inputId = UUID.fromString(input.options.custom_id);
+            var dataset = datasetRepository.findById(inputId)
+                    .orElseThrow(() -> new ApiDatasetNotFoundException(inputId));
+
+            if (!dataset.isUploaded()) {
+                throw new ApiDatasetNotUploadedException(inputId);
+            }
+
+            datasetPaths.put(input.id, fileManager.loadDataset(inputId));
+        }
+        return datasetPaths;
     }
 }

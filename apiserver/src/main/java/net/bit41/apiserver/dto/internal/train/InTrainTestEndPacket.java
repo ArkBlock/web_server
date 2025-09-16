@@ -1,17 +1,15 @@
 package net.bit41.apiserver.dto.internal.train;
 
-import lombok.*;
-
-import java.util.List;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.ToString;
 
 @AllArgsConstructor
-@NoArgsConstructor
 @Builder
 @Getter
 @ToString
 public class InTrainTestEndPacket implements InTrainPacket {
-    private List<Float> result;
-
     @Override
     public InTrainPacketId getId() {
         return InTrainPacketId.TestEnd;
