@@ -1,8 +1,6 @@
 package net.bit41.codegenerator;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import net.bit41.blockdata.*;
 import net.bit41.blockdata.modeldto.*;
 
 import java.util.List;
@@ -20,10 +18,10 @@ public class zTestMain {
             List<String> codes;
             if(!isShowClient) {
                 // ture = Show clientCode, false = Show ServerCode
-                codes = mcg.createCodes(isShowClient);
+                codes = mcg.modelCreateCodes(isShowClient);
             }
             else {
-                codes = mcg.createCodes(isShowClient);
+                codes = mcg.modelCreateCodes(isShowClient);
             }
             for(var code : codes){
                 System.out.print(code);

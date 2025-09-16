@@ -23,17 +23,9 @@ public class ArkManager {
 		var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
 
 		BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
-		List<String> codes = modelCodeGenerator.createCodes(true);
+		List<String> codes = modelCodeGenerator.modelCreateCodes(true);
 
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.append(preprocessCode.importCode);
-		for(String code : codes){
-			if(Objects.equals(code, codes.get(4))){
-				stringBuilder.append(preprocessCode.workCode);
-			}
-			stringBuilder.append(code);
-		}
-		return new ModelCode(stringBuilder.toString(),CodeLang.Keras);
+        return createModelCode(preprocessCode,codes);
 	}
 	public ModelCode getTrainModelCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 
@@ -41,16 +33,9 @@ public class ArkManager {
 		var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
 
 		BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
-		List<String> codes = modelCodeGenerator.createCodes(false);
-		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.append(preprocessCode.importCode);
-		for(String code : codes){
-			if(Objects.equals(code, codes.get(4))){
-				stringBuilder.append(preprocessCode.workCode);
-			}
-			stringBuilder.append(code);
-		}
-		return new ModelCode(stringBuilder.toString(), CodeLang.Keras);
+		List<String> codes = modelCodeGenerator.modelCreateCodes(false);
+
+        return createModelCode(preprocessCode,codes);
 	}
 	public ModelCode getOptimizerCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException{
 		var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst());
@@ -66,8 +51,30 @@ public class ArkManager {
 		}
 		return new ModelCode(optmCode.toString() , codeLang);
 	}
+    public ModelCode getModelResultCode(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
+
+        var dataBlockPreprocesserManager = new DataBlockPreprocesserManager(modelConfig.inputs.getFirst());
+        var modelCodeGenerator = new ModelCodeGenerator(modelConfig);
+
+        BlockCode preprocessCode = dataBlockPreprocesserManager.getPrepeocessCode();
+        List<String> codes = modelCodeGenerator.resultCodeGenerator();
+
+        return createModelCode(preprocessCode,codes);
+    }
 	public ModelErrors getModelErrors(ModelConfig modelConfig , CodeLang codeLang) throws JsonProcessingException {
 		var errorManager = new ErrorManager(modelConfig, getClientModelCode(modelConfig, codeLang).getCode());
 		return errorManager.errorCheck();
 	}
+
+    private ModelCode createModelCode(BlockCode preprocessCode, List<String> codes) throws JsonProcessingException {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append(preprocessCode.importCode);
+        for(String code : codes){
+            if(Objects.equals(code, codes.get(4))){
+                stringBuilder.append(preprocessCode.workCode);
+            }
+            stringBuilder.append(code);
+        }
+        return new ModelCode(stringBuilder.toString(),CodeLang.Keras);
+    }
 }

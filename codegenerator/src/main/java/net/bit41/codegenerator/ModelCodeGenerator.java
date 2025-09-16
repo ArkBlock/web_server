@@ -4,15 +4,11 @@ package net.bit41.codegenerator;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.bit41.blockdata.blockdata.BlockCode;
 import net.bit41.blockdata.modeldto.CompileConfig;
-import net.bit41.blockdata.modeldto.LayerConfig;
 import net.bit41.blockdata.modeldto.TrainConfig;
 import net.bit41.codegenerator.codegenerator.*;
-import net.bit41.blockdata.*;
 import net.bit41.blockdata.modeldto.ModelConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 //======================================================
 
 public class ModelCodeGenerator {
@@ -24,7 +20,7 @@ public class ModelCodeGenerator {
 		this.modelConfig = modelConfig;
 	}
 
-	public List<String> createCodes(boolean isShowClient) {
+	public List<String> modelCreateCodes(boolean isShowClient) {
 		List<String> blockCodes = new ArrayList<>();
 
 		CompileConfig compileConfig = modelConfig.compile;
@@ -63,4 +59,15 @@ public class ModelCodeGenerator {
 
 		return blockCodes;
 	}
+    public List<String> resultCodeGenerator() {
+        List<String> blockCodes = new ArrayList<>();
+
+        ResultCodeGenerator resultCodeGenerator = new ResultCodeGenerator();
+        resultCodeGenerator.getCode();
+
+        blockCodes.add(resultCodeGenerator.getCode().importCode);
+        blockCodes.add(resultCodeGenerator.getCode().workCode);
+
+        return blockCodes;
+    }
 }
