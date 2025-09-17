@@ -31,10 +31,11 @@ class ApiSender:
             print("Send packet ({}): {}".format(len(packet), packet))
 
         try:
+            data = packet.encode("utf-8")
             # size
-            self.sock.sendall(len(packet).to_bytes(4))
+            self.sock.sendall(len(data).to_bytes(4, "big"))
             # data
-            self.sock.sendall(packet.encode())
+            self.sock.sendall(data)
         except Exception as err:
             eprint(
                 f"Cannot send the packet to ArkBlock UNIX socket! (Size: {len(packet)}):",

@@ -64,10 +64,13 @@ public class UnixSocketManager {
         bufSize.position(0);
         var packetSize = bufSize.getInt();
 
-        var buf = ByteBuffer.allocate(packetSize);
-        if (sock.read(buf) < 0)
-            throw new IOException("The internal socket EOF is found, but not expected.");
-        buf.position(0);
+        ByteBuffer buf = ByteBuffer.allocate(packetSize);
+        while (buf.hasRemaining()) {
+            int r = sock.read(buf);
+            if (r < 0)
+                throw new IOException("The internal socket EOF is found, but not expected.");
+        }
+        buf.flip();
 
         return StandardCharsets.UTF_8.decode(buf).toString();
     }

@@ -95,7 +95,7 @@ public class ResultCodeGenerator extends  CodeGenerator {
                         plt.savefig(buf, format="png")
                         plt.close()
                 
-                    img_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+                    img_b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
                     images_base64.append(img_b64)
                     buf.close()
                 
